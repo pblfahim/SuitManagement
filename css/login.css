@@ -1,0 +1,166 @@
+:root {
+  --pbl-green-login: #137143;
+  --pbl-amber: #ffc107;
+  --pbl-amber-hover: #e5ad06;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: #2c3e50;
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-left {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2rem 1.25rem;
+  text-align: center;
+}
+
+.login-brand {
+  margin-top: 0.25rem;
+}
+
+.login-hero {
+  max-width: 410px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  padding: 1rem 0;
+}
+
+.login-illustration-wrap {
+  width: 310px;
+  max-width: 90%;
+  margin-bottom: 0.75rem;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  color: #555f6b;
+  margin-bottom: 0;
+}
+
+.login-footer {
+  font-size: 0.8rem;
+  color: #495057;
+}
+
+.login-right {
+  background-color: var(--pbl-green-login);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+}
+
+.login-form-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-label {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.login-input {
+  background-color: #ebf2fd;
+  border: 1px solid #d5e2f7;
+  border-radius: 3px;
+  height: 44px;
+  font-size: 0.9rem;
+  color: #212529;
+}
+
+.login-input:focus {
+  background-color: #ffffff;
+  border-color: var(--pbl-amber);
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+.password-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  color: #2c3e50;
+  text-decoration: none;
+  padding: 4px 6px;
+}
+
+.forgot-password-link {
+  color: #ffffff;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.forgot-password-link:hover {
+  color: #ffe082;
+  text-decoration: underline;
+}
+
+.login-submit-btn {
+  background-color: var(--pbl-amber);
+  border-color: var(--pbl-amber);
+  color: #ffffff;
+  font-weight: 700;
+  height: 44px;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  transition: background-color 0.15s ease;
+}
+
+.login-submit-btn:hover,
+.login-submit-btn:focus {
+  background-color: var(--pbl-amber-hover);
+  border-color: var(--pbl-amber-hover);
+  color: #ffffff;
+}
+
+.login-helper-msg {
+  color: #ffffff;
+  font-size: 0.82rem;
+  opacity: 0.95;
+}
+
+.modal-header-pbl {
+  background: linear-gradient(115deg, #0e6b3d 0%, #138c6a 100%);
+  color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+  .login-screen {
+    grid-template-columns: 1fr;
+  }
+  .login-right {
+    padding: 2.5rem 1.25rem;
+  }
+}

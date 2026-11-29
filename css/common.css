@@ -29,151 +29,6 @@ body {
   background-color: var(--pbl-page-bg);
 }
 
-/* ==================== LOGIN SCREEN ==================== */
-.login-screen {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.login-left {
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2rem 2rem 1.25rem;
-  text-align: center;
-}
-
-.login-brand {
-  margin-top: 0.25rem;
-}
-
-.login-hero {
-  max-width: 410px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: auto 0;
-  padding: 1rem 0;
-}
-
-.login-illustration-wrap {
-  width: 310px;
-  max-width: 90%;
-  margin-bottom: 0.75rem;
-}
-
-.login-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #212529;
-  margin-bottom: 0.25rem;
-  letter-spacing: -0.01em;
-}
-
-.login-subtitle {
-  font-size: 0.95rem;
-  color: #555f6b;
-  margin-bottom: 0;
-}
-
-.login-footer {
-  font-size: 0.8rem;
-  color: #495057;
-}
-
-.login-right {
-  background-color: var(--pbl-green-login);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 2rem;
-}
-
-.login-form-box {
-  width: 100%;
-  max-width: 420px;
-}
-
-.login-label {
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-}
-
-.login-input {
-  background-color: #ebf2fd;
-  border: 1px solid #d5e2f7;
-  border-radius: 3px;
-  height: 44px;
-  font-size: 0.9rem;
-  color: #212529;
-}
-
-.login-input:focus {
-  background-color: #ffffff;
-  border-color: var(--pbl-amber);
-  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
-}
-
-.password-eye-btn {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  transform: translateY(-50%);
-  color: #2c3e50;
-  text-decoration: none;
-  padding: 4px 6px;
-}
-
-.forgot-password-link {
-  color: #ffffff;
-  font-size: 0.82rem;
-  text-decoration: none;
-}
-
-.forgot-password-link:hover {
-  color: #ffe082;
-  text-decoration: underline;
-}
-
-.login-submit-btn {
-  background-color: var(--pbl-amber);
-  border-color: var(--pbl-amber);
-  color: #ffffff;
-  font-weight: 700;
-  height: 44px;
-  border-radius: 4px;
-  font-size: 0.92rem;
-  transition: background-color 0.15s ease;
-}
-
-.login-submit-btn:hover,
-.login-submit-btn:focus {
-  background-color: var(--pbl-amber-hover);
-  border-color: var(--pbl-amber-hover);
-  color: #ffffff;
-}
-
-.login-helper-msg {
-  color: #ffffff;
-  font-size: 0.82rem;
-  opacity: 0.95;
-}
-
-@media (max-width: 767.98px) {
-  .login-screen {
-    grid-template-columns: 1fr;
-  }
-  .login-right {
-    padding: 2.5rem 1.25rem;
-  }
-}
-
 /* ==================== APP SHELL ==================== */
 .app-shell {
   min-height: 100vh;
@@ -224,12 +79,14 @@ body {
   font-size: 0.8rem;
   font-weight: 500;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-nav-item:hover {
   background-color: rgba(255, 255, 255, 0.75);
+  color: #1a4079;
 }
 
 .sidebar-nav-item.active {
@@ -482,39 +339,6 @@ body {
   border-color: var(--pbl-green);
 }
 
-/* ==================== FILTER PILL BAR (ALL FILE SUIT) ==================== */
-.suit-toolbar-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.18rem;
-  margin-bottom: 0.85rem;
-}
-
-.suit-tab-btn {
-  border: 0;
-  border-radius: 3px;
-  padding: 0.42rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #ffffff;
-  cursor: pointer;
-  transition: filter 0.15s ease, transform 0.1s ease;
-}
-
-.suit-tab-btn:hover {
-  filter: brightness(0.93);
-}
-
-.suit-tab-btn.is-active {
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
-  outline: 2px solid rgba(15, 23, 42, 0.22);
-}
-
-.tab-create { background-color: #efa916; }
-.tab-view-all { background-color: #df4338; }
-.tab-blue { background-color: #007bff; }
-.tab-cyan { background-color: #00b4d8; }
-
 /* ==================== DATATABLE & EXPORT BAR ==================== */
 .dt-controls-bar {
   display: flex;
@@ -669,96 +493,6 @@ body {
   cursor: not-allowed;
 }
 
-/* ==================== DUAL-LIST TRANSFER PANELS ==================== */
-.dual-list-panel {
-  border: 1px solid #e3e6ea;
-  border-radius: 4px;
-  padding: 0.85rem;
-  background: #ffffff;
-  height: 100%;
-}
-
-.dual-list-title {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #344767;
-  margin-bottom: 0.45rem;
-}
-
-.dual-list-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.76rem;
-}
-
-.dual-list-table thead th {
-  color: var(--pbl-green);
-  font-weight: 700;
-  padding: 0.42rem 0.5rem;
-  border-bottom: 1px solid #cbd5e1;
-}
-
-.dual-list-table tbody tr {
-  background-color: var(--pbl-periwinkle);
-  border-bottom: 1px solid #c9d2ee;
-}
-
-.dual-list-table tbody td {
-  padding: 0.42rem 0.5rem;
-  vertical-align: middle;
-}
-
-.dual-list-scroll {
-  max-height: 210px;
-  overflow-y: auto;
-}
-
-.transfer-arrow-btn {
-  border: 0;
-  background: transparent;
-  color: #2563eb;
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  padding: 0.1rem 0.4rem;
-  border-radius: 3px;
-}
-
-.transfer-arrow-btn:hover {
-  background-color: rgba(37, 99, 235, 0.12);
-}
-
-.transfer-remove-btn {
-  color: #dc3545;
-}
-
-.transfer-remove-btn:hover {
-  background-color: rgba(220, 53, 69, 0.12);
-}
-
-/* ==================== PARAMETER UPDATE SUBCARD ==================== */
-.param-subcard {
-  background-color: #e6e7e9;
-  border-radius: 4px;
-  max-width: 520px;
-  margin: 1rem auto 1.25rem;
-  padding: 1.25rem 1.5rem;
-}
-
-.btn-param-save {
-  background-color: #4657d8;
-  border-color: #4657d8;
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.38rem 1.2rem;
-}
-
-.btn-param-save:hover {
-  background-color: #3646bd;
-  color: #ffffff;
-}
-
 /* ==================== ACTION ICONS ==================== */
 .icon-action-btn {
   border: 0;
@@ -786,23 +520,6 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.go-badge-btn {
-  border: 0;
-  background: transparent;
-  color: var(--pbl-green);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.go-badge-btn:hover {
-  text-decoration: underline;
 }
 
 /* ==================== MODALS & RESPONSIVE ==================== */
@@ -835,7 +552,6 @@ body {
   }
 }
 
-/* ==================== PRINT STYLES ==================== */
 @media print {
   .app-sidebar,
   .app-header,

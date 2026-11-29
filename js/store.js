@@ -214,6 +214,15 @@ window.PBL_STORE = (function () {
     });
   }
 
+  function getQueryParam(name) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    } catch (_) {
+      return null;
+    }
+  }
+
   return {
     getState,
     saveState,
@@ -232,6 +241,7 @@ window.PBL_STORE = (function () {
     getSuitCounts,
     getSuitPanelLawyerDisplay,
     getSuitSecurityDisplay,
-    wireLoanAcInputs
+    wireLoanAcInputs,
+    getQueryParam
   };
 })();

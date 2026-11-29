@@ -1,0 +1,10 @@
+.search-cyan-btn {
+  background-color: #00bcd4;
+  border-color: #00bcd4;
+}
+
+.search-cyan-btn:hover,
+.search-cyan-btn:focus {
+  background-color: #00a5bb;
+  border-color: #00a5bb;
+}

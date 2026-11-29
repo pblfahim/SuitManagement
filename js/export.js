@@ -21,6 +21,13 @@ window.PBL_EXPORT = (function () {
     return s;
   }
 
+  function notify(msg, tone) {
+    const ui = window.PBL_SHELL || window.PBL_APP;
+    if (ui && typeof ui.showToast === "function") {
+      ui.showToast(msg, tone);
+    }
+  }
+
   function copyRows(headers, rows) {
     const lines = [headers.join("\t")].concat(
       rows.map((r) => r.map((c) => String(c ?? "").replace(/\r?\n/g, " ")).join("\t"))
@@ -28,8 +35,8 @@ window.PBL_EXPORT = (function () {
     const text = lines.join("\n");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        () => window.PBL_APP.showToast("Copied " + rows.length + " rows to clipboard.", "success"),
-        () => window.PBL_APP.showToast("Clipboard permission denied; try CSV export.", "warning")
+        () => notify("Copied " + rows.length + " rows to clipboard.", "success"),
+        () => notify("Clipboard permission denied; try CSV export.", "warning")
       );
     } else {
       const ta = document.createElement("textarea");
@@ -38,7 +45,7 @@ window.PBL_EXPORT = (function () {
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      window.PBL_APP.showToast("Copied " + rows.length + " rows to clipboard.", "success");
+      notify("Copied " + rows.length + " rows to clipboard.", "success");
     }
   }
 
@@ -47,7 +54,7 @@ window.PBL_EXPORT = (function () {
       .concat(rows.map((r) => r.map(toCsvCell).join(",")))
       .join("\n");
     downloadBlob("\uFEFF" + csv, "text/csv;charset=utf-8;", filename + ".csv");
-    window.PBL_APP.showToast("Exported " + filename + ".csv", "success");
+    notify("Exported " + filename + ".csv", "success");
   }
 
   function exportExcel(headers, rows, filename, title) {
@@ -63,7 +70,7 @@ window.PBL_EXPORT = (function () {
         <table border="1"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>
       </body></html>`;
     downloadBlob(html, "application/vnd.ms-excel", filename + ".xls");
-    window.PBL_APP.showToast("Exported " + filename + ".xls", "success");
+    notify("Exported " + filename + ".xls", "success");
   }
 
   function openPrintView(headers, rows, title, mode) {
