@@ -1,0 +1,306 @@
+window.PBL_EXPORT = (function () {
+  function esc(v) {
+    return window.PBL_STORE.escapeHtml(v);
+  }
+
+  function downloadBlob(content, mimeType, filename) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function toCsvCell(val) {
+    const s = String(val === null || val === undefined ? "" : val).replace(/\r?\n/g, " ");
+    if (/[",]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  function copyRows(headers, rows) {
+    const lines = [headers.join("\t")].concat(
+      rows.map((r) => r.map((c) => String(c ?? "").replace(/\r?\n/g, " ")).join("\t"))
+    );
+    const text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => window.PBL_APP.showToast("Copied " + rows.length + " rows to clipboard.", "success"),
+        () => window.PBL_APP.showToast("Clipboard permission denied; try CSV export.", "warning")
+      );
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      window.PBL_APP.showToast("Copied " + rows.length + " rows to clipboard.", "success");
+    }
+  }
+
+  function exportCsv(headers, rows, filename) {
+    const csv = [headers.map(toCsvCell).join(",")]
+      .concat(rows.map((r) => r.map(toCsvCell).join(",")))
+      .join("\n");
+    downloadBlob("\uFEFF" + csv, "text/csv;charset=utf-8;", filename + ".csv");
+    window.PBL_APP.showToast("Exported " + filename + ".csv", "success");
+  }
+
+  function exportExcel(headers, rows, filename, title) {
+    const headHtml = headers.map((h) => `<th>${esc(h)}</th>`).join("");
+    const bodyHtml = rows
+      .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+      .join("");
+    const html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+      <head><meta charset="UTF-8"><title>${esc(title || filename)}</title></head>
+      <body>
+        <h3>Pubali Bank PLC. — ${esc(title || filename)}</h3>
+        <table border="1"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>
+      </body></html>`;
+    downloadBlob(html, "application/vnd.ms-excel", filename + ".xls");
+    window.PBL_APP.showToast("Exported " + filename + ".xls", "success");
+  }
+
+  function openPrintView(headers, rows, title, mode) {
+    const headHtml = headers.map((h) => `<th>${esc(h)}</th>`).join("");
+    const bodyHtml = rows
+      .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+      .join("");
+    const win = window.open("", "_blank", "width=1024,height=720");
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>${esc(title)} — Pubali Bank PLC.</title>
+        <style>
+          body { font-family: Arial, sans-serif; font-size: 11px; color: #111; padding: 18px; }
+          .report-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0e6b3d; padding-bottom: 8px; margin-bottom: 12px; }
+          .report-head h2 { margin: 0; color: #0e6b3d; font-size: 16px; }
+          table { width: 100%; border-collapse: collapse; }
+          th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
+          th { background: #138c6a; color: #fff; }
+          tr:nth-child(even) td { background: #f8fafc; }
+          .note { font-size: 10px; color: #64748b; margin-top: 8px; }
+        </style>
+      </head>
+      <body>
+        <div class="report-head">
+          <div>
+            <h2>PUBALI BANK PLC. — Suit Management System</h2>
+            <div>${esc(title)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div>Printed: ${new Date().toLocaleString()}</div>
+            <div>Total Records: ${rows.length}</div>
+          </div>
+        </div>
+        <table><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>
+        <div class="note">${mode === "pdf" ? "Use browser Print destination 'Save as PDF' to save PDF." : ""}</div>
+      </body>
+      </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 250);
+  }
+
+  /**
+   * Reusable client-side DataTable renderer with export toolbar, search, and pagination.
+   */
+  function mountTable(options) {
+    const {
+      container,
+      bannerTitle,
+      tableClass = "pbl-table-olive",
+      columns, // [{ key, label, renderHtml?, exportText?, width? }]
+      rows,
+      pageSize = 10,
+      emptyMessage = "No data available in table",
+      exportFilename = "pubali_suit_report",
+      showExports = true,
+      onRowAction
+    } = options;
+
+    const state = {
+      query: "",
+      page: 1
+    };
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      if (!q) return rows;
+      return rows.filter((row) =>
+        columns.some((col) => {
+          const text = col.exportText ? col.exportText(row) : row[col.key];
+          return String(text ?? "").toLowerCase().includes(q);
+        })
+      );
+    }
+
+    function getExportMatrix(filteredRows) {
+      const exportCols = columns.filter((c) => c.exportable !== false);
+      const headers = exportCols.map((c) => c.label);
+      const matrix = filteredRows.map((row, i) =>
+        exportCols.map((c) => {
+          if (c.key === "__index") return String(i + 1);
+          return c.exportText ? c.exportText(row, i) : String(row[c.key] ?? "");
+        })
+      );
+      return { headers, matrix };
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = total === 0 ? 0 : (state.page - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      const ths = columns
+        .map((c) => `<th${c.width ? ` style="width:${c.width}"` : ""}>${esc(c.label)}</th>`)
+        .join("");
+
+      let tbodyHtml = "";
+      if (pageRows.length === 0) {
+        tbodyHtml = `<tr><td colspan="${columns.length}" class="text-center py-3 text-muted">${esc(emptyMessage)}</td></tr>`;
+      } else {
+        tbodyHtml = pageRows
+          .map((row, idx) => {
+            const globalIdx = startIdx + idx + 1;
+            const tds = columns
+              .map((col) => {
+                if (col.key === "__index") return `<td>${globalIdx}</td>`;
+                if (typeof col.renderHtml === "function") return `<td>${col.renderHtml(row, globalIdx)}</td>`;
+                return `<td>${esc(row[col.key] ?? "")}</td>`;
+              })
+              .join("");
+            return `<tr>${tds}</tr>`;
+          })
+          .join("");
+      }
+
+      const startDisp = total === 0 ? 0 : startIdx + 1;
+      const endDisp = Math.min(startIdx + pageSize, total);
+
+      // Pagination buttons
+      const pageNums = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - state.page) <= 2) {
+          pageNums.push(p);
+        } else if (pageNums[pageNums.length - 1] !== "...") {
+          pageNums.push("...");
+        }
+      }
+
+      const pageButtonsHtml = pageNums
+        .map((p) => {
+          if (p === "...") return `<span class="px-1 text-muted">...</span>`;
+          return `<button type="button" class="dt-page-btn ${p === state.page ? "active" : ""}" data-page="${p}">${p}</button>`;
+        })
+        .join("");
+
+      const exportHtml = showExports
+        ? `<div class="dt-export-group">
+             <button type="button" class="dt-export-btn" data-export="copy">Copy</button>
+             <button type="button" class="dt-export-btn" data-export="csv">CSV</button>
+             <button type="button" class="dt-export-btn" data-export="excel">Excel</button>
+             <button type="button" class="dt-export-btn" data-export="pdf">PDF</button>
+             <button type="button" class="dt-export-btn" data-export="print">Print</button>
+           </div>`
+        : `<div></div>`;
+
+      container.innerHTML = `
+        <div class="dt-controls-bar">
+          ${exportHtml}
+          <label class="dt-search-wrap mb-0">
+            <span>Search:</span>
+            <input type="search" class="dt-search-input" value="${esc(state.query)}" aria-label="Search ${esc(bannerTitle)}">
+          </label>
+        </div>
+        ${bannerTitle ? `<div class="pbl-table-banner">${esc(bannerTitle)}</div>` : ""}
+        <div class="pbl-table-responsive">
+          <table class="pbl-table ${tableClass}">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${tbodyHtml}</tbody>
+          </table>
+        </div>
+        <div class="dt-footer-bar">
+          <div>Showing ${startDisp} to ${endDisp} of ${total} entries</div>
+          <div class="dt-pagination">
+            <button type="button" class="dt-page-btn" data-page="prev" ${state.page <= 1 ? "disabled" : ""}>Previous</button>
+            ${pageButtonsHtml}
+            <button type="button" class="dt-page-btn" data-page="next" ${state.page >= totalPages ? "disabled" : ""}>Next</button>
+          </div>
+        </div>
+      `;
+
+      const searchEl = container.querySelector(".dt-search-input");
+      if (searchEl) {
+        searchEl.addEventListener("input", function (e) {
+          state.query = e.target.value;
+          state.page = 1;
+          const pos = e.target.selectionStart;
+          render();
+          const newInput = container.querySelector(".dt-search-input");
+          if (newInput) {
+            newInput.focus();
+            if (pos !== null) newInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      container.querySelectorAll("[data-page]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const val = this.dataset.page;
+          if (val === "prev") state.page = Math.max(1, state.page - 1);
+          else if (val === "next") state.page = Math.min(totalPages, state.page + 1);
+          else state.page = Number(val);
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-export]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const kind = this.dataset.export;
+          const { headers, matrix } = getExportMatrix(filtered);
+          if (kind === "copy") copyRows(headers, matrix);
+          else if (kind === "csv") exportCsv(headers, matrix, exportFilename);
+          else if (kind === "excel") exportExcel(headers, matrix, exportFilename, bannerTitle);
+          else if (kind === "pdf") openPrintView(headers, matrix, bannerTitle, "pdf");
+          else if (kind === "print") openPrintView(headers, matrix, bannerTitle, "print");
+        });
+      });
+
+      if (typeof onRowAction === "function") {
+        container.querySelectorAll("[data-action]").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            onRowAction(this.dataset.action, this.dataset.id, this);
+          });
+        });
+      }
+    }
+
+    render();
+    return { refresh: render };
+  }
+
+  return {
+    mountTable,
+    copyRows,
+    exportCsv,
+    exportExcel,
+    openPrintView
+  };
+})();
