@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suit Parameter Update — Suit Management System | Pubali Bank PLC.</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/update-suit.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop d-lg-none"></div>
+
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand-wrap">
+        <div>
+          <div id="sidebar-brand-logo"></div>
+          <div class="sidebar-version-pill"><span class="sidebar-version-dot"></span> Suit Management v3.0</div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Suit Management Modules">
+        <div class="sidebar-nav-section">Suits &amp; Search</div>
+        <ul class="list-unstyled mb-0">
+          <li>
+            <a class="sidebar-nav-item" href="suit-list.html">
+              <span class="nav-icon-wrap" data-icon="scales"></span>
+              <span class="nav-label">Suit/Case Entry &amp; View</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-nav-item" href="search.html">
+              <span class="nav-icon-wrap" data-icon="search"></span>
+              <span class="nav-label">Search</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-nav-section">Knowledge &amp; Rosters</div>
+        <ul class="list-unstyled mb-0">
+          <li>
+            <a class="sidebar-nav-item" href="circulars.html">
+              <span class="nav-icon-wrap" data-icon="megaphone"></span>
+              <span class="nav-label">Circulars and Laws</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-nav-item" href="law-officers.html">
+              <span class="nav-icon-wrap" data-icon="officers"></span>
+              <span class="nav-label">List of Law Officer</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-nav-item" href="panel-lawyers.html">
+              <span class="nav-icon-wrap" data-icon="lawyers"></span>
+              <span class="nav-label">List of Panel Lawyer</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-nav-item" href="opinions.html">
+              <span class="nav-icon-wrap" data-icon="opinion"></span>
+              <span class="nav-label">Panel Lawyer's Opinion</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-nav-section">Case Operations</div>
+        <ul class="list-unstyled mb-0">
+          <li>
+            <a class="sidebar-nav-item active" aria-current="page" href="update-suit.html">
+              <span class="nav-icon-wrap" data-icon="edit"></span>
+              <span class="nav-label">Update Suit/Case</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-nav-item" href="lawyer-update.html">
+              <span class="nav-icon-wrap" data-icon="swap"></span>
+              <span class="nav-label">Suit Lawyer Update</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer-card mt-auto">
+        <div class="sidebar-help-head">
+          <div id="sidebar-help-illustration" class="sidebar-help-illustration" aria-hidden="true"></div>
+          <div>
+            <div class="sidebar-help-title">Need Help?</div>
+            <div class="sidebar-help-sub">Guide &amp; demo controls</div>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <button type="button" id="open-docs-btn" class="btn btn-pbl-green btn-sm">Documentation</button>
+          <button type="button" id="sign-out-btn" class="btn btn-pbl-soft btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-content container-fluid px-0">
+          <div class="d-flex align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Open navigation menu">&#9776;</button>
+              <div>
+                <div class="header-breadcrumb">Suit Management / Suit Parameter Update</div>
+                <h1 class="header-title mb-0">Suit Parameter Update</h1>
+              </div>
+            </div>
+            <div class="header-right-cluster">
+              <div class="header-date-pill" id="header-live-date">Today</div>
+              <div class="header-user-pill">
+                <div class="header-user-avatar" id="header-user-avatar">MR</div>
+                <div class="header-user-meta">
+                  <div class="header-user-name" id="header-user-name">MUSFIGURE RAHAMAN</div>
+                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content container-fluid">
+        <div class="page-intro">
+          <div>
+            <h2 class="page-intro-title">Update Suit Lifecycle Parameters</h2>
+            <p class="page-intro-sub">Look up a Loan A/C to record court dates, legal costs, disposals, recoveries, or certificates.</p>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-header-bar">
+            <span class="section-badge-num">1</span>
+            <h3 class="section-heading">Select Loan Account &amp; Suit File</h3>
+          </div>
+
+          <div class="row g-3 align-items-start">
+            <div class="col-md-6">
+              <label class="pbl-form-label">Loan A/C</label>
+              <div class="loan-ac-group">
+                <input type="text" id="up-ac-1" maxlength="6" class="form-control form-control-sm-pbl loan-part" placeholder="3555">
+                <span class="loan-ac-dash">-</span>
+                <input type="text" id="up-ac-2" maxlength="4" class="form-control form-control-sm-pbl loan-part" placeholder="101">
+                <span class="loan-ac-dash">-</span>
+                <input type="text" id="up-ac-3" maxlength="8" class="form-control form-control-sm-pbl loan-part" placeholder="182719">
+              </div>
+              <div class="sample-ac-chips" id="up-sample-chips"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="pbl-form-label" for="up-suit-select">Suit/Case Name <span class="req-star">*</span></label>
+              <select id="up-suit-select" class="form-select form-select-sm-pbl">
+                <option value="">--Please Enter a Loan A/C first--</option>
+              </select>
+              <div id="up-suit-meta" class="up-suit-meta d-none mt-2"></div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-top border-light-subtle">
+            <div class="section-heading-green mb-2">Involved Account Details</div>
+            <div class="pbl-table-responsive">
+              <table class="pbl-table pbl-table-accent">
+                <thead>
+                  <tr>
+                    <th>A/C No.</th>
+                    <th>A/C Title</th>
+                    <th class="text-end">Outstanding (BDT)</th>
+                    <th>C/L Status</th>
+                    <th>A/C Status</th>
+                  </tr>
+                </thead>
+                <tbody id="up-involved-ac-body">
+                  <tr><td colspan="5" class="text-center text-muted py-3">Enter or quick-select a Loan A/C above to inspect account status</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-header-bar">
+            <span class="section-badge-num">2</span>
+            <h3 class="section-heading">Parameter Entry &amp; History</h3>
+          </div>
+
+          <div class="param-option-pills" role="radiogroup" aria-label="Parameter Category">
+            <label class="param-pill" for="up-opt-0">
+              <input class="form-check-input m-0" type="radio" name="up-param-opt" id="up-opt-0" value="Present Status" checked>
+              <span>Present Status</span>
+            </label>
+            <label class="param-pill" for="up-opt-1">
+              <input class="form-check-input m-0" type="radio" name="up-param-opt" id="up-opt-1" value="Legal Cost">
+              <span>Legal Cost</span>
+            </label>
+            <label class="param-pill" for="up-opt-2">
+              <input class="form-check-input m-0" type="radio" name="up-param-opt" id="up-opt-2" value="Disposal">
+              <span>Disposal</span>
+            </label>
+            <label class="param-pill" for="up-opt-3">
+              <input class="form-check-input m-0" type="radio" name="up-param-opt" id="up-opt-3" value="Recovery">
+              <span>Recovery</span>
+            </label>
+            <label class="param-pill" for="up-opt-4">
+              <input class="form-check-input m-0" type="radio" name="up-param-opt" id="up-opt-4" value="Certificate">
+              <span>Certificate</span>
+            </label>
+          </div>
+
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+              <div class="param-subcard" id="up-param-subcard"></div>
+            </div>
+            <div class="col-lg-7">
+              <div id="up-history-mount"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Documentation Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header modal-header-pbl">
+          <h5 class="modal-title" id="infoModalLabel">Information</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="infoModalBody"></div>
+        <div class="modal-footer" id="infoModalFooter">
+          <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="confirmModalLabel">Confirm Action</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmModalBody">Are you sure?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirmModalOkBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/svg-assets.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/update-suit.js"></script>
+</body>
+</html>
