@@ -1,0 +1,36 @@
+.cir-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cir-stat-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pbl-primary);
+  background: var(--pbl-primary-soft);
+  border: 1px solid var(--pbl-primary-border);
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+}
+
+.go-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--pbl-primary-border);
+  background: var(--pbl-primary-soft);
+  color: var(--pbl-primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.go-badge-btn:hover {
+  background: var(--pbl-primary);
+  border-color: var(--pbl-primary);
+  color: #ffffff;
+}

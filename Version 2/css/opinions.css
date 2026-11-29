@@ -1,0 +1,47 @@
+.opinion-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--pbl-border);
+}
+
+.op-mode-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 0.16rem 0.6rem;
+}
+
+.opinion-type-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opinion-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--pbl-surface-muted);
+  border: 1px solid var(--pbl-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pbl-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.opinion-type-pill:has(input:checked) {
+  background: var(--pbl-primary-soft);
+  border-color: var(--pbl-primary-border);
+  color: var(--pbl-primary);
+}
