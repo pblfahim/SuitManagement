@@ -329,7 +329,15 @@ window.PBL_SHELL = (function () {
         const store = S();
         store.getState().auth.loggedIn = false;
         store.saveState();
-        window.location.href = "index.html";
+        try {
+          const rawAuth = localStorage.getItem("pbl_auth_v3");
+          if (rawAuth) {
+            const authObj = JSON.parse(rawAuth);
+            authObj.loggedIn = false;
+            localStorage.setItem("pbl_auth_v3", JSON.stringify(authObj));
+          }
+        } catch (_) {}
+        window.location.href = "login.html";
       });
     }
 

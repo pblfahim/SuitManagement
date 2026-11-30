@@ -1,13 +1,32 @@
 window.PBL_STORE = (function () {
   const STORAGE_KEY = "pbl_suit_mgmt_v3";
+  const AUTH_KEY = "pbl_auth_v3";
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function readStandaloneAuth() {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      return {
+        loggedIn: Boolean(parsed.loggedIn),
+        userId: parsed.activeUserId || parsed.userId || "MUSFIGURE",
+        fullName: parsed.fullName || "MUSFIGURE RAHAMAN",
+        branchLabel: parsed.branchLabel || "OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE"
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   function createDefaultState() {
+    const savedAuth = readStandaloneAuth();
     return {
-      auth: {
+      auth: savedAuth || {
         loggedIn: false,
         userId: "MUSFIGURE",
         fullName: "MUSFIGURE RAHAMAN",
