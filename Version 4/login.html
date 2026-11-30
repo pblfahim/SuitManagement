@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Suit Management System v3.0 | Pubali Bank PLC.</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+  <main id="login-view" class="login-screen" aria-label="Login to Suit Management System">
+    <div class="login-ambient-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <!-- Left Emerald Glass Hero Column -->
+    <section class="login-left" aria-label="Pubali Bank Suit Management Overview">
+      <div class="login-grid-bg" aria-hidden="true"></div>
+
+      <div class="login-brand position-relative">
+        <img src="assets/images/pubali-bank-logo-white.svg" alt="Pubali Bank PLC." class="login-brand-logo">
+      </div>
+
+      <div class="login-hero position-relative">
+        <div class="login-illustration-wrap" aria-hidden="true">
+          <svg viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Legal scales and banking glass dossier illustration">
+            <defs>
+              <linearGradient id="glassCardGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.07)"/>
+              </linearGradient>
+              <linearGradient id="glowOrb" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="190" cy="115" r="102" fill="url(#glowOrb)"/>
+            <circle cx="190" cy="115" r="96" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+            <!-- Back Floating Card -->
+            <rect x="46" y="48" width="140" height="96" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+
+            <!-- Main Central Glass Dossier Card -->
+            <rect x="74" y="34" width="236" height="160" rx="18" fill="url(#glassCardGrad)" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>
+            <rect x="94" y="54" width="84" height="10" rx="5" fill="rgba(255,255,255,0.45)"/>
+            <rect x="94" y="72" width="122" height="7" rx="3.5" fill="rgba(255,255,255,0.24)"/>
+
+            <!-- Scales of Justice Icon Badge -->
+            <rect x="234" y="48" width="54" height="54" rx="14" fill="rgba(251,191,36,0.22)" stroke="rgba(251,191,36,0.72)" stroke-width="1.4"/>
+            <path d="M261 59V89M247 67H275M247 67L241 81C241 84 244 86 247 86C250 86 253 84 253 81L247 67ZM275 67L269 81C269 84 272 86 275 86C278 86 281 84 281 81L275 67ZM253 89H269" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Metric Glass Bars -->
+            <rect x="94" y="102" width="196" height="34" rx="10" fill="rgba(15,23,42,0.22)" stroke="rgba(255,255,255,0.18)"/>
+            <circle cx="112" cy="119" r="6.5" fill="#34d399"/>
+            <rect x="126" y="114" width="86" height="5" rx="2.5" fill="rgba(255,255,255,0.82)"/>
+            <rect x="126" y="123" width="54" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+            <rect x="236" y="113" width="40" height="12" rx="6" fill="rgba(52,211,153,0.32)"/>
+
+            <rect x="94" y="144" width="196" height="34" rx="10" fill="rgba(15,23,42,0.16)" stroke="rgba(255,255,255,0.14)"/>
+            <circle cx="112" cy="161" r="6.5" fill="#fbbf24"/>
+            <rect x="126" y="156" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.72)"/>
+            <rect x="126" y="165" width="64" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+            <rect x="236" y="155" width="40" height="12" rx="6" fill="rgba(251,191,36,0.32)"/>
+          </svg>
+        </div>
+
+        <h1 class="login-title">Suit Management System</h1>
+        <p class="login-subtitle">A unified legal operations &amp; recovery tracking platform for Pubali Bank PLC.</p>
+        <div class="login-feature-pills">
+          <span class="login-feature-pill">Artha Rin &amp; CR Tracking</span>
+          <span class="login-feature-pill">Recovery &amp; Cost Ledger</span>
+          <span class="login-feature-pill">Panel Counsel Portal</span>
+        </div>
+      </div>
+
+      <footer class="login-footer position-relative">
+        &copy;2026 Pubali Bank PLC. All Rights Reserved. &bull; <strong>Version 3.0</strong>
+      </footer>
+    </section>
+
+    <!-- Right Frosted Glass Sign-In Form Column -->
+    <section class="login-right" aria-label="PIBS Sign In Form">
+      <div class="login-card">
+        <div class="login-card-header">
+          <span class="login-env-badge"><span class="badge-dot"></span> PIBS Enterprise Portal</span>
+          <h2 class="login-card-title">Welcome back</h2>
+          <p class="login-card-sub">Sign in with your PIBS credentials to continue</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="login-user-id" class="form-label login-label">PIBS User ID</label>
+            <div class="input-icon-wrap">
+              <span class="input-left-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input
+                type="text"
+                class="form-control login-input ps-5"
+                id="login-user-id"
+                name="userId"
+                value="MUSFIGURE"
+                autocomplete="username"
+                placeholder="Enter PIBS User ID"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="login-password" class="form-label login-label mb-0">Password</label>
+              <button type="button" id="forgot-password-link" class="btn btn-link p-0 forgot-password-link">
+                Forgot Password?
+              </button>
+            </div>
+            <div class="input-icon-wrap">
+              <span class="input-left-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input
+                type="password"
+                class="form-control login-input ps-5 pe-5"
+                id="login-password"
+                name="password"
+                value="pubali@2026"
+                autocomplete="current-password"
+                placeholder="Enter Password"
+                required
+              >
+              <button
+                type="button"
+                id="toggle-password-btn"
+                class="btn btn-link password-eye-btn"
+                aria-label="Show password"
+                aria-pressed="false"
+                title="Show / Hide Password"
+              >
+                <svg id="eye-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-icon-closed" class="d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember-user-check" checked>
+              <label class="form-check-label login-remember-label" for="remember-user-check">
+                Remember PIBS ID
+              </label>
+            </div>
+            <span class="login-branch-tag">Dhaka South Zone</span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn login-submit-btn w-100 mt-3">
+            <span>Sign In to Portal</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <p id="login-helper-msg" class="login-helper-msg text-center mt-3 mb-0" role="status" aria-live="polite">
+            Please enter a valid PIBS User ID and Password
+          </p>
+
+          <div class="login-demo-box mt-3">
+            <span class="text-muted small">Demo: <code>MUSFIGURE</code> / <code>pubali@2026</code></span>
+            <button type="button" id="fill-demo-btn" class="btn btn-sm btn-demo-chip">Auto-fill</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header modal-header-pbl">
+          <h5 class="modal-title" id="forgotModalLabel">PIBS Password Reset</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          <p>Suit Management System authenticates via your <strong>Pubali Integrated Banking System (PIBS)</strong> credentials.</p>
+          <p class="mb-0">To reset your PIBS password, contact IT Division Helpdesk (IP: 1700) or use the PIBS self-service portal. For demo access, use User ID <code>MUSFIGURE</code> with password <code>pubali@2026</code>.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
