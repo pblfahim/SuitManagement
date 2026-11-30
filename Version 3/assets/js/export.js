@@ -83,6 +83,7 @@ window.PBL_EXPORT = (function () {
       window.print();
       return;
     }
+    const logoUrl = new URL("assets/images/pubali-bank-logo.svg", window.location.href).href;
     win.document.write(`
       <!DOCTYPE html>
       <html>
@@ -91,8 +92,9 @@ window.PBL_EXPORT = (function () {
         <title>${esc(title)} — Pubali Bank PLC.</title>
         <style>
           body { font-family: Arial, sans-serif; font-size: 11px; color: #111; padding: 18px; }
-          .report-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0b6b41; padding-bottom: 8px; margin-bottom: 12px; }
-          .report-head h2 { margin: 0; color: #0b6b41; font-size: 16px; }
+          .report-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0b6b41; padding-bottom: 8px; margin-bottom: 12px; }
+          .report-head h2 { margin: 2px 0 0; color: #0b6b41; font-size: 15px; }
+          .report-logo { height: 32px; width: auto; display: block; margin-bottom: 4px; }
           table { width: 100%; border-collapse: collapse; }
           th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
           th { background: #0b6b41; color: #fff; }
@@ -103,8 +105,8 @@ window.PBL_EXPORT = (function () {
       <body>
         <div class="report-head">
           <div>
-            <h2>PUBALI BANK PLC. — Suit Management System</h2>
-            <div>${esc(title)}</div>
+            <img src="${esc(logoUrl)}" alt="Pubali Bank PLC." class="report-logo">
+            <h2>Suit Management System &mdash; ${esc(title)}</h2>
           </div>
           <div style="text-align:right;">
             <div>Printed: ${new Date().toLocaleString()}</div>

@@ -105,25 +105,12 @@ body {
   z-index: 2;
 }
 
-.brand-wordmark {
-  line-height: 1.18;
-  color: #ffffff;
-  min-height: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.brand-bn {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.brand-en {
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+.login-brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .login-hero {

@@ -1,31 +1,11 @@
 window.PBL_SVG = (function () {
   function brandLogo(compact, lightText) {
-    const height = compact ? 38 : 48;
-    const bengaliSize = compact ? 11.5 : 14;
-    const engSize = compact ? 10.5 : 13.5;
-    const emblemSize = compact ? 36 : 46;
-    const strokeCol = lightText ? "#ffffff" : "#0b6b41";
-    const textCol = lightText ? "#ffffff" : "#0b6b41";
-    const fillBg = lightText ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.88)";
-    const innerFill = lightText ? "rgba(255,255,255,0.22)" : "rgba(16,185,129,0.16)";
-    const badgeFill = lightText ? "#ffffff" : "#0b6b41";
-    const badgeText = lightText ? "#0b6b41" : "#ffffff";
-
-    return `
-      <div class="d-inline-flex align-items-center gap-2 text-start">
-        <svg width="${emblemSize}" height="${emblemSize}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="${strokeCol}" stroke-width="2.5" fill="${fillBg}"/>
-          <circle cx="32" cy="32" r="22" stroke="${strokeCol}" stroke-width="1.5" stroke-opacity="0.65" fill="none"/>
-          <path d="M32 11 L38 24 L52 24 L41 33 L45 47 L32 39 L19 47 L23 33 L12 24 L26 24 Z" stroke="${strokeCol}" stroke-width="1.8" fill="${innerFill}"/>
-          <circle cx="32" cy="31" r="6.8" fill="${badgeFill}"/>
-          <text x="32" y="33.8" text-anchor="middle" fill="${badgeText}" font-size="7" font-weight="800" font-family="sans-serif">PB</text>
-        </svg>
-        <div style="line-height:1.18;color:${textCol};min-height:${height}px;display:flex;flex-direction:column;justify-content:center;">
-          <div style="font-size:${bengaliSize}px;font-weight:700;letter-spacing:0.01em;">পূবালী ব্যাংক পিএলসি.</div>
-          <div style="font-size:${engSize}px;font-weight:800;letter-spacing:0.03em;">PUBALI BANK PLC.</div>
-        </div>
-      </div>
-    `;
+    const src = lightText
+      ? "assets/images/pubali-bank-logo-white.svg"
+      : "assets/images/pubali-bank-logo.svg";
+    const height = compact ? 36 : 46;
+    const cls = compact ? "sidebar-brand-logo" : "login-brand-logo";
+    return `<img src="${src}" alt="Pubali Bank PLC." class="${cls}" style="height:${height}px;width:auto;max-width:100%;object-fit:contain;">`;
   }
 
   const loginIllustration = `

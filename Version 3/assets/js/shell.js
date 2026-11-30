@@ -276,7 +276,9 @@ window.PBL_SHELL = (function () {
 
   function initShell() {
     const brandEl = document.getElementById("sidebar-brand-logo");
-    if (brandEl) brandEl.innerHTML = window.PBL_SVG.brandLogo(true, false);
+    if (brandEl && !brandEl.querySelector("img")) {
+      brandEl.innerHTML = window.PBL_SVG.brandLogo(true, false);
+    }
 
     const helpEl = document.getElementById("sidebar-help-illustration");
     if (helpEl) helpEl.innerHTML = window.PBL_SVG.sidebarHelpIllustration;
