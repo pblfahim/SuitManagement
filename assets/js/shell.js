@@ -128,6 +128,7 @@ window.PBL_SHELL = (function () {
     document.getElementById("infoModalBody").innerHTML = `
       <h6 class="fw-bold text-success mb-3">Portal Modules Overview</h6>
       <div class="row g-2 mb-3 small">
+        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Dashboard:</strong> Executive portfolio KPIs, status donut &amp; bar analytics, hearing alerts, Supreme Court verification log, and JSON/CSV backup tools.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Suit/Case Entry &amp; View:</strong> Browse all suit files, filter by workflow status, inspect dossiers, export CSV/Excel/PDF/Print, or create new suits.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Search:</strong> Filter suits by next court date range &amp; category, or switch to manual search by Case No., Loan A/C, or Party.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Circulars and Laws:</strong> View &amp; download Bangladesh Bank / PBL circulars and review statutory laws of Bangladesh.</div></div>
