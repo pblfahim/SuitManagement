@@ -10,76 +10,27 @@
 </head>
 <body>
   <main id="login-view" class="login-screen" aria-label="Login to Suit Management System">
-    <div class="login-ambient-orbs" aria-hidden="true">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-    </div>
-
-    <!-- Left Emerald Glass Hero Column -->
-    <section class="login-left" aria-label="Pubali Bank Suit Management Overview">
-      <div class="login-grid-bg" aria-hidden="true"></div>
-
-      <div class="login-brand position-relative">
-        <img src="assets/images/pubali-bank-logo-white.svg" alt="Pubali Bank PLC." class="login-brand-logo">
-      </div>
-
-      <div class="login-hero position-relative">
-        <div class="login-illustration-wrap" aria-hidden="true">
-          <svg viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Legal scales and banking glass dossier illustration">
-            <defs>
-              <linearGradient id="glassCardGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0.07)"/>
-              </linearGradient>
-              <linearGradient id="glowOrb" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
-                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.1"/>
-              </linearGradient>
-            </defs>
-            <circle cx="190" cy="115" r="102" fill="url(#glowOrb)"/>
-            <circle cx="190" cy="115" r="96" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" stroke-dasharray="5 5"/>
-
-            <!-- Back Floating Card -->
-            <rect x="46" y="48" width="140" height="96" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
-
-            <!-- Main Central Glass Dossier Card -->
-            <rect x="74" y="34" width="236" height="160" rx="18" fill="url(#glassCardGrad)" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>
-            <rect x="94" y="54" width="84" height="10" rx="5" fill="rgba(255,255,255,0.45)"/>
-            <rect x="94" y="72" width="122" height="7" rx="3.5" fill="rgba(255,255,255,0.24)"/>
-
-            <!-- Scales of Justice Icon Badge -->
-            <rect x="234" y="48" width="54" height="54" rx="14" fill="rgba(251,191,36,0.22)" stroke="rgba(251,191,36,0.72)" stroke-width="1.4"/>
-            <path d="M261 59V89M247 67H275M247 67L241 81C241 84 244 86 247 86C250 86 253 84 253 81L247 67ZM275 67L269 81C269 84 272 86 275 86C278 86 281 84 281 81L275 67ZM253 89H269" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Metric Glass Bars -->
-            <rect x="94" y="102" width="196" height="34" rx="10" fill="rgba(15,23,42,0.22)" stroke="rgba(255,255,255,0.18)"/>
-            <circle cx="112" cy="119" r="6.5" fill="#34d399"/>
-            <rect x="126" y="114" width="86" height="5" rx="2.5" fill="rgba(255,255,255,0.82)"/>
-            <rect x="126" y="123" width="54" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
-            <rect x="236" y="113" width="40" height="12" rx="6" fill="rgba(52,211,153,0.32)"/>
-
-            <rect x="94" y="144" width="196" height="34" rx="10" fill="rgba(15,23,42,0.16)" stroke="rgba(255,255,255,0.14)"/>
-            <circle cx="112" cy="161" r="6.5" fill="#fbbf24"/>
-            <rect x="126" y="156" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.72)"/>
-            <rect x="126" y="165" width="64" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
-            <rect x="236" y="155" width="40" height="12" rx="6" fill="rgba(251,191,36,0.32)"/>
-          </svg>
+    <header class="login-topbar">
+      <div class="login-topbar-left">
+        <div class="login-clock-pill" aria-live="off">
+          <span class="login-clock-dot" aria-hidden="true"></span>
+          <span id="login-live-time">--:--:-- --</span>
         </div>
-
-        <h1 class="login-title">Suit Management System</h1>
-        <p class="login-subtitle">A unified legal operations &amp; recovery tracking platform for Pubali Bank PLC.</p>
-        <div class="login-feature-pills">
-          <span class="login-feature-pill">Artha Rin &amp; CR Tracking</span>
-          <span class="login-feature-pill">Recovery &amp; Cost Ledger</span>
-          <span class="login-feature-pill">Panel Counsel Portal</span>
-        </div>
+        <span id="login-live-date" class="login-live-date">---, --- --, ----</span>
       </div>
+      <div class="login-topbar-right">
+        <a href="tel:16281" class="login-helpline-pill" aria-label="Call 24/7 Helpline 16281">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>24/7 Helpline: 16281</span>
+        </a>
+      </div>
+    </header>
 
-      <footer class="login-footer position-relative">
-        &copy;2026 Pubali Bank PLC. All Rights Reserved. &bull; <strong>Version 3.0</strong>
-      </footer>
-    </section>
+    <div class="login-main-grid">
+      <!-- Left Enterprise Visual Column (Background Artwork Showcase) -->
+      <section class="login-left" aria-label="Pubali Bank Enterprise Banking Showcase">
+        <div class="login-left-aura" aria-hidden="true"></div>
+      </section>
 
     <!-- Right Frosted Glass Sign-In Form Column -->
     <section class="login-right" aria-label="PIBS Sign In Form">
@@ -177,6 +128,20 @@
         </form>
       </div>
     </section>
+    </div>
+
+    <footer class="login-bottombar">
+      <div class="login-bottom-copy">
+        &copy; 2026 Pubali Bank PLC. All Rights Reserved.
+      </div>
+      <nav class="login-bottom-links" aria-label="Legal and security policies">
+        <a href="#privacy-policy" class="login-bottom-link">Privacy Policy</a>
+        <span class="login-bottom-sep" aria-hidden="true">&bull;</span>
+        <a href="#terms-of-use" class="login-bottom-link">Terms of Use</a>
+        <span class="login-bottom-sep" aria-hidden="true">&bull;</span>
+        <a href="#security-advisory" class="login-bottom-link">Security Advisory</a>
+      </nav>
+    </footer>
   </main>
 
   <!-- Forgot Password Modal -->

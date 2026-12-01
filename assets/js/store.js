@@ -242,6 +242,170 @@ window.PBL_STORE = (function () {
     }
   }
 
+  const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function isoLocal(dt) {
+    return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+  }
+
+  function isoTodayLocal() {
+    return isoLocal(new Date());
+  }
+
+  function parseDateToIso(raw) {
+    if (!raw) return "";
+    const dt = parseDmy(raw);
+    if (!dt || Number.isNaN(dt.getTime())) return "";
+    return isoLocal(dt);
+  }
+
+  function isoToUtcMs(isoStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || ""));
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function diffCalendarDays(isoA, isoB) {
+    const a = isoToUtcMs(isoA);
+    const b = isoToUtcMs(isoB);
+    if (Number.isNaN(a) || Number.isNaN(b)) return NaN;
+    return Math.round((a - b) / 86400000);
+  }
+
+  function formatPrettyDate(raw) {
+    const iso = parseDateToIso(raw);
+    if (!iso) return raw ? String(raw) : "—";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return `${m[3]}-${SHORT_MONTHS[Number(m[2]) - 1]}-${m[1]}`;
+  }
+
+  function relativeDaysLabel(nextIso, refIso) {
+    const baseIso = refIso || isoTodayLocal();
+    const d = diffCalendarDays(nextIso, baseIso);
+    if (Number.isNaN(d)) return "";
+    if (d === 0) return "today";
+    if (d > 0) return `in ${d} day${d === 1 ? "" : "s"}`;
+    const over = Math.abs(d);
+    return `overdue by ${over} day${over === 1 ? "" : "s"}`;
+  }
+
+  function formatCompactBdt(val) {
+    const n = Number(val) || 0;
+    if (n >= 1e7) return `${(n / 1e7).toFixed(2)} Cr`;
+    if (n >= 1e5) return `${(n / 1e5).toFixed(2)} Lakh`;
+    return formatMoney(n);
+  }
+
+  function getSuitClaim(suit) {
+    return Number(suit && suit.suitValue) || 0;
+  }
+
+  function getSuitSecurity(suit) {
+    return Number(suit && suit.securityValue) || 0;
+  }
+
+  function getSuitRecovered(suit) {
+    return ((suit && suit.recoveries) || []).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  }
+
+  function getSuitLegalCost(suit) {
+    return ((suit && suit.costs) || []).reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+  }
+
+  function isSuitDisposed(suit) {
+    return Boolean(suit && ((Array.isArray(suit.disposals) && suit.disposals.length > 0) || suit.status === "disposed"));
+  }
+
+  function getNextHearingMeta(suit, refIso) {
+    const baseIso = refIso || isoTodayLocal();
+    if (isSuitDisposed(suit)) return null;
+    const nextIso = parseDateToIso(suit && suit.nextDate);
+    if (!nextIso) {
+      return { text: "No next date", cls: "chip-amber", days: NaN, nextIso: "" };
+    }
+    const d = diffCalendarDays(nextIso, baseIso);
+    const cls = d < 0 ? "chip-red" : d <= 7 ? "chip-amber" : "chip-teal";
+    return {
+      text: `Next: ${formatPrettyDate(nextIso)} · ${relativeDaysLabel(nextIso, baseIso)}`,
+      cls,
+      days: d,
+      nextIso
+    };
+  }
+
+  function computePortfolioInsights() {
+    const suits = Array.isArray(state.suits) ? state.suits : [];
+    const refIso = isoTodayLocal();
+    const open = suits.filter((s) => !isSuitDisposed(s));
+    const disposed = suits.filter((s) => isSuitDisposed(s));
+
+    const overdue = [];
+    const week = [];
+    const eightToThirty = [];
+    const month = [];
+    const noNext = [];
+    const old3 = [];
+    const old5 = [];
+
+    open.forEach((s) => {
+      const nx = parseDateToIso(s.nextDate);
+      if (!nx) {
+        noNext.push(s);
+      } else {
+        const d = diffCalendarDays(nx, refIso);
+        if (d < 0) overdue.push(s);
+        else {
+          if (d <= 7) week.push(s);
+          if (d > 7 && d <= 30) eightToThirty.push(s);
+          if (d <= 30) month.push(s);
+        }
+      }
+
+      const fl = parseDateToIso(s.filingDate);
+      if (fl) {
+        const years = diffCalendarDays(refIso, fl) / 365.25;
+        if (years > 5) old5.push(s);
+        else if (years >= 3) old3.push(s);
+      }
+    });
+
+    const byNextAsc = (a, b) => (parseDateToIso(a.nextDate) || "9999").localeCompare(parseDateToIso(b.nextDate) || "9999");
+    overdue.sort(byNextAsc);
+    week.sort(byNextAsc);
+    eightToThirty.sort(byNextAsc);
+    month.sort(byNextAsc);
+
+    const totalClaim = suits.reduce((sum, s) => sum + getSuitClaim(s), 0);
+    const totalSecurity = suits.reduce((sum, s) => sum + getSuitSecurity(s), 0);
+    const totalRecovered = suits.reduce((sum, s) => sum + getSuitRecovered(s), 0);
+    const totalCosts = suits.reduce((sum, s) => sum + getSuitLegalCost(s), 0);
+    const recoveryRate = totalClaim > 0 ? (totalRecovered / totalClaim) * 100 : 0;
+
+    return {
+      suits,
+      refIso,
+      open,
+      disposed,
+      overdue,
+      week,
+      eightToThirty,
+      month,
+      noNext,
+      old3,
+      old5,
+      urgentCount: overdue.length + week.length,
+      totalClaim,
+      totalSecurity,
+      totalRecovered,
+      totalCosts,
+      recoveryRate
+    };
+  }
+
   return {
     getState,
     saveState,
@@ -251,6 +415,20 @@ window.PBL_STORE = (function () {
     parseDmy,
     isoToDmy,
     dmyToIso,
+    isoTodayLocal,
+    parseDateToIso,
+    isoToUtcMs,
+    diffCalendarDays,
+    formatPrettyDate,
+    relativeDaysLabel,
+    formatCompactBdt,
+    getSuitClaim,
+    getSuitSecurity,
+    getSuitRecovered,
+    getSuitLegalCost,
+    isSuitDisposed,
+    getNextHearingMeta,
+    computePortfolioInsights,
     normalizeLoanAc,
     compactLoanAc,
     findLoanAccount,

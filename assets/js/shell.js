@@ -128,7 +128,7 @@ window.PBL_SHELL = (function () {
     document.getElementById("infoModalBody").innerHTML = `
       <h6 class="fw-bold text-success mb-3">Portal Modules Overview</h6>
       <div class="row g-2 mb-3 small">
-        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Dashboard:</strong> Executive portfolio KPIs, status donut &amp; bar analytics, hearing alerts, Supreme Court verification log, and JSON/CSV backup tools.</div></div>
+        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Insights Dashboard, Cases, Alerts &amp; Supreme Court:</strong> Track portfolio KPIs, charts, multi-filter case browser, overdue/upcoming hearing alerts, and Supreme Court verification logs.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Suit/Case Entry &amp; View:</strong> Browse all suit files, filter by workflow status, inspect dossiers, export CSV/Excel/PDF/Print, or create new suits.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Search:</strong> Filter suits by next court date range &amp; category, or switch to manual search by Case No., Loan A/C, or Party.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Circulars and Laws:</strong> View &amp; download Bangladesh Bank / PBL circulars and review statutory laws of Bangladesh.</div></div>
@@ -275,6 +275,44 @@ window.PBL_SHELL = (function () {
     return (parts[0] || "MR").slice(0, 2).toUpperCase();
   }
 
+  function updateAlertBadges() {
+    const store = S();
+    if (!store || typeof store.computePortfolioInsights !== "function") return;
+    const count = store.computePortfolioInsights().urgentCount;
+    document.querySelectorAll("[data-alert-badge], #dash-alert-badge").forEach((el) => {
+      el.textContent = String(count);
+      el.classList.toggle("d-none", count === 0);
+    });
+  }
+
+  function copyText(text, successMsg) {
+    const val = String(text || "");
+    if (!val) return;
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "Copied to clipboard.", "success");
+      } catch (_) {
+        showToast("Copy unavailable; please copy manually.", "warning");
+      }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(
+        () => showToast(successMsg || "Copied to clipboard.", "success"),
+        fallback
+      );
+    } else {
+      fallback();
+    }
+  }
+
   function initShell() {
     const brandEl = document.getElementById("sidebar-brand-logo");
     if (brandEl && !brandEl.querySelector("img")) {
@@ -287,6 +325,8 @@ window.PBL_SHELL = (function () {
     document.querySelectorAll(".nav-icon-wrap[data-icon]").forEach((el) => {
       el.innerHTML = window.PBL_SVG.navIcons[el.dataset.icon] || "";
     });
+
+    updateAlertBadges();
 
     const datePillEl = document.getElementById("header-live-date");
     if (datePillEl) {
@@ -372,6 +412,8 @@ window.PBL_SHELL = (function () {
     showModal,
     hideModal,
     showToast,
+    copyText,
+    updateAlertBadges,
     openConfirmModal,
     openSuitDetailModal,
     openCircularModal,

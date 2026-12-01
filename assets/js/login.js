@@ -144,5 +144,72 @@
       persistAuthSession(authPayload, rememberEl.checked);
       window.location.href = "suit-list.html";
     });
+
+    // Live top utility bar clock and formatted date
+    const liveTimeEl = document.getElementById("login-live-time");
+    const liveDateEl = document.getElementById("login-live-date");
+    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function padTwo(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function updateLoginClock() {
+      if (!liveTimeEl && !liveDateEl) return;
+      const now = new Date();
+      if (liveTimeEl) {
+        const hours24 = now.getHours();
+        const ampm = hours24 >= 12 ? "PM" : "AM";
+        const hours12 = hours24 % 12 || 12;
+        liveTimeEl.textContent =
+          padTwo(hours12) + ":" + padTwo(now.getMinutes()) + ":" + padTwo(now.getSeconds()) + " " + ampm;
+      }
+      if (liveDateEl) {
+        liveDateEl.textContent =
+          WEEKDAYS[now.getDay()] + ", " + MONTHS[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();
+      }
+    }
+
+    updateLoginClock();
+    setInterval(updateLoginClock, 1000);
+
+    // Subtle pointer aura drift on the visual showcase when motion is permitted
+    const loginScreen = document.getElementById("login-view");
+    const heroPanel = document.querySelector(".login-left");
+    const allowMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    if (loginScreen && heroPanel && allowMotion) {
+      loginScreen.addEventListener("pointermove", function (e) {
+        const rect = loginScreen.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 28;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+        heroPanel.style.setProperty("--mx", dx.toFixed(2) + "px");
+        heroPanel.style.setProperty("--my", dy.toFixed(2) + "px");
+      });
+      loginScreen.addEventListener("pointerleave", function () {
+        heroPanel.style.setProperty("--mx", "0px");
+        heroPanel.style.setProperty("--my", "0px");
+      });
+    }
+
+    // Policy footer links feedback without hash page jump
+    const POLICY_NOTES = {
+      "#privacy-policy": "Privacy Policy: Portal access is logged under Pubali Bank PLC Data Privacy Standards.",
+      "#terms-of-use": "Terms of Use: Authorized PIBS personnel only. Unauthorized access is strictly prohibited.",
+      "#security-advisory": "Security Advisory: Never share your PIBS password or OTP with anyone."
+    };
+    document.querySelectorAll(".login-bottom-link").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const note = POLICY_NOTES[link.getAttribute("href")];
+        if (note && helperEl) {
+          helperEl.textContent = note;
+          helperEl.classList.remove("text-danger", "fw-bold");
+        }
+      });
+    });
   });
 })();
