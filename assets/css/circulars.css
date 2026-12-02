@@ -1,19 +1,250 @@
-.cir-summary-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* ==================== CIRCULARS & STATUTORY LAWS ==================== */
+.cir-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.3rem;
 }
 
-.cir-stat-pill {
-  font-size: 0.78rem;
+.cir-kpi-card {
+  display: block;
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s var(--pbl-ease), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cir-kpi-card::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -26px;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.22);
+  filter: blur(20px);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.cir-kpi-card.tone-teal::after {
+  background: rgba(13, 148, 136, 0.24);
+}
+
+.cir-kpi-card.tone-amber::after {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+.cir-kpi-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--pbl-primary-border);
+  box-shadow: 0 18px 36px -14px rgba(6, 78, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.cir-kpi-card.is-active {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--pbl-primary);
+  box-shadow: 0 14px 30px -12px rgba(11, 107, 65, 0.26);
+}
+
+.cir-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cir-kpi-label {
+  font-size: 0.69rem;
   font-weight: 700;
-  color: var(--pbl-primary);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: var(--glass-blur-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pbl-text-muted);
+}
+
+.cir-kpi-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pbl-primary-soft);
   border: 1px solid var(--pbl-primary-border);
+  color: var(--pbl-primary);
+  flex-shrink: 0;
+}
+
+.cir-kpi-card.tone-teal .cir-kpi-badge {
+  background: var(--pbl-teal-soft);
+  border-color: rgba(13, 148, 136, 0.28);
+  color: var(--pbl-teal);
+}
+
+.cir-kpi-card.tone-amber .cir-kpi-badge {
+  background: var(--pbl-amber-soft);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--pbl-amber);
+}
+
+.cir-kpi-value {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--pbl-text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.2rem;
+}
+
+.cir-kpi-sub {
+  font-size: 0.72rem;
+  color: var(--pbl-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Circular Cards Grid (mounted inside #cir-left-mount .cases-list-cards) */
+#cir-left-mount .cases-list-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.cir-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 1.1rem 1.2rem;
   box-shadow: var(--glass-shadow-sm);
+  transition: transform 0.18s var(--pbl-ease), border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.cir-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--pbl-primary-border);
+  box-shadow: 0 12px 28px -12px rgba(6, 78, 59, 0.18);
+}
+
+.cir-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.cir-card-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.cir-auth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.62rem;
   border-radius: 999px;
-  padding: 0.38rem 0.95rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cir-auth-bb {
+  background: var(--pbl-teal-soft);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+  color: #0f766e;
+}
+
+.cir-auth-pbl {
+  background: var(--pbl-primary-soft);
+  border: 1px solid var(--pbl-primary-border);
+  color: var(--pbl-primary);
+}
+
+.cir-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: var(--pbl-text-secondary);
+}
+
+.cir-date-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pbl-text-muted);
+  white-space: nowrap;
+}
+
+.cir-card-title {
+  font-size: 0.91rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--pbl-text);
+  margin-bottom: 0.45rem;
+}
+
+.cir-card-summary {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--pbl-text-secondary);
+  margin-bottom: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cir-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.72rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.cir-sl-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pbl-text-muted);
+}
+
+/* Statutory Laws Section */
+.cir-compact-search {
+  width: 205px;
+  height: 34px;
+  font-size: 0.77rem;
+}
+
+.cir-compact-search:focus {
+  width: 225px;
 }
 
 .go-badge-btn {
@@ -24,10 +255,11 @@
   background: rgba(16, 185, 129, 0.12);
   color: var(--pbl-primary);
   font-weight: 700;
-  font-size: 0.78rem;
-  padding: 0.36rem 0.92rem;
+  font-size: 0.76rem;
+  padding: 0.36rem 0.9rem;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.18s var(--pbl-ease);
 }
 
@@ -36,4 +268,188 @@
   border-color: transparent;
   color: #ffffff;
   box-shadow: 0 4px 12px -4px rgba(11, 107, 65, 0.38);
+}
+
+.cir-law-list {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.cir-law-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: var(--glass-shadow-sm);
+  transition: transform 0.16s var(--pbl-ease), border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.cir-law-card:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--pbl-primary-border);
+}
+
+.cir-law-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--pbl-primary);
+  background: var(--pbl-primary-soft);
+  border: 1px solid var(--pbl-primary-border);
+}
+
+.cir-law-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cir-law-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.32rem;
+}
+
+.cir-law-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--pbl-text);
+  margin: 0;
+}
+
+.cir-law-section-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: var(--pbl-primary);
+  white-space: nowrap;
+}
+
+.cir-law-summary {
+  font-size: 0.785rem;
+  line-height: 1.48;
+  color: var(--pbl-text-secondary);
+  margin: 0;
+}
+
+/* PDF Vault */
+.cir-pdf-upload-card {
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(236, 253, 245, 0.58) 100%);
+  border: 1px dashed rgba(11, 107, 65, 0.34);
+}
+
+.cir-pdf-upload-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cir-pdf-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--pbl-primary-soft);
+  border: 1px solid var(--pbl-primary-border);
+  color: var(--pbl-primary);
+}
+
+.cir-pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cir-pdf-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.cir-pdf-item-main {
+  min-width: 0;
+}
+
+.cir-pdf-item-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--pbl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cir-pdf-item-meta {
+  font-size: 0.72rem;
+  color: var(--pbl-text-muted);
+}
+
+.cir-pdf-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  border-radius: 16px;
+  background: var(--glass-bg-inset);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+@media (max-width: 1199.98px) {
+  .cir-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  #cir-left-mount .cases-list-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cir-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .cir-compact-search,
+  .cir-compact-search:focus {
+    width: 100%;
+  }
+}
+
+@media print {
+  .cir-kpi-grid,
+  .cir-intro-actions,
+  .cir-pdf-upload-card,
+  .cir-card-actions {
+    display: none !important;
+  }
 }

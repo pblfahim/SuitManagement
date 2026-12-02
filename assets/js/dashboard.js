@@ -140,7 +140,7 @@
       }
       mount.innerHTML = `
         <div class="dash-banner" role="region" aria-label="Ledger status notice">
-          <span>Metrics, alerts, and logs sync live across <a href="cases.html" class="fw-bold text-decoration-underline">Cases</a>, <a href="alerts.html" class="fw-bold text-decoration-underline">Alerts</a>, <a href="supreme-court.html" class="fw-bold text-decoration-underline">Supreme Court</a>, and Suit List.</span>
+          <span>Metrics, alerts, and logs sync live across <a href="suit-list.html" class="fw-bold text-decoration-underline">Suit List</a>, <a href="alerts.html" class="fw-bold text-decoration-underline">Alerts</a>, and <a href="supreme-court.html" class="fw-bold text-decoration-underline">Supreme Court</a>.</span>
           <button type="button" id="dash-dismiss-banner" class="btn-close btn-sm" aria-label="Dismiss banner"></button>
         </div>
       `;
@@ -167,16 +167,16 @@
         : "No overdue next dates";
 
       kpiMount.innerHTML = `
-        <a class="dash-kpi-card" href="cases.html">
+        <a class="dash-kpi-card" href="suit-list.html">
           <div class="dash-kpi-head">
             <span class="dash-kpi-label">Total Cases</span>
             <span class="dash-kpi-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
           </div>
           <div class="dash-kpi-value">${info.suits.length}</div>
-          <div class="dash-kpi-sub">Browse all cases &rarr;</div>
+          <div class="dash-kpi-sub">Browse all suits &rarr;</div>
         </a>
 
-        <a class="dash-kpi-card kpi-teal" href="cases.html?status=approved">
+        <a class="dash-kpi-card kpi-teal" href="suit-list.html?filter=approved">
           <div class="dash-kpi-head">
             <span class="dash-kpi-label">Active Open</span>
             <span class="dash-kpi-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
@@ -185,7 +185,7 @@
           <div class="dash-kpi-sub">Active litigation pipeline</div>
         </a>
 
-        <a class="dash-kpi-card kpi-emerald" href="cases.html?status=disposed">
+        <a class="dash-kpi-card kpi-emerald" href="suit-list.html">
           <div class="dash-kpi-head">
             <span class="dash-kpi-label">Disposed</span>
             <span class="dash-kpi-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
@@ -410,7 +410,7 @@
                 <span class="section-badge-num">09</span>
                 <h3 class="section-heading">Top 5 Suits by Claim Exposure</h3>
               </div>
-              <a href="cases.html" class="small fw-semibold text-success text-decoration-none">Cases &rarr;</a>
+              <a href="suit-list.html" class="small fw-semibold text-success text-decoration-none">All Suits &rarr;</a>
             </div>
             ${
               top5.length

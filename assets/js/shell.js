@@ -128,9 +128,8 @@ window.PBL_SHELL = (function () {
     document.getElementById("infoModalBody").innerHTML = `
       <h6 class="fw-bold text-success mb-3">Portal Modules Overview</h6>
       <div class="row g-2 mb-3 small">
-        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Insights Dashboard, Cases, Alerts &amp; Supreme Court:</strong> Track portfolio KPIs, charts, multi-filter case browser, overdue/upcoming hearing alerts, and Supreme Court verification logs.</div></div>
-        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Suit/Case Entry &amp; View:</strong> Browse all suit files, filter by workflow status, inspect dossiers, export CSV/Excel/PDF/Print, or create new suits.</div></div>
-        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Search:</strong> Filter suits by next court date range &amp; category, or switch to manual search by Case No., Loan A/C, or Party.</div></div>
+        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Insights Dashboard, Alerts &amp; Supreme Court:</strong> Track portfolio KPIs, charts, overdue/upcoming hearing alerts, and Supreme Court verification logs.</div></div>
+        <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Suit/Case Entry, View &amp; Search:</strong> Browse suit files in list or card view, filter by workflow status, date range, category, or keyword, inspect dossiers, export CSV/Excel/PDF/Print, or create new suits.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Circulars and Laws:</strong> View &amp; download Bangladesh Bank / PBL circulars and review statutory laws of Bangladesh.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Law Officer &amp; Panel Lawyer:</strong> Add, edit, remove, and export official rosters across zones and districts.</div></div>
         <div class="col-md-6"><div class="p-3 glass-dossier-box h-100"><strong>Panel Lawyer's Opinion:</strong> Log Loan A/C related or general legal opinions and drafts.</div></div>
@@ -442,8 +441,8 @@ window.PBL_SHELL = (function () {
               <tr><th class="text-muted">Case Nature</th><td>${esc(suit.caseNature)}</td></tr>
               <tr><th class="text-muted">Filing / Next Date</th><td>${esc(suit.filingDate)} &rarr; <strong>${esc(suit.nextDate)}</strong></td></tr>
               <tr><th class="text-muted">Present Position</th><td><span class="badge bg-success-subtle text-success border border-success-subtle">${esc(suit.presentPosition)}</span></td></tr>
-              <tr><th class="text-muted">Plaintiff</th><td>${esc(suit.plaintiff)}</td></tr>
-              <tr><th class="text-muted">Defendant</th><td>${esc(suit.defendant)}</td></tr>
+              <tr><th class="text-muted">${esc(suit.plaintiffRole || "Plaintiff")}</th><td>${esc(suit.plaintiff)}</td></tr>
+              <tr><th class="text-muted">${esc(suit.defendantRole || "Defendant")}</th><td>${esc(suit.defendant)}</td></tr>
             </table>
           </div>
         </div>

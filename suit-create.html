@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Suit — Suit Management System | Pubali Bank PLC.</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/common.css">
   <link rel="stylesheet" href="assets/css/suit-create.css">
 </head>
+
 <body>
   <div class="app-shell">
     <div id="sidebar-backdrop" class="sidebar-backdrop d-lg-none"></div>
 
     <aside id="app-sidebar" class="app-sidebar" aria-label="Primary Navigation">
       <div class="sidebar-brand-wrap">
-        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC." class="sidebar-brand-logo"></div>
-        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Close sidebar">&times;</button>
+        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC."
+            class="sidebar-brand-logo"></div>
+        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+          aria-label="Close sidebar">&times;</button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Suit Management Modules">
@@ -26,12 +31,6 @@
             <a class="sidebar-nav-item" href="dashboard.html">
               <span class="nav-icon-wrap" data-icon="dashboard"></span>
               <span class="nav-label">Insights Dashboard</span>
-            </a>
-          </li>
-          <li>
-            <a class="sidebar-nav-item" href="cases.html">
-              <span class="nav-icon-wrap" data-icon="cases"></span>
-              <span class="nav-label">Cases</span>
             </a>
           </li>
           <li>
@@ -52,15 +51,15 @@
         <div class="sidebar-nav-section">Suits &amp; Search</div>
         <ul class="list-unstyled mb-0">
           <li>
-            <a class="sidebar-nav-item active" aria-current="page" href="suit-list.html">
-              <span class="nav-icon-wrap" data-icon="scales"></span>
-              <span class="nav-label">Suit/Case Entry &amp; View</span>
-            </a>
+              <a class="sidebar-nav-item" href="suit-list.html">
+                <span class="nav-icon-wrap" data-icon="scales"></span>
+                <span class="nav-label">View Suit/Case</span>
+              </a>
           </li>
           <li>
-            <a class="sidebar-nav-item" href="search.html">
-              <span class="nav-icon-wrap" data-icon="search"></span>
-              <span class="nav-label">Search</span>
+            <a class="sidebar-nav-item active" aria-current="page" href="suit-create.html">
+              <span class="nav-icon-wrap" data-icon="create"></span>
+              <span class="nav-label">Create Suit</span>
             </a>
           </li>
         </ul>
@@ -130,7 +129,8 @@
         <div class="header-content container-fluid px-0">
           <div class="d-flex align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Open navigation menu">&#9776;</button>
+              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+                aria-label="Open navigation menu">&#9776;</button>
               <div>
                 <div class="header-breadcrumb" id="page-breadcrumb">Suit Management / Create Suit</div>
                 <h1 class="header-title mb-0" id="page-title">Create Suit</h1>
@@ -142,7 +142,8 @@
                 <div class="header-user-avatar" id="header-user-avatar">MR</div>
                 <div class="header-user-meta">
                   <div class="header-user-name" id="header-user-name">MUSFIGURE RAHAMAN</div>
-                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE</div>
+                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE
+                  </div>
                 </div>
               </div>
             </div>
@@ -154,7 +155,8 @@
         <div class="page-intro">
           <div>
             <h2 class="page-intro-title" id="intro-heading">New Suit / Case File Entry</h2>
-            <p class="page-intro-sub">Complete initiator details, case particulars, linked loan account, collateral security, and assigned legal team.</p>
+            <p class="page-intro-sub">Complete initiator details, case particulars, linked loan account, collateral
+              security, and assigned legal team.</p>
           </div>
           <a href="suit-list.html" class="btn btn-pbl-soft">&larr; View All Suits</a>
         </div>
@@ -208,7 +210,8 @@
             <div class="inner-subcard">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="pbl-form-label" for="cs-suit-category">Suit/Case Category<span class="req-star">*</span></label>
+                  <label class="pbl-form-label" for="cs-suit-category">Suit/Case Category<span
+                      class="req-star">*</span></label>
                   <select id="cs-suit-category" class="form-select form-select-sm-pbl" required></select>
                 </div>
                 <div class="col-md-6">
@@ -218,7 +221,8 @@
                   </select>
                 </div>
                 <div class="col-md-4">
-                  <label class="pbl-form-label" for="cs-case-category">Case Category<span class="req-star">*</span></label>
+                  <label class="pbl-form-label" for="cs-case-category">Case Category<span
+                      class="req-star">*</span></label>
                   <select id="cs-case-category" class="form-select form-select-sm-pbl" required>
                     <option value="">--Choose Case Category--</option>
                   </select>
@@ -242,15 +246,18 @@
               <div class="row g-3">
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-case-no">Suit/Case No.<span class="req-star">*</span></label>
-                  <input type="text" id="cs-case-no" class="form-control form-control-sm-pbl" placeholder="e.g. Artha Rin Suit No. 120/2026" required>
+                  <input type="text" id="cs-case-no" class="form-control form-control-sm-pbl"
+                    placeholder="e.g. Artha Rin Suit No. 120/2026" required>
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-year">Year</label>
-                  <input type="number" id="cs-year" class="form-control form-control-sm-pbl" value="2026" placeholder="2026">
+                  <input type="number" id="cs-year" class="form-control form-control-sm-pbl" value="2026"
+                    placeholder="2026">
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-value">Suit Value (BDT)</label>
-                  <input type="number" step="0.01" id="cs-value" class="form-control form-control-sm-pbl" placeholder="0.00">
+                  <input type="number" step="0.01" id="cs-value" class="form-control form-control-sm-pbl"
+                    placeholder="0.00">
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-filing-date">Filing Date</label>
@@ -272,16 +279,49 @@
             <div class="inner-subcard mb-0">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="pbl-form-label" for="cs-plaintiff">Plaintiff/Petitioner/Complainant</label>
-                  <input type="text" id="cs-plaintiff" class="form-control form-control-sm-pbl" value="Pubali Bank PLC.">
+                  <div class="party-role-radios" role="radiogroup" aria-label="Plaintiff party role">
+                    <label class="party-role-option" for="cs-plaintiff-role-plaintiff">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-plaintiff" value="Plaintiff" checked>
+                      <span>Plaintiff</span>
+                    </label>
+                    <label class="party-role-option" for="cs-plaintiff-role-petitioner">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-petitioner" value="Petitioner">
+                      <span>Petitioner</span>
+                    </label>
+                    <label class="party-role-option" for="cs-plaintiff-role-complainant">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-complainant" value="Complainant">
+                      <span>Complainant</span>
+                    </label>
+                  </div>
+                  <input type="text" id="cs-plaintiff" class="form-control form-control-sm-pbl"
+                    value="Pubali Bank PLC." aria-label="Plaintiff">
                 </div>
                 <div class="col-md-6">
-                  <label class="pbl-form-label" for="cs-defendant">Defendant/Opposite/Accused/Respondent</label>
-                  <input type="text" id="cs-defendant" class="form-control form-control-sm-pbl" placeholder="Borrower / Opposite party name">
+                  <div class="party-role-radios" role="radiogroup" aria-label="Defendant party role">
+                    <label class="party-role-option" for="cs-defendant-role-defendant">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-defendant" value="Defendant" checked>
+                      <span>Defendant</span>
+                    </label>
+                    <label class="party-role-option" for="cs-defendant-role-opposite">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-opposite" value="Opposite">
+                      <span>Opposite</span>
+                    </label>
+                    <label class="party-role-option" for="cs-defendant-role-accused">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-accused" value="Accused">
+                      <span>Accused</span>
+                    </label>
+                    <label class="party-role-option" for="cs-defendant-role-respondent">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-respondent" value="Respondent">
+                      <span>Respondent</span>
+                    </label>
+                  </div>
+                  <input type="text" id="cs-defendant" class="form-control form-control-sm-pbl"
+                    placeholder="Borrower / Opposite party name" aria-label="Defendant">
                 </div>
                 <div class="col-12">
                   <label class="pbl-form-label" for="cs-additional-ref">Additional Information / Ref. A/C</label>
-                  <textarea id="cs-additional-ref" rows="2" class="form-control form-control-sm-pbl" placeholder="Optional reference account or filing notes"></textarea>
+                  <textarea id="cs-additional-ref" rows="2" class="form-control form-control-sm-pbl"
+                    placeholder="Optional reference account or filing notes"></textarea>
                 </div>
               </div>
             </div>
@@ -293,17 +333,21 @@
               <span class="section-badge-num">3</span>
               <h3 class="section-heading">Loan A/C Information</h3>
             </div>
-            <p class="small text-muted mb-3">Enter the 3-segment Loan A/C number and press <kbd>Enter</kbd> or click <strong>Fetch A/C</strong> to link the account.</p>
+            <p class="small text-muted mb-3">Enter the 3-segment Loan A/C number and press <kbd>Enter</kbd> or click
+              <strong>Fetch A/C</strong> to link the account.</p>
 
             <div class="row g-3 align-items-end mb-3">
               <div class="col-lg-6">
                 <label class="pbl-form-label">Loan A/C<span class="req-star">*</span></label>
                 <div class="loan-ac-group">
-                  <input type="text" id="cs-ac-1" maxlength="6" class="form-control form-control-sm-pbl loan-part" placeholder="3555">
+                  <input type="text" id="cs-ac-1" maxlength="6" class="form-control form-control-sm-pbl loan-part"
+                    placeholder="3555">
                   <span class="loan-ac-dash">-</span>
-                  <input type="text" id="cs-ac-2" maxlength="4" class="form-control form-control-sm-pbl loan-part" placeholder="101">
+                  <input type="text" id="cs-ac-2" maxlength="4" class="form-control form-control-sm-pbl loan-part"
+                    placeholder="101">
                   <span class="loan-ac-dash">-</span>
-                  <input type="text" id="cs-ac-3" maxlength="8" class="form-control form-control-sm-pbl loan-part" placeholder="182719">
+                  <input type="text" id="cs-ac-3" maxlength="8" class="form-control form-control-sm-pbl loan-part"
+                    placeholder="182719">
                   <button type="button" id="cs-ac-fetch-btn" class="btn btn-pbl-green text-nowrap">Fetch A/C</button>
                 </div>
                 <div class="sample-ac-chips" id="cs-sample-chips"></div>
@@ -335,11 +379,13 @@
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-nature">Security Nature</label>
-                <input type="text" id="cs-sec-nature" class="form-control form-control-sm-pbl" placeholder="e.g. Registered Mortgage">
+                <input type="text" id="cs-sec-nature" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. Registered Mortgage">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-name">Name / Description</label>
-                <input type="text" id="cs-sec-name" class="form-control form-control-sm-pbl" placeholder="Property / Instrument title">
+                <input type="text" id="cs-sec-name" class="form-control form-control-sm-pbl"
+                  placeholder="Property / Instrument title">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-mouza">Mouza</label>
@@ -351,11 +397,13 @@
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-area">Area</label>
-                <input type="text" id="cs-sec-area" class="form-control form-control-sm-pbl" placeholder="e.g. 12 Decimal">
+                <input type="text" id="cs-sec-area" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. 12 Decimal">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-val">Value Amount (BDT)</label>
-                <input type="number" step="0.01" id="cs-sec-val" class="form-control form-control-sm-pbl" placeholder="0.00">
+                <input type="number" step="0.01" id="cs-sec-val" class="form-control form-control-sm-pbl"
+                  placeholder="0.00">
               </div>
               <div class="col-12">
                 <label class="pbl-form-label" for="cs-sec-remarks">Remark / Other Information</label>
@@ -377,11 +425,13 @@
               </div>
               <div class="col-md-6">
                 <label class="pbl-form-label" for="cs-party-pos">Position</label>
-                <input type="text" id="cs-party-pos" class="form-control form-control-sm-pbl" placeholder="e.g. Proprietor / Managing Director">
+                <input type="text" id="cs-party-pos" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. Proprietor / Managing Director">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-party-contact">Contact</label>
-                <input type="text" id="cs-party-contact" class="form-control form-control-sm-pbl" placeholder="01XXXXXXXXX">
+                <input type="text" id="cs-party-contact" class="form-control form-control-sm-pbl"
+                  placeholder="01XXXXXXXXX">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-party-type">Type</label>
@@ -411,12 +461,19 @@
               <div class="col-md-6">
                 <div class="dual-list-panel">
                   <div class="dual-list-header">
-                    <span class="dual-list-title">Zone/Corp. Law Officer List <span class="dt-count-pill" id="cs-lo-avail-count">0</span></span>
-                    <input type="search" id="cs-lo-avail-search" class="dt-search-input" style="width:160px;" placeholder="Filter officers...">
+                    <span class="dual-list-title">Zone/Corp. Law Officer List <span class="dt-count-pill"
+                        id="cs-lo-avail-count">0</span></span>
+                    <input type="search" id="cs-lo-avail-search" class="dt-search-input" style="width:160px;"
+                      placeholder="Filter officers...">
                   </div>
                   <div class="dual-list-scroll">
                     <table class="dual-list-table">
-                      <thead><tr><th>Name (EMP ID)</th><th class="text-center" style="width:70px;">Add</th></tr></thead>
+                      <thead>
+                        <tr>
+                          <th>Name (EMP ID)</th>
+                          <th class="text-center" style="width:70px;">Add</th>
+                        </tr>
+                      </thead>
                       <tbody id="cs-lo-avail-body"></tbody>
                     </table>
                   </div>
@@ -425,12 +482,19 @@
               <div class="col-md-6">
                 <div class="dual-list-panel">
                   <div class="dual-list-header">
-                    <span class="dual-list-title">Involved Law Officers <span class="dt-count-pill" id="cs-lo-inv-count">0</span></span>
-                    <input type="search" id="cs-lo-inv-search" class="dt-search-input" style="width:160px;" placeholder="Filter selected...">
+                    <span class="dual-list-title">Involved Law Officers <span class="dt-count-pill"
+                        id="cs-lo-inv-count">0</span></span>
+                    <input type="search" id="cs-lo-inv-search" class="dt-search-input" style="width:160px;"
+                      placeholder="Filter selected...">
                   </div>
                   <div class="dual-list-scroll">
                     <table class="dual-list-table">
-                      <thead><tr><th>Name (EMP ID)</th><th class="text-center" style="width:70px;">Remove</th></tr></thead>
+                      <thead>
+                        <tr>
+                          <th>Name (EMP ID)</th>
+                          <th class="text-center" style="width:70px;">Remove</th>
+                        </tr>
+                      </thead>
                       <tbody id="cs-lo-inv-body"></tbody>
                     </table>
                   </div>
@@ -458,12 +522,20 @@
               <div class="col-md-6">
                 <div class="dual-list-panel">
                   <div class="dual-list-header">
-                    <span class="dual-list-title">Panel Lawyer List <span class="dt-count-pill" id="cs-pl-avail-count">0</span></span>
-                    <input type="search" id="cs-pl-avail-search" class="dt-search-input" style="width:160px;" placeholder="Filter lawyers...">
+                    <span class="dual-list-title">Panel Lawyer List <span class="dt-count-pill"
+                        id="cs-pl-avail-count">0</span></span>
+                    <input type="search" id="cs-pl-avail-search" class="dt-search-input" style="width:160px;"
+                      placeholder="Filter lawyers...">
                   </div>
                   <div class="dual-list-scroll">
                     <table class="dual-list-table">
-                      <thead><tr><th>Name (MEM. ID)</th><th>District</th><th class="text-center" style="width:70px;">Add</th></tr></thead>
+                      <thead>
+                        <tr>
+                          <th>Name (MEM. ID)</th>
+                          <th>District</th>
+                          <th class="text-center" style="width:70px;">Add</th>
+                        </tr>
+                      </thead>
                       <tbody id="cs-pl-avail-body"></tbody>
                     </table>
                   </div>
@@ -472,12 +544,20 @@
               <div class="col-md-6">
                 <div class="dual-list-panel">
                   <div class="dual-list-header">
-                    <span class="dual-list-title">Involved Panel Lawyers <span class="dt-count-pill" id="cs-pl-inv-count">0</span></span>
-                    <input type="search" id="cs-pl-inv-search" class="dt-search-input" style="width:160px;" placeholder="Filter selected...">
+                    <span class="dual-list-title">Involved Panel Lawyers <span class="dt-count-pill"
+                        id="cs-pl-inv-count">0</span></span>
+                    <input type="search" id="cs-pl-inv-search" class="dt-search-input" style="width:160px;"
+                      placeholder="Filter selected...">
                   </div>
                   <div class="dual-list-scroll">
                     <table class="dual-list-table">
-                      <thead><tr><th>Name (MEM. ID)</th><th>District</th><th class="text-center" style="width:70px;">Remove</th></tr></thead>
+                      <thead>
+                        <tr>
+                          <th>Name (MEM. ID)</th>
+                          <th>District</th>
+                          <th class="text-center" style="width:70px;">Remove</th>
+                        </tr>
+                      </thead>
                       <tbody id="cs-pl-inv-body"></tbody>
                     </table>
                   </div>
@@ -492,7 +572,8 @@
               </label>
             </div>
             <div id="cs-add-panel-extra" class="mt-2 d-none">
-              <input type="text" id="cs-add-panel-note" class="form-control form-control-sm-pbl" placeholder="Enter additional senior/associate lawyer name and contact">
+              <input type="text" id="cs-add-panel-note" class="form-control form-control-sm-pbl"
+                placeholder="Enter additional senior/associate lawyer name and contact">
             </div>
           </div>
 
@@ -541,9 +622,12 @@
     </div>
   </div>
 
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite"
+    aria-atomic="true"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
   <script src="assets/js/svg-assets.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/store.js"></script>
@@ -551,4 +635,5 @@
   <script src="assets/js/shell.js"></script>
   <script src="assets/js/suit-create.js"></script>
 </body>
+
 </html>

@@ -104,6 +104,42 @@
     zoneEl.addEventListener("change", () => populateBranches(""));
     branchEl.addEventListener("change", () => populateSubBranches(""));
 
+    /**
+     * Read the selected value for a party-role radio group.
+     */
+    function getSelectedPartyRole(groupName, fallback) {
+      const checked = document.querySelector(`input[name="${groupName}"]:checked`);
+      return checked ? checked.value : fallback;
+    }
+
+    /**
+     * Select a party-role radio option and sync the linked input's accessible label.
+     */
+    function setSelectedPartyRole(groupName, inputId, role, fallback) {
+      const target = role || fallback;
+      const radios = Array.from(document.querySelectorAll(`input[name="${groupName}"]`));
+      const match = radios.find((r) => r.value === target) || radios.find((r) => r.value === fallback) || radios[0];
+      if (match) match.checked = true;
+      const inputEl = document.getElementById(inputId);
+      if (inputEl && match) inputEl.setAttribute("aria-label", match.value);
+    }
+
+    /**
+     * Keep a party text input's aria-label synced with its radio group selection.
+     */
+    function wirePartyRoleGroup(groupName, inputId, fallback) {
+      document.querySelectorAll(`input[name="${groupName}"]`).forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const inputEl = document.getElementById(inputId);
+          if (inputEl && radio.checked) inputEl.setAttribute("aria-label", radio.value);
+        });
+      });
+      setSelectedPartyRole(groupName, inputId, getSelectedPartyRole(groupName, fallback), fallback);
+    }
+
+    wirePartyRoleGroup("cs-plaintiff-role", "cs-plaintiff", "Plaintiff");
+    wirePartyRoleGroup("cs-defendant-role", "cs-defendant", "Defendant");
+
     if (editingSuit) {
       zoneEl.value = editingSuit.zone;
       populateBranches(editingSuit.branch);
@@ -118,6 +154,8 @@
       document.getElementById("cs-filing-date").value = store.dmyToIso(editingSuit.filingDate);
       document.getElementById("cs-next-date").value = store.dmyToIso(editingSuit.nextDate);
       document.getElementById("cs-position").value = editingSuit.presentPosition || "";
+      setSelectedPartyRole("cs-plaintiff-role", "cs-plaintiff", editingSuit.plaintiffRole, "Plaintiff");
+      setSelectedPartyRole("cs-defendant-role", "cs-defendant", editingSuit.defendantRole, "Defendant");
       document.getElementById("cs-plaintiff").value = editingSuit.plaintiff || "";
       document.getElementById("cs-defendant").value = editingSuit.defendant || "";
       document.getElementById("cs-additional-ref").value = editingSuit.additionalRef || "";
@@ -393,7 +431,9 @@
         nextDate: store.isoToDmy(document.getElementById("cs-next-date").value) || "15/12/2026",
         presentPosition: document.getElementById("cs-position").value || "Report",
         suitValue: Number(document.getElementById("cs-value").value) || 0,
+        plaintiffRole: getSelectedPartyRole("cs-plaintiff-role", "Plaintiff"),
         plaintiff: document.getElementById("cs-plaintiff").value.trim() || "Pubali Bank PLC.",
+        defendantRole: getSelectedPartyRole("cs-defendant-role", "Defendant"),
         defendant: document.getElementById("cs-defendant").value.trim() || document.getElementById("cs-party-name").value.trim(),
         additionalRef: document.getElementById("cs-additional-ref").value.trim(),
         loanAcNo,

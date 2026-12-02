@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supreme Court Lookup &amp; Log — Suit Management System | Pubali Bank PLC.</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/common.css">
   <link rel="stylesheet" href="assets/css/supreme-court.css">
 </head>
+
 <body>
   <div class="app-shell">
     <div id="sidebar-backdrop" class="sidebar-backdrop d-lg-none"></div>
 
     <aside id="app-sidebar" class="app-sidebar" aria-label="Primary Navigation">
       <div class="sidebar-brand-wrap">
-        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC." class="sidebar-brand-logo"></div>
-        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Close sidebar">&times;</button>
+        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC."
+            class="sidebar-brand-logo"></div>
+        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+          aria-label="Close sidebar">&times;</button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Suit Management Modules">
@@ -26,12 +31,6 @@
             <a class="sidebar-nav-item" href="dashboard.html">
               <span class="nav-icon-wrap" data-icon="dashboard"></span>
               <span class="nav-label">Insights Dashboard</span>
-            </a>
-          </li>
-          <li>
-            <a class="sidebar-nav-item" href="cases.html">
-              <span class="nav-icon-wrap" data-icon="cases"></span>
-              <span class="nav-label">Cases</span>
             </a>
           </li>
           <li>
@@ -54,13 +53,13 @@
           <li>
             <a class="sidebar-nav-item" href="suit-list.html">
               <span class="nav-icon-wrap" data-icon="scales"></span>
-              <span class="nav-label">Suit/Case Entry &amp; View</span>
+              <span class="nav-label">View Suit/Case</span>
             </a>
           </li>
           <li>
-            <a class="sidebar-nav-item" href="search.html">
-              <span class="nav-icon-wrap" data-icon="search"></span>
-              <span class="nav-label">Search</span>
+            <a class="sidebar-nav-item" href="suit-create.html">
+              <span class="nav-icon-wrap" data-icon="create"></span>
+              <span class="nav-label">Create Suit</span>
             </a>
           </li>
         </ul>
@@ -130,7 +129,8 @@
         <div class="header-content container-fluid px-0">
           <div class="d-flex align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Open navigation menu">&#9776;</button>
+              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+                aria-label="Open navigation menu">&#9776;</button>
               <div>
                 <div class="header-breadcrumb">Suit Management / Executive Dashboard / Supreme Court</div>
                 <h1 class="header-title mb-0">Supreme Court Lookup &amp; Log</h1>
@@ -142,7 +142,8 @@
                 <div class="header-user-avatar" id="header-user-avatar">MR</div>
                 <div class="header-user-meta">
                   <div class="header-user-name" id="header-user-name">MUSFIGURE RAHAMAN</div>
-                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE</div>
+                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE
+                  </div>
                 </div>
               </div>
             </div>
@@ -154,18 +155,19 @@
         <div class="page-intro">
           <div>
             <h2 class="page-intro-title">Supreme Court Verification</h2>
-            <p class="page-intro-sub">Copy case numbers to check official cause lists and record court orders, stage updates, and next dates directly onto suit histories.</p>
+            <p class="page-intro-sub">Copy case numbers to check official cause lists and record court orders, stage
+              updates, and next dates directly onto suit histories.</p>
           </div>
           <div class="d-flex gap-2 flex-wrap">
-            <a href="https://www.supremecourt.gov.bd" target="_blank" rel="noopener noreferrer" class="btn btn-pbl-soft">Open supremecourt.gov.bd &nearr;</a>
-            <a href="cases.html" class="btn btn-pbl-green">Browse All Cases</a>
+            <a href="https://www.supremecourt.gov.bd" target="_blank" rel="noopener noreferrer"
+              class="btn btn-pbl-soft">Open supremecourt.gov.bd &nearr;</a>
+            <a href="suit-list.html" class="btn btn-pbl-green">Browse All Suits</a>
           </div>
         </div>
 
         <div class="dash-nav-strip">
           <nav class="dash-segmented-tabs" aria-label="Dashboard Sections">
             <a class="dash-tab-btn" href="dashboard.html">Insights</a>
-            <a class="dash-tab-btn" href="cases.html">Cases</a>
             <a class="dash-tab-btn" href="alerts.html">
               Alerts
               <span id="dash-alert-badge" class="dash-alert-badge d-none" data-alert-badge>0</span>
@@ -197,15 +199,19 @@
                 <h3 class="section-heading">Why There Is No Live Auto-Fetch Here</h3>
               </div>
               <p class="small text-secondary mb-3">
-                The Supreme Court website offers no public CORS API, so a standalone browser page cannot read another website's search results directly. Instead, this screen streamlines verification in three quick steps:
+                The Supreme Court website offers no public CORS API, so a standalone browser page cannot read another
+                website's search results directly. Instead, this screen streamlines verification in three quick steps:
               </p>
               <ol class="small text-secondary ps-3 mb-3 sc-steps-list">
-                <li>Click <strong>Copy Case No.</strong> and open the official <strong>supremecourt.gov.bd</strong> portal.</li>
-                <li>Check the cause list or status there, then enter the order, updated stage, and next hearing date on the left.</li>
+                <li>Click <strong>Copy Case No.</strong> and open the official <strong>supremecourt.gov.bd</strong>
+                  portal.</li>
+                <li>Check the cause list or status there, then enter the order, updated stage, and next hearing date on
+                  the left.</li>
                 <li>Saving immediately updates the suit's next hearing date, alerts queue, and audit timeline.</li>
               </ol>
               <div class="inner-subcard mb-0 small text-secondary">
-                <strong>IT Integration Note:</strong> Automatic court status polling requires an approved server-side service on the bank intranet to query the official portal and feed this frontend.
+                <strong>IT Integration Note:</strong> Automatic court status polling requires an approved server-side
+                service on the bank intranet to query the official portal and feed this frontend.
               </div>
             </div>
 
@@ -272,9 +278,12 @@
     </div>
   </div>
 
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite"
+    aria-atomic="true"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
   <script src="assets/js/svg-assets.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/store.js"></script>
@@ -282,4 +291,5 @@
   <script src="assets/js/shell.js"></script>
   <script src="assets/js/supreme-court.js"></script>
 </body>
+
 </html>

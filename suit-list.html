@@ -34,12 +34,6 @@
             </a>
           </li>
           <li>
-            <a class="sidebar-nav-item" href="cases.html">
-              <span class="nav-icon-wrap" data-icon="cases"></span>
-              <span class="nav-label">Cases</span>
-            </a>
-          </li>
-          <li>
             <a class="sidebar-nav-item" href="alerts.html">
               <span class="nav-icon-wrap" data-icon="alerts"></span>
               <span class="nav-label">Alerts</span>
@@ -59,13 +53,13 @@
           <li>
             <a class="sidebar-nav-item active" aria-current="page" href="suit-list.html">
               <span class="nav-icon-wrap" data-icon="scales"></span>
-              <span class="nav-label">Suit/Case Entry &amp; View</span>
+              <span class="nav-label">View Suit/Case</span>
             </a>
           </li>
           <li>
-            <a class="sidebar-nav-item" href="search.html">
-              <span class="nav-icon-wrap" data-icon="search"></span>
-              <span class="nav-label">Search</span>
+            <a class="sidebar-nav-item" href="suit-create.html">
+              <span class="nav-icon-wrap" data-icon="create"></span>
+              <span class="nav-label">Create Suit</span>
             </a>
           </li>
         </ul>
@@ -172,10 +166,12 @@
         <div class="surface-card">
           <div class="search-mode-bar">
             <div class="search-mode-segmented" role="tablist" aria-label="Search Mode">
-              <button type="button" class="mode-seg-btn active" data-search-mode="category">Category &amp; Date Search</button>
+              <button type="button" class="mode-seg-btn active" data-search-mode="category">Category &amp; Date
+                Search</button>
               <button type="button" class="mode-seg-btn" data-search-mode="manual">Manual Keyword Search</button>
             </div>
-            <span class="text-muted small" id="sr-mode-hint">Filter by next hearing date range and institutional attribute</span>
+            <span class="text-muted small" id="sr-mode-hint">Filter by next hearing date range and institutional
+              attribute</span>
           </div>
 
           <div id="category-search-panel">
@@ -207,15 +203,18 @@
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="pbl-form-label" for="sr-manual-case">Suit / Case No.</label>
-                <input type="text" id="sr-manual-case" class="form-control form-control-sm-pbl" placeholder="e.g. 3366/2026 or Artha Rin">
+                <input type="text" id="sr-manual-case" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. 3366/2026 or Artha Rin">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="sr-manual-ac">Loan A/C No.</label>
-                <input type="text" id="sr-manual-ac" class="form-control form-control-sm-pbl" placeholder="e.g. 3555-101-182719">
+                <input type="text" id="sr-manual-ac" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. 3555-101-182719">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="sr-manual-party">Party / Borrower / Lawyer</label>
-                <input type="text" id="sr-manual-party" class="form-control form-control-sm-pbl" placeholder="Name or Contact No.">
+                <input type="text" id="sr-manual-party" class="form-control form-control-sm-pbl"
+                  placeholder="Name or Contact No.">
               </div>
             </div>
           </div>
@@ -274,7 +273,8 @@
               <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
                 <div>
                   <h4 class="h6 fw-bold mb-0" data-case-field="caseNo">CR Case No. 3366/2026</h4>
-                  <div class="small text-muted" data-case-field="parties">Pubali Bank PLC., Law Division vs. MD. JAHANGIR ALAM</div>
+                  <div class="small text-muted" data-case-field="parties">Pubali Bank PLC., Law Division vs. MD.
+                    JAHANGIR ALAM</div>
                 </div>
                 <div class="d-flex align-items-center gap-1 flex-wrap">
                   <span class="dash-chip chip-teal d-none" data-case-field="disposed">Disposed</span>
@@ -293,10 +293,13 @@
               </div>
               <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-pbl-green btn-sm" data-case-view="suit-1">Open Dossier</button>
-                <a href="update-suit.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="update">Update Status</a>
+                <a href="update-suit.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="update">Update
+                  Status</a>
                 <a href="suit-create.html?edit=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="edit">Edit</a>
-                <a href="supreme-court.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="supreme">Supreme Court Check</a>
-                <button type="button" class="btn btn-outline-danger btn-sm ms-auto" data-case-del="suit-1">Delete</button>
+                <a href="supreme-court.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm"
+                  data-case-link="supreme">Supreme Court Check</a>
+                <button type="button" class="btn btn-outline-danger btn-sm ms-auto"
+                  data-case-del="suit-1">Delete</button>
               </div>
             </article>
           </template>

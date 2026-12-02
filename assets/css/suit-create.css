@@ -71,6 +71,53 @@ kbd {
   scroll-margin-top: 152px;
 }
 
+.party-role-radios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.78rem;
+  margin-bottom: 0.36rem;
+}
+
+.party-role-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin: 0;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--pbl-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.16s ease;
+}
+
+.party-role-option:hover {
+  color: var(--pbl-text);
+}
+
+.party-role-option:has(input:checked) {
+  color: var(--pbl-primary);
+}
+
+.party-role-option .form-check-input {
+  width: 0.92rem;
+  height: 0.92rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-color: rgba(100, 116, 139, 0.55);
+}
+
+.party-role-option .form-check-input:checked {
+  background-color: var(--pbl-primary);
+  border-color: var(--pbl-primary);
+}
+
+.party-role-option .form-check-input:focus {
+  border-color: var(--pbl-primary-bright);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
 @media (max-width: 991.98px) {
   .section-jump-bar {
     position: static;
