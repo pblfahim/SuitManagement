@@ -169,62 +169,61 @@
           </div>
         </div>
 
-        <div class="kpi-grid" id="suit-kpi-grid">
-          <button type="button" class="kpi-card text-start" data-kpi-filter="all">
-            <div class="kpi-head">
-              <span class="kpi-label">Total Suit Files</span>
-              <span class="kpi-icon-badge" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                </svg>
-              </span>
+        <div class="surface-card">
+          <div class="search-mode-bar">
+            <div class="search-mode-segmented" role="tablist" aria-label="Search Mode">
+              <button type="button" class="mode-seg-btn active" data-search-mode="category">Category &amp; Date Search</button>
+              <button type="button" class="mode-seg-btn" data-search-mode="manual">Manual Keyword Search</button>
             </div>
-            <div class="kpi-value" id="kpi-total-suits">0</div>
-            <div class="kpi-sub">All zones &amp; courts</div>
-          </button>
-
-          <div class="kpi-card kpi-emerald">
-            <div class="kpi-head">
-              <span class="kpi-label">Total Claim Value</span>
-              <span class="kpi-icon-badge" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="12" y1="1" x2="12" y2="23" />
-                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                </svg>
-              </span>
-            </div>
-            <div class="kpi-value font-mono-num" id="kpi-total-value">BDT 0.00</div>
-            <div class="kpi-sub">Aggregate suit exposure</div>
+            <span class="text-muted small" id="sr-mode-hint">Filter by next hearing date range and institutional attribute</span>
           </div>
 
-          <button type="button" class="kpi-card kpi-teal text-start" data-kpi-filter="approved">
-            <div class="kpi-head">
-              <span class="kpi-label">Approved Active</span>
-              <span class="kpi-icon-badge" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-              </span>
+          <div id="category-search-panel">
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="pbl-form-label" for="sr-from-date">Next Date From</label>
+                <input type="date" id="sr-from-date" class="form-control form-control-sm-pbl">
+              </div>
+              <div class="col-md-3">
+                <label class="pbl-form-label" for="sr-to-date">Next Date To</label>
+                <input type="date" id="sr-to-date" class="form-control form-control-sm-pbl">
+              </div>
+              <div class="col-md-3">
+                <label class="pbl-form-label" for="sr-category">Category</label>
+                <select id="sr-category" class="form-select form-select-sm-pbl">
+                  <option value="">--Choose a Category--</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="pbl-form-label" for="sr-sub-category">Value</label>
+                <select id="sr-sub-category" class="form-select form-select-sm-pbl">
+                  <option value="">--Please select a category first--</option>
+                </select>
+              </div>
             </div>
-            <div class="kpi-value" id="kpi-approved-suits">0</div>
-            <div class="kpi-sub">Verified case records</div>
-          </button>
+          </div>
 
-          <button type="button" class="kpi-card kpi-amber text-start" data-kpi-filter="need_approval">
-            <div class="kpi-head">
-              <span class="kpi-label">Pending Workflow</span>
-              <span class="kpi-icon-badge" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </span>
+          <div id="manual-search-panel" class="d-none">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="sr-manual-case">Suit / Case No.</label>
+                <input type="text" id="sr-manual-case" class="form-control form-control-sm-pbl" placeholder="e.g. 3366/2026 or Artha Rin">
+              </div>
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="sr-manual-ac">Loan A/C No.</label>
+                <input type="text" id="sr-manual-ac" class="form-control form-control-sm-pbl" placeholder="e.g. 3555-101-182719">
+              </div>
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="sr-manual-party">Party / Borrower / Lawyer</label>
+                <input type="text" id="sr-manual-party" class="form-control form-control-sm-pbl" placeholder="Name or Contact No.">
+              </div>
             </div>
-            <div class="kpi-value" id="kpi-pending-suits">0</div>
-            <div class="kpi-sub">New, edits &amp; approval queue</div>
-          </button>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top border-light-subtle">
+            <button type="button" id="sr-reset-btn" class="btn btn-pbl-soft px-4">Clear Filters</button>
+            <button type="button" id="sr-run-btn" class="btn btn-pbl-teal px-4">Run Search</button>
+          </div>
         </div>
 
         <div class="surface-card">
@@ -243,8 +242,64 @@
               <button type="button" class="suit-tab-btn" data-filter="need_approval" id="tab-need-approval">Need
                 Approval <span class="tab-count">0</span></button>
             </div>
+            <div class="suit-view-toggle" role="group" aria-label="View Mode">
+              <button type="button" class="suit-view-btn is-active" data-view-mode="list" aria-pressed="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <span>List</span>
+              </button>
+              <button type="button" class="suit-view-btn" data-view-mode="card" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span>Cards</span>
+              </button>
+            </div>
           </div>
           <div id="suit-list-table-mount"></div>
+
+          <template id="suit-card-template">
+            <article class="cases-card">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                <div>
+                  <h4 class="h6 fw-bold mb-0" data-case-field="caseNo">CR Case No. 3366/2026</h4>
+                  <div class="small text-muted" data-case-field="parties">Pubali Bank PLC., Law Division vs. MD. JAHANGIR ALAM</div>
+                </div>
+                <div class="d-flex align-items-center gap-1 flex-wrap">
+                  <span class="dash-chip chip-teal d-none" data-case-field="disposed">Disposed</span>
+                  <span class="status-pill status-approved" data-case-field="status">Approved</span>
+                </div>
+              </div>
+              <div class="small text-secondary mb-2" data-case-field="meta">
+                Chief Metropolitan Magistrate Court &bull; CR Case &bull; HEAD OFFICE / LAW DIVISION
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="dash-chip chip-amber" data-case-field="nextDate">Next Hearing: 18/06/2026</span>
+                <span class="dash-chip" data-case-field="stage">Stage: Report</span>
+                <span class="dash-chip font-mono-num" data-case-field="claim">Claim: BDT 888.00</span>
+                <span class="dash-chip font-mono-num" data-case-field="loanAc">A/C: 3555-101-182719</span>
+                <span class="dash-chip" data-case-field="lawyers">Adv. Md. Kamrul Hasan (01711223344)</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-pbl-green btn-sm" data-case-view="suit-1">Open Dossier</button>
+                <a href="update-suit.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="update">Update Status</a>
+                <a href="suit-create.html?edit=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="edit">Edit</a>
+                <a href="supreme-court.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="supreme">Supreme Court Check</a>
+                <button type="button" class="btn btn-outline-danger btn-sm ms-auto" data-case-del="suit-1">Delete</button>
+              </div>
+            </article>
+          </template>
         </div>
       </main>
     </div>

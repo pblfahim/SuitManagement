@@ -152,76 +152,6 @@
       });
     }
 
-    function toggleChip(el, visible, text, className) {
-      if (!el) return;
-      el.classList.toggle("d-none", !visible);
-      if (visible) {
-        if (className) el.className = className;
-        if (text !== undefined) el.textContent = text;
-      }
-    }
-
-    function buildCaseCard(s, refIso) {
-      if (!cardTemplate) return null;
-      const card = cardTemplate.cloneNode(true);
-      const statusMeta = shell.getStatusMeta(s.status);
-      const nextMeta = store.getNextHearingMeta(s, refIso);
-      const lawyers = store.getSuitPanelLawyerDisplay(s).join(", ");
-      const claim = store.getSuitClaim(s);
-      const setField = (name) => card.querySelector(`[data-case-field="${name}"]`);
-
-      const caseNoEl = setField("caseNo");
-      if (caseNoEl) caseNoEl.textContent = s.caseNo || "";
-
-      const partiesEl = setField("parties");
-      if (partiesEl) {
-        partiesEl.textContent = `${s.plaintiff || "Pubali Bank PLC."} vs. ${s.defendant || s.partyName || "—"}`;
-      }
-
-      toggleChip(setField("disposed"), store.isSuitDisposed(s));
-
-      const statusEl = setField("status");
-      if (statusEl) {
-        statusEl.className = `status-pill ${statusMeta.cls}`;
-        statusEl.textContent = statusMeta.label;
-      }
-
-      const metaEl = setField("meta");
-      if (metaEl) {
-        metaEl.textContent = `${s.court || "—"} \u2022 ${s.caseCategory || "—"} \u2022 ${s.zone || ""}${s.branch ? ` / ${s.branch}` : ""}`;
-      }
-
-      toggleChip(
-        setField("nextDate"),
-        Boolean(nextMeta),
-        nextMeta ? nextMeta.text : "",
-        nextMeta ? `dash-chip ${nextMeta.cls}` : ""
-      );
-      toggleChip(setField("stage"), Boolean(s.presentPosition), s.presentPosition ? `Stage: ${s.presentPosition}` : "");
-      toggleChip(setField("claim"), claim > 0, claim > 0 ? `Claim: BDT ${store.formatMoney(claim)}` : "");
-      toggleChip(setField("loanAc"), Boolean(s.loanAcNo), s.loanAcNo ? `A/C: ${s.loanAcNo}` : "");
-      toggleChip(setField("lawyers"), Boolean(lawyers && lawyers !== "—"), lawyers);
-
-      const viewBtn = card.querySelector("[data-case-view]");
-      if (viewBtn) viewBtn.dataset.caseView = s.id;
-
-      const delBtn = card.querySelector("[data-case-del]");
-      if (delBtn) delBtn.dataset.caseDel = s.id;
-
-      const encId = encodeURIComponent(s.id);
-      const linkMap = {
-        update: `update-suit.html?suitId=${encId}`,
-        edit: `suit-create.html?edit=${encId}`,
-        supreme: `supreme-court.html?suitId=${encId}`
-      };
-      Object.entries(linkMap).forEach(([key, href]) => {
-        const link = card.querySelector(`[data-case-link="${key}"]`);
-        if (link) link.setAttribute("href", href);
-      });
-
-      return card;
-    }
-
     function renderList() {
       const refIso = store.isoTodayLocal();
       const suits = getSuits();
@@ -255,7 +185,7 @@
 
       const frag = document.createDocumentFragment();
       list.forEach((s) => {
-        const card = buildCaseCard(s, refIso);
+        const card = shell.buildSuitCard(cardTemplate, s, refIso);
         if (card) frag.appendChild(card);
       });
       mountEl.replaceChildren(frag);
@@ -360,17 +290,7 @@
 
       const delBtn = e.target.closest("[data-case-del]");
       if (delBtn) {
-        const suitId = delBtn.dataset.caseDel;
-        const suit = getSuits().find((s) => s.id === suitId);
-        if (!suit) return;
-        shell.openConfirmModal(`Delete ${suit.caseNo}? This removes the record from local storage.`, () => {
-          const st = store.getState();
-          st.suits = st.suits.filter((s) => s.id !== suitId);
-          store.saveState();
-          renderList();
-          shell.updateAlertBadges();
-          shell.showToast("Suit file deleted.", "success");
-        });
+        shell.confirmDeleteSuit(delBtn.dataset.caseDel, renderList);
       }
     });
 

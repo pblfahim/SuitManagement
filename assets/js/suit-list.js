@@ -1,19 +1,39 @@
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     const store = window.PBL_STORE;
+    const shell = window.PBL_SHELL;
     const esc = store.escapeHtml;
-    const state = store.getState();
+    const mountEl = document.getElementById("suit-list-table-mount");
+    const cardTplEl = document.getElementById("suit-card-template");
+    const cardTemplate =
+      (cardTplEl && cardTplEl.content && cardTplEl.content.querySelector(".cases-card")) ||
+      (cardTplEl && cardTplEl.querySelector(".cases-card")) ||
+      null;
 
     let activeFilter = store.getQueryParam("filter") || "all";
+    let activeViewMode = store.getQueryParam("view") === "card" ? "card" : "list";
+    let mountedTable = null;
 
-    function updateKpisAndTabs() {
-      const counts = store.getSuitCounts();
-      const totalValue = state.suits.reduce((acc, s) => acc + (Number(s.suitValue) || 0), 0);
+    const searchPanel = shell.initSuitSearchPanel({
+      requireSearch: false,
+      onChange: renderTable
+    });
 
-      document.getElementById("kpi-total-suits").textContent = counts.all;
-      document.getElementById("kpi-total-value").textContent = "BDT " + store.formatMoney(totalValue);
-      document.getElementById("kpi-approved-suits").textContent = counts.approved;
-      document.getElementById("kpi-pending-suits").textContent = counts.new + counts.editAllowed + counts.needApproval;
+    function computeFilteredCounts(suits) {
+      if (!searchPanel.hasSearched()) return store.getSuitCounts();
+      const counts = { all: suits.length, approved: 0, new: 0, editAllowed: 0, rejected: 0, needApproval: 0 };
+      suits.forEach((s) => {
+        if (s.status === "approved") counts.approved++;
+        else if (s.status === "new") counts.new++;
+        else if (s.status === "edit_allowed") counts.editAllowed++;
+        else if (s.status === "rejected") counts.rejected++;
+        else if (s.status === "need_approval") counts.needApproval++;
+      });
+      return counts;
+    }
+
+    function updateTabs(scopedSuits) {
+      const counts = computeFilteredCounts(scopedSuits);
 
       document.getElementById("tab-all-count").textContent = counts.all;
       document.getElementById("tab-approved").innerHTML = `Approved <span class="tab-count">${counts.approved}</span>`;
@@ -27,9 +47,22 @@
       });
     }
 
+    function syncViewButtons() {
+      document.querySelectorAll("[data-view-mode]").forEach((btn) => {
+        const isCurrent = btn.dataset.viewMode === activeViewMode;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
+      });
+    }
+
     function renderTable() {
-      updateKpisAndTabs();
-      const filteredSuits = state.suits.filter((s) =>
+      const state = store.getState();
+      const refIso = store.isoTodayLocal();
+      const prevQuery = mountedTable ? mountedTable.getQuery() : "";
+      const scopedSuits = searchPanel.filterSuits(state.suits);
+      updateTabs(scopedSuits);
+      syncViewButtons();
+      const filteredSuits = scopedSuits.filter((s) =>
         activeFilter === "all" ? true : s.status === activeFilter
       );
 
@@ -108,8 +141,8 @@
         }
       ];
 
-      window.PBL_EXPORT.mountTable({
-        container: document.getElementById("suit-list-table-mount"),
+      mountedTable = window.PBL_EXPORT.mountTable({
+        container: mountEl,
         bannerTitle: "All Suit Files",
         tableClass: "pbl-table-accent",
         columns,
@@ -117,9 +150,14 @@
         pageSize: 10,
         exportFilename: "pubali_all_suit_files",
         searchPlaceholder: "Search case, zone, party, lawyer...",
+        initialQuery: prevQuery,
+        viewMode: activeViewMode,
+        exportsInControls: true,
+        controlsAlign: "left",
+        buildCard: (row) => shell.buildSuitCard(cardTemplate, row, refIso),
         onRowAction: (action, id) => {
           if (action === "view-suit") {
-            window.PBL_SHELL.openSuitDetailModal(id, () => renderTable());
+            shell.openSuitDetailModal(id, renderTable);
           }
         }
       });
@@ -132,12 +170,33 @@
       });
     });
 
-    document.querySelectorAll("[data-kpi-filter]").forEach((btn) => {
+    document.querySelectorAll("[data-view-mode]").forEach((btn) => {
       btn.addEventListener("click", function () {
-        activeFilter = this.dataset.kpiFilter;
-        renderTable();
+        const picked = this.dataset.viewMode === "card" ? "card" : "list";
+        if (picked === activeViewMode) return;
+        activeViewMode = picked;
+        syncViewButtons();
+        if (mountedTable) {
+          mountedTable.setViewMode(activeViewMode);
+        } else {
+          renderTable();
+        }
       });
     });
+
+    if (mountEl) {
+      mountEl.addEventListener("click", function (e) {
+        const viewBtn = e.target.closest("[data-case-view]");
+        if (viewBtn) {
+          shell.openSuitDetailModal(viewBtn.dataset.caseView, renderTable);
+          return;
+        }
+        const delBtn = e.target.closest("[data-case-del]");
+        if (delBtn) {
+          shell.confirmDeleteSuit(delBtn.dataset.caseDel, renderTable);
+        }
+      });
+    }
 
     renderTable();
   });

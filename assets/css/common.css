@@ -813,6 +813,10 @@ textarea.form-control-sm-pbl {
   margin-bottom: 1rem;
 }
 
+.dt-controls-bar.dt-controls-bar-left {
+  justify-content: flex-start;
+}
+
 .dt-export-group {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1510,6 +1514,110 @@ textarea.form-control-sm-pbl {
   color: var(--pbl-primary);
 }
 
+.suit-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.suit-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pbl-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s var(--pbl-ease);
+}
+
+.suit-view-btn:hover {
+  color: var(--pbl-text);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.suit-view-btn.is-active {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: var(--pbl-primary);
+  box-shadow: 0 4px 12px -4px rgba(11, 107, 65, 0.22);
+}
+
+.cases-list-cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.cases-card {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--glass-shadow-sm);
+  transition: transform 0.18s var(--pbl-ease), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cases-card:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--pbl-primary-border);
+  box-shadow: 0 10px 26px -10px rgba(6, 78, 59, 0.14);
+}
+
+.search-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+
+.search-mode-segmented {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.mode-seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pbl-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.46rem 1.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s var(--pbl-ease);
+}
+
+.mode-seg-btn:hover {
+  color: var(--pbl-text);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.mode-seg-btn.active {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(13, 148, 136, 0.28);
+  color: var(--pbl-teal);
+  box-shadow: 0 4px 12px -4px rgba(13, 148, 136, 0.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1530,6 +1638,8 @@ textarea.form-control-sm-pbl {
   .dt-controls-bar,
   .dt-footer-bar,
   .suit-toolbar-tabs,
+  .suit-view-toggle,
+  .search-mode-bar,
   .dash-nav-strip,
   .page-intro .btn,
   .btn,

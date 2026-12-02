@@ -138,12 +138,18 @@ window.PBL_EXPORT = (function () {
       exportFilename = "pubali_suit_report",
       showExports = true,
       searchPlaceholder = "Search records...",
+      initialQuery = "",
+      viewMode = "list",
+      buildCard = null,
+      exportsInControls = false,
+      controlsAlign = "between",
       onRowAction
     } = options;
 
     const state = {
-      query: "",
-      page: 1
+      query: initialQuery,
+      page: 1,
+      viewMode: viewMode === "card" && typeof buildCard === "function" ? "card" : "list"
     };
 
     function getFiltered() {
@@ -183,24 +189,32 @@ window.PBL_EXPORT = (function () {
          </div>`
       : "";
 
+    const showExportsInHeader = Boolean(bannerTitle && !exportsInControls);
     const titleHeaderHtml = bannerTitle
       ? `<div class="dt-header-strip">
            <div class="dt-title-block">
              <h3 class="dt-title-text">${esc(bannerTitle)}</h3>
              <span class="dt-count-pill" data-dt-count>0 records</span>
            </div>
-           ${exportHtml}
+           ${showExportsInHeader ? exportHtml : ""}
          </div>`
       : "";
 
+    const controlsLeftSlot =
+      exportsInControls || !bannerTitle
+        ? exportHtml || (controlsAlign === "left" ? "" : "<div></div>")
+        : controlsAlign === "left"
+          ? ""
+          : "<div></div>";
+
     const controlsHtml = `
-      <div class="dt-controls-bar">
-        ${bannerTitle ? "<div></div>" : exportHtml || "<div></div>"}
+      <div class="dt-controls-bar${controlsAlign === "left" ? " dt-controls-bar-left" : ""}">
+        ${controlsLeftSlot}
         <label class="dt-search-wrap mb-0">
           <span class="dt-search-icon" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="search" class="dt-search-input" placeholder="${esc(searchPlaceholder)}" aria-label="Search ${esc(bannerTitle || "table")}">
+          <input type="search" class="dt-search-input" value="${esc(state.query)}" placeholder="${esc(searchPlaceholder)}" aria-label="Search ${esc(bannerTitle || "table")}">
         </label>
       </div>
     `;
@@ -208,12 +222,13 @@ window.PBL_EXPORT = (function () {
     container.innerHTML = `
       ${titleHeaderHtml}
       ${controlsHtml}
-      <div class="pbl-table-responsive">
+      <div class="pbl-table-responsive" data-dt-table-wrap>
         <table class="pbl-table ${tableClass}">
           <thead><tr>${ths}</tr></thead>
           <tbody data-dt-tbody></tbody>
         </table>
       </div>
+      <div class="cases-list-cards d-none" data-dt-cards></div>
       <div class="dt-footer-bar">
         <div data-dt-summary>Showing <strong>0</strong> to <strong>0</strong> of <strong>0</strong> entries</div>
         <div class="dt-pagination" data-dt-pagination></div>
@@ -221,7 +236,9 @@ window.PBL_EXPORT = (function () {
     `;
 
     const countEl = container.querySelector("[data-dt-count]");
+    const tableWrapEl = container.querySelector("[data-dt-table-wrap]");
     const tbodyEl = container.querySelector("[data-dt-tbody]");
+    const cardsEl = container.querySelector("[data-dt-cards]");
     const summaryEl = container.querySelector("[data-dt-summary]");
     const paginationEl = container.querySelector("[data-dt-pagination]");
     const searchEl = container.querySelector(".dt-search-input");
@@ -239,7 +256,22 @@ window.PBL_EXPORT = (function () {
         countEl.textContent = `${total} ${total === 1 ? "record" : "records"}`;
       }
 
-      if (pageRows.length === 0) {
+      const useCards = state.viewMode === "card" && typeof buildCard === "function" && cardsEl;
+      if (tableWrapEl) tableWrapEl.classList.toggle("d-none", Boolean(useCards));
+      if (cardsEl) cardsEl.classList.toggle("d-none", !useCards);
+
+      if (useCards) {
+        if (pageRows.length === 0) {
+          cardsEl.innerHTML = `<div class="dash-empty-box"><p class="small text-muted mb-0">${esc(emptyMessage)}</p></div>`;
+        } else {
+          const frag = document.createDocumentFragment();
+          pageRows.forEach((row, idx) => {
+            const card = buildCard(row, startIdx + idx + 1);
+            if (card) frag.appendChild(card);
+          });
+          cardsEl.replaceChildren(frag);
+        }
+      } else if (pageRows.length === 0) {
         tbodyEl.innerHTML = `<tr><td colspan="${columns.length}" class="text-center py-4 text-muted">${esc(emptyMessage)}</td></tr>`;
       } else {
         tbodyEl.innerHTML = pageRows
@@ -323,7 +355,16 @@ window.PBL_EXPORT = (function () {
     });
 
     updateBodyAndFooter();
-    return { refresh: updateBodyAndFooter };
+    return {
+      refresh: updateBodyAndFooter,
+      setViewMode: function (mode) {
+        state.viewMode = mode === "card" && typeof buildCard === "function" ? "card" : "list";
+        updateBodyAndFooter();
+      },
+      getQuery: function () {
+        return state.query;
+      }
+    };
   }
 
   return {

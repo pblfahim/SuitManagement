@@ -165,6 +165,245 @@ window.PBL_SHELL = (function () {
     return map[status] || { label: status || "Unknown", cls: "status-new" };
   }
 
+  function toggleCardChip(el, visible, text, className) {
+    if (!el) return;
+    el.classList.toggle("d-none", !visible);
+    if (visible) {
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+    }
+  }
+
+  /**
+   * Clone and hydrate a .cases-card HTML template element with suit data.
+   */
+  function buildSuitCard(cardTemplate, suit, refIso) {
+    if (!cardTemplate || !suit) return null;
+    const store = S();
+    const card = cardTemplate.cloneNode(true);
+    const statusMeta = getStatusMeta(suit.status);
+    const nextMeta = store.getNextHearingMeta(suit, refIso || store.isoTodayLocal());
+    const lawyers = store.getSuitPanelLawyerDisplay(suit).join(", ");
+    const claim = store.getSuitClaim(suit);
+    const getField = (name) => card.querySelector(`[data-case-field="${name}"]`);
+
+    const caseNoEl = getField("caseNo");
+    if (caseNoEl) caseNoEl.textContent = suit.caseNo || "";
+
+    const partiesEl = getField("parties");
+    if (partiesEl) {
+      partiesEl.textContent = `${suit.plaintiff || "Pubali Bank PLC."} vs. ${suit.defendant || suit.partyName || "—"}`;
+    }
+
+    toggleCardChip(getField("disposed"), store.isSuitDisposed(suit));
+
+    const statusEl = getField("status");
+    if (statusEl) {
+      statusEl.className = `status-pill ${statusMeta.cls}`;
+      statusEl.textContent = statusMeta.label;
+    }
+
+    const metaEl = getField("meta");
+    if (metaEl) {
+      metaEl.textContent = `${suit.court || "—"} \u2022 ${suit.caseCategory || "—"} \u2022 ${suit.zone || ""}${suit.branch ? ` / ${suit.branch}` : ""}`;
+    }
+
+    toggleCardChip(
+      getField("nextDate"),
+      Boolean(nextMeta),
+      nextMeta ? nextMeta.text : "",
+      nextMeta ? `dash-chip ${nextMeta.cls}` : ""
+    );
+    toggleCardChip(getField("stage"), Boolean(suit.presentPosition), suit.presentPosition ? `Stage: ${suit.presentPosition}` : "");
+    toggleCardChip(getField("claim"), claim > 0, claim > 0 ? `Claim: BDT ${store.formatMoney(claim)}` : "");
+    toggleCardChip(getField("loanAc"), Boolean(suit.loanAcNo), suit.loanAcNo ? `A/C: ${suit.loanAcNo}` : "");
+    toggleCardChip(getField("lawyers"), Boolean(lawyers && lawyers !== "—"), lawyers);
+
+    const viewBtn = card.querySelector("[data-case-view]");
+    if (viewBtn) viewBtn.dataset.caseView = suit.id;
+
+    const delBtn = card.querySelector("[data-case-del]");
+    if (delBtn) delBtn.dataset.caseDel = suit.id;
+
+    const encId = encodeURIComponent(suit.id);
+    const linkMap = {
+      update: `update-suit.html?suitId=${encId}`,
+      edit: `suit-create.html?edit=${encId}`,
+      supreme: `supreme-court.html?suitId=${encId}`
+    };
+    Object.entries(linkMap).forEach(([key, href]) => {
+      const link = card.querySelector(`[data-case-link="${key}"]`);
+      if (link) link.setAttribute("href", href);
+    });
+
+    return card;
+  }
+
+  function confirmDeleteSuit(suitId, onDeleted) {
+    const store = S();
+    const st = store.getState();
+    const suit = (st.suits || []).find((s) => s.id === suitId);
+    if (!suit) return;
+    openConfirmModal(`Delete ${suit.caseNo}? This removes the record from local storage.`, () => {
+      st.suits = st.suits.filter((s) => s.id !== suitId);
+      store.saveState();
+      updateAlertBadges();
+      if (typeof onDeleted === "function") onDeleted(suitId);
+      showToast("Suit file deleted.", "success");
+    });
+  }
+
+  /**
+   * Bind the shared Category & Date / Manual Keyword search card and return a suit filter helper.
+   */
+  function initSuitSearchPanel(options) {
+    const opts = options || {};
+    const store = S();
+    const requireSearch = Boolean(opts.requireSearch);
+    const onChange = opts.onChange;
+    const catEl = document.getElementById("sr-category");
+    const subCatEl = document.getElementById("sr-sub-category");
+    const runBtn = document.getElementById("sr-run-btn");
+    const resetBtn = document.getElementById("sr-reset-btn");
+
+    if (!catEl || !subCatEl || !runBtn || !resetBtn) {
+      return {
+        filterSuits: (list) => (requireSearch ? [] : list),
+        hasSearched: () => false
+      };
+    }
+
+    let isManualMode = false;
+    let searchActive = false;
+
+    const categoryMap = {
+      Zone: (st) => Array.from(new Set(st.suits.map((s) => s.zone))).sort(),
+      Branch: (st) => Array.from(new Set(st.suits.map((s) => s.branch))).sort(),
+      "Present Position": (st) => Array.from(new Set(st.suits.map((s) => s.presentPosition).filter(Boolean))).sort(),
+      "Security Type": (st) => Array.from(new Set(st.suits.map((s) => s.securityNature).filter(Boolean))).sort(),
+      "Case Category": (st) => Array.from(new Set(st.suits.map((s) => s.caseCategory).filter(Boolean))).sort(),
+      "Panel Lawyer": (st) => st.panelLawyers.map((l) => `${l.name} (${l.memId})`),
+      "Law Officer": (st) => st.lawOfficers.map((o) => `${o.name} (${o.empId})`)
+    };
+
+    catEl.innerHTML = `<option value="">--Choose a Category--</option>` +
+      Object.keys(categoryMap).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+    catEl.addEventListener("change", function () {
+      const cat = this.value;
+      if (!cat || !categoryMap[cat]) {
+        subCatEl.innerHTML = `<option value="">--Please select a category first--</option>`;
+        return;
+      }
+      const list = categoryMap[cat](store.getState());
+      subCatEl.innerHTML = `<option value="">--All ${esc(cat)}--</option>` +
+        list.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+    });
+
+    document.querySelectorAll("[data-search-mode]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        isManualMode = this.dataset.searchMode === "manual";
+        document.querySelectorAll("[data-search-mode]").forEach((b) => {
+          b.classList.toggle("active", b === this);
+        });
+        document.getElementById("category-search-panel").classList.toggle("d-none", isManualMode);
+        document.getElementById("manual-search-panel").classList.toggle("d-none", !isManualMode);
+        const hintEl = document.getElementById("sr-mode-hint");
+        if (hintEl) {
+          hintEl.textContent = isManualMode
+            ? "Match partial Case No., Loan A/C segments, borrower name, contact, or lawyer"
+            : "Filter by next hearing date range and institutional attribute";
+        }
+      });
+    });
+
+    function filterSuits(sourceSuits) {
+      const suits = Array.isArray(sourceSuits) ? sourceSuits : [];
+      if (!searchActive) return requireSearch ? [] : suits;
+
+      if (!isManualMode) {
+        const fromIso = document.getElementById("sr-from-date").value;
+        const toIso = document.getElementById("sr-to-date").value;
+        const fromDt = fromIso ? store.parseDmy(fromIso) : null;
+        const toDt = toIso ? store.parseDmy(toIso) : null;
+        const cat = catEl.value;
+        const sub = subCatEl.value;
+
+        return suits.filter((s) => {
+          if (fromDt || toDt) {
+            const nxt = store.parseDmy(s.nextDate);
+            if (!nxt) return false;
+            if (fromDt && nxt < fromDt) return false;
+            if (toDt && nxt > toDt) return false;
+          }
+          if (cat && sub) {
+            if (cat === "Zone" && s.zone !== sub) return false;
+            if (cat === "Branch" && s.branch !== sub) return false;
+            if (cat === "Present Position" && s.presentPosition !== sub) return false;
+            if (cat === "Security Type" && s.securityNature !== sub) return false;
+            if (cat === "Case Category" && s.caseCategory !== sub) return false;
+            if (cat === "Panel Lawyer") {
+              const m = /\(([^)]+)\)$/.exec(sub);
+              if (m && !(s.panelLawyerIds || []).includes(m[1])) return false;
+            }
+            if (cat === "Law Officer") {
+              const m = /\(([^)]+)\)$/.exec(sub);
+              if (m && !(s.lawOfficerIds || []).includes(m[1])) return false;
+            }
+          }
+          return true;
+        });
+      }
+
+      const qCase = document.getElementById("sr-manual-case").value.trim().toLowerCase();
+      const qAc = store.compactLoanAc(document.getElementById("sr-manual-ac").value).toLowerCase();
+      const qParty = document.getElementById("sr-manual-party").value.trim().toLowerCase();
+
+      return suits.filter((s) => {
+        if (qCase && !(`${s.caseNo} ${s.caseCategory}`).toLowerCase().includes(qCase)) return false;
+        if (qAc && !store.compactLoanAc(s.loanAcNo).toLowerCase().includes(qAc)) return false;
+        if (qParty) {
+          const hay = `${s.partyName} ${s.defendant} ${s.partyContact} ${store.getSuitPanelLawyerDisplay(s).join(" ")}`.toLowerCase();
+          if (!hay.includes(qParty)) return false;
+        }
+        return true;
+      });
+    }
+
+    function executeSearch() {
+      searchActive = true;
+      const matches = filterSuits(store.getState().suits);
+      if (typeof onChange === "function") onChange(matches);
+      showToast(`Found ${matches.length} matching suit record(s).`, "info");
+    }
+
+    runBtn.addEventListener("click", executeSearch);
+
+    document.querySelectorAll("#manual-search-panel input").forEach((inp) => {
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          executeSearch();
+        }
+      });
+    });
+
+    resetBtn.addEventListener("click", function () {
+      document.querySelectorAll("#category-search-panel input, #manual-search-panel input").forEach((el) => {
+        el.value = "";
+      });
+      catEl.value = "";
+      subCatEl.innerHTML = `<option value="">--Please select a category first--</option>`;
+      searchActive = false;
+      if (typeof onChange === "function") onChange([]);
+    });
+
+    return {
+      filterSuits,
+      hasSearched: () => searchActive
+    };
+  }
+
   function openSuitDetailModal(suitId, onStatusChange) {
     const store = S();
     const suit = store.getState().suits.find((s) => s.id === suitId);
@@ -418,6 +657,9 @@ window.PBL_SHELL = (function () {
     openSuitDetailModal,
     openCircularModal,
     openNecessaryLawsModal,
-    getStatusMeta
+    getStatusMeta,
+    buildSuitCard,
+    confirmDeleteSuit,
+    initSuitSearchPanel
   };
 })();
