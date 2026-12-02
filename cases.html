@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cases Portfolio Browser — Suit Management System | Pubali Bank PLC.</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/common.css">
   <link rel="stylesheet" href="assets/css/cases.css">
 </head>
+
 <body>
   <div class="app-shell">
     <div id="sidebar-backdrop" class="sidebar-backdrop d-lg-none"></div>
 
     <aside id="app-sidebar" class="app-sidebar" aria-label="Primary Navigation">
       <div class="sidebar-brand-wrap">
-        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC." class="sidebar-brand-logo"></div>
-        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Close sidebar">&times;</button>
+        <div id="sidebar-brand-logo"><img src="assets/images/pubali-bank-logo.svg" alt="Pubali Bank PLC."
+            class="sidebar-brand-logo"></div>
+        <button type="button" id="sidebar-close-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+          aria-label="Close sidebar">&times;</button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Suit Management Modules">
@@ -130,7 +135,8 @@
         <div class="header-content container-fluid px-0">
           <div class="d-flex align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none" aria-label="Open navigation menu">&#9776;</button>
+              <button type="button" id="sidebar-toggle-btn" class="btn btn-sm btn-pbl-soft d-lg-none"
+                aria-label="Open navigation menu">&#9776;</button>
               <div>
                 <div class="header-breadcrumb">Suit Management / Executive Dashboard / Cases</div>
                 <h1 class="header-title mb-0">Cases Portfolio Browser</h1>
@@ -142,7 +148,8 @@
                 <div class="header-user-avatar" id="header-user-avatar">MR</div>
                 <div class="header-user-meta">
                   <div class="header-user-name" id="header-user-name">MUSFIGURE RAHAMAN</div>
-                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE</div>
+                  <div class="header-user-branch" id="header-user-branch">OTHER: ATI BAZAR BRANCH, DHAKA SOUTH ZONE
+                  </div>
                 </div>
               </div>
             </div>
@@ -154,7 +161,8 @@
         <div class="page-intro">
           <div>
             <h2 class="page-intro-title">Cases Explorer</h2>
-            <p class="page-intro-sub">Filter all active and disposed suits by workflow state, court, zone, category, claim exposure, or hearing date.</p>
+            <p class="page-intro-sub">Filter all active and disposed suits by workflow state, court, zone, category,
+              claim exposure, or hearing date.</p>
           </div>
           <div class="d-flex gap-2 flex-wrap">
             <button type="button" id="cases-export-csv-btn" class="btn btn-pbl-soft">Export CSV</button>
@@ -182,9 +190,13 @@
             <div class="cases-search-box">
               <label class="visually-hidden" for="cases-q">Search cases</label>
               <span class="dt-search-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
               </span>
-              <input type="search" id="cases-q" class="form-control form-control-sm-pbl cases-search-input" placeholder="Search case no., loan A/C, party, branch, zone, lawyer...">
+              <input type="search" id="cases-q" class="form-control form-control-sm-pbl cases-search-input"
+                placeholder="Search case no., loan A/C, party, branch, zone, lawyer...">
             </div>
             <div>
               <label class="visually-hidden" for="cases-f-status">Filter by status</label>
@@ -218,7 +230,55 @@
             <button type="button" id="cases-reset-btn" class="btn btn-sm btn-pbl-soft">Reset Filters</button>
           </div>
 
-          <div class="cases-list" id="cases-list-mount"></div>
+          <div class="cases-list">
+            <div class="suit-toolbar-header">
+              <div class="suit-toolbar-tabs" role="tablist" aria-label="Suit File Filters">
+                <button type="button" class="suit-tab-btn is-active" role="tab" aria-selected="true"
+                  data-filter="all">View All <span class="tab-count" id="tab-all-count">0</span></button>
+                <button type="button" class="suit-tab-btn" role="tab" aria-selected="false" data-filter="approved"
+                  id="tab-approved">Approved <span class="tab-count">0</span></button>
+                <button type="button" class="suit-tab-btn" role="tab" aria-selected="false" data-filter="new"
+                  id="tab-new-files">New Files <span class="tab-count">0</span></button>
+                <button type="button" class="suit-tab-btn" role="tab" aria-selected="false" data-filter="edit_allowed"
+                  id="tab-edit-allowed">Edit Allowed <span class="tab-count">0</span></button>
+                <button type="button" class="suit-tab-btn" role="tab" aria-selected="false" data-filter="rejected"
+                  id="tab-rejected">Rejected <span class="tab-count">0</span></button>
+                <button type="button" class="suit-tab-btn" role="tab" aria-selected="false" data-filter="need_approval"
+                  id="tab-need-approval">Need Approval <span class="tab-count">0</span></button>
+              </div>
+            </div>
+            <div class="cases-list-cards" id="cases-list-mount">
+              <article class="cases-card">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                  <div>
+                    <h4 class="h6 fw-bold mb-0" data-case-field="caseNo">CR Case No. 3366/2026</h4>
+                    <div class="small text-muted" data-case-field="parties">Pubali Bank PLC., Law Division vs. MD. JAHANGIR ALAM</div>
+                  </div>
+                  <div class="d-flex align-items-center gap-1 flex-wrap">
+                    <span class="dash-chip chip-teal d-none" data-case-field="disposed">Disposed</span>
+                    <span class="status-pill st-approved" data-case-field="status">Approved</span>
+                  </div>
+                </div>
+                <div class="small text-secondary mb-2" data-case-field="meta">
+                  Chief Metropolitan Magistrate Court &bull; CR Case &bull; HEAD OFFICE / LAW DIVISION
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="dash-chip chip-amber" data-case-field="nextDate">Next Hearing: 18/06/2026</span>
+                  <span class="dash-chip" data-case-field="stage">Stage: Report</span>
+                  <span class="dash-chip font-mono-num" data-case-field="claim">Claim: BDT 888.00</span>
+                  <span class="dash-chip font-mono-num" data-case-field="loanAc">A/C: 3555-101-182719</span>
+                  <span class="dash-chip" data-case-field="lawyers">Adv. Md. Kamrul Hasan (01711223344)</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-pbl-green btn-sm" data-case-view="suit-1">Open Dossier</button>
+                  <a href="update-suit.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="update">Update Status</a>
+                  <a href="suit-create.html?edit=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="edit">Edit</a>
+                  <a href="supreme-court.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="supreme">Supreme Court Check</a>
+                  <button type="button" class="btn btn-outline-danger btn-sm ms-auto" data-case-del="suit-1">Delete</button>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </main>
     </div>
@@ -271,9 +331,12 @@
     </div>
   </div>
 
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite"
+    aria-atomic="true"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
   <script src="assets/js/svg-assets.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/store.js"></script>
@@ -281,4 +344,5 @@
   <script src="assets/js/shell.js"></script>
   <script src="assets/js/cases.js"></script>
 </body>
+
 </html>

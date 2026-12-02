@@ -5,6 +5,9 @@
     const exporter = window.PBL_EXPORT;
     const seed = window.PBL_SEED;
     const esc = store.escapeHtml;
+    const mountEl = document.getElementById("cases-list-mount");
+    const sampleCard = mountEl ? mountEl.querySelector(".cases-card") : null;
+    const cardTemplate = sampleCard ? sampleCard.cloneNode(true) : null;
 
     const filterState = {
       q: "",
@@ -125,14 +128,108 @@
       `;
     }
 
+    function syncStatusTabs() {
+      const counts = store.getSuitCounts();
+      const countByFilter = {
+        all: counts.all,
+        approved: counts.approved,
+        new: counts.new,
+        edit_allowed: counts.editAllowed,
+        rejected: counts.rejected,
+        need_approval: counts.needApproval
+      };
+      const activeTabFilter = filterState.status || "all";
+
+      document.querySelectorAll(".suit-tab-btn[data-filter]").forEach((btn) => {
+        const f = btn.dataset.filter;
+        const badge = btn.querySelector(".tab-count");
+        if (badge && Object.prototype.hasOwnProperty.call(countByFilter, f)) {
+          badge.textContent = countByFilter[f];
+        }
+        const isSelected = f === activeTabFilter;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-selected", String(isSelected));
+      });
+    }
+
+    function toggleChip(el, visible, text, className) {
+      if (!el) return;
+      el.classList.toggle("d-none", !visible);
+      if (visible) {
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+      }
+    }
+
+    function buildCaseCard(s, refIso) {
+      if (!cardTemplate) return null;
+      const card = cardTemplate.cloneNode(true);
+      const statusMeta = shell.getStatusMeta(s.status);
+      const nextMeta = store.getNextHearingMeta(s, refIso);
+      const lawyers = store.getSuitPanelLawyerDisplay(s).join(", ");
+      const claim = store.getSuitClaim(s);
+      const setField = (name) => card.querySelector(`[data-case-field="${name}"]`);
+
+      const caseNoEl = setField("caseNo");
+      if (caseNoEl) caseNoEl.textContent = s.caseNo || "";
+
+      const partiesEl = setField("parties");
+      if (partiesEl) {
+        partiesEl.textContent = `${s.plaintiff || "Pubali Bank PLC."} vs. ${s.defendant || s.partyName || "—"}`;
+      }
+
+      toggleChip(setField("disposed"), store.isSuitDisposed(s));
+
+      const statusEl = setField("status");
+      if (statusEl) {
+        statusEl.className = `status-pill ${statusMeta.cls}`;
+        statusEl.textContent = statusMeta.label;
+      }
+
+      const metaEl = setField("meta");
+      if (metaEl) {
+        metaEl.textContent = `${s.court || "—"} \u2022 ${s.caseCategory || "—"} \u2022 ${s.zone || ""}${s.branch ? ` / ${s.branch}` : ""}`;
+      }
+
+      toggleChip(
+        setField("nextDate"),
+        Boolean(nextMeta),
+        nextMeta ? nextMeta.text : "",
+        nextMeta ? `dash-chip ${nextMeta.cls}` : ""
+      );
+      toggleChip(setField("stage"), Boolean(s.presentPosition), s.presentPosition ? `Stage: ${s.presentPosition}` : "");
+      toggleChip(setField("claim"), claim > 0, claim > 0 ? `Claim: BDT ${store.formatMoney(claim)}` : "");
+      toggleChip(setField("loanAc"), Boolean(s.loanAcNo), s.loanAcNo ? `A/C: ${s.loanAcNo}` : "");
+      toggleChip(setField("lawyers"), Boolean(lawyers && lawyers !== "—"), lawyers);
+
+      const viewBtn = card.querySelector("[data-case-view]");
+      if (viewBtn) viewBtn.dataset.caseView = s.id;
+
+      const delBtn = card.querySelector("[data-case-del]");
+      if (delBtn) delBtn.dataset.caseDel = s.id;
+
+      const encId = encodeURIComponent(s.id);
+      const linkMap = {
+        update: `update-suit.html?suitId=${encId}`,
+        edit: `suit-create.html?edit=${encId}`,
+        supreme: `supreme-court.html?suitId=${encId}`
+      };
+      Object.entries(linkMap).forEach(([key, href]) => {
+        const link = card.querySelector(`[data-case-link="${key}"]`);
+        if (link) link.setAttribute("href", href);
+      });
+
+      return card;
+    }
+
     function renderList() {
       const refIso = store.isoTodayLocal();
       const suits = getSuits();
       const list = getFilteredSuits();
       const countEl = document.getElementById("cases-count");
-      const mountEl = document.getElementById("cases-list-mount");
 
       renderSummaryStrip(suits, list);
+      syncStatusTabs();
       countEl.textContent = `Showing ${list.length} of ${suits.length} suit file${suits.length === 1 ? "" : "s"}`;
 
       if (!suits.length) {
@@ -156,46 +253,12 @@
         return;
       }
 
-      mountEl.innerHTML = list
-        .map((s) => {
-          const statusMeta = shell.getStatusMeta(s.status);
-          const nextMeta = store.getNextHearingMeta(s, refIso);
-          const disposedChip = store.isSuitDisposed(s) ? `<span class="dash-chip chip-teal">Disposed</span>` : "";
-          const lawyers = store.getSuitPanelLawyerDisplay(s).join(", ");
-          const claim = store.getSuitClaim(s);
-          return `
-            <article class="cases-card">
-              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
-                <div>
-                  <h4 class="h6 fw-bold mb-0">${esc(s.caseNo)}</h4>
-                  <div class="small text-muted">${esc(s.plaintiff || "Pubali Bank PLC.")} vs. ${esc(s.defendant || s.partyName || "—")}</div>
-                </div>
-                <div class="d-flex align-items-center gap-1 flex-wrap">
-                  ${disposedChip}
-                  <span class="status-pill ${statusMeta.cls}">${esc(statusMeta.label)}</span>
-                </div>
-              </div>
-              <div class="small text-secondary mb-2">
-                ${esc(s.court || "—")} &bull; ${esc(s.caseCategory || "—")} &bull; ${esc(s.zone || "")}${s.branch ? ` / ${esc(s.branch)}` : ""}
-              </div>
-              <div class="d-flex flex-wrap gap-2 mb-3">
-                ${nextMeta ? `<span class="dash-chip ${nextMeta.cls}">${esc(nextMeta.text)}</span>` : ""}
-                ${s.presentPosition ? `<span class="dash-chip">Stage: ${esc(s.presentPosition)}</span>` : ""}
-                ${claim > 0 ? `<span class="dash-chip font-mono-num">Claim: BDT ${esc(store.formatMoney(claim))}</span>` : ""}
-                ${s.loanAcNo ? `<span class="dash-chip font-mono-num">A/C: ${esc(s.loanAcNo)}</span>` : ""}
-                ${lawyers && lawyers !== "—" ? `<span class="dash-chip">${esc(lawyers)}</span>` : ""}
-              </div>
-              <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-pbl-green btn-sm" data-case-view="${esc(s.id)}">Open Dossier</button>
-                <a href="update-suit.html?suitId=${encodeURIComponent(s.id)}" class="btn btn-pbl-soft btn-sm">Update Status</a>
-                <a href="suit-create.html?edit=${encodeURIComponent(s.id)}" class="btn btn-pbl-soft btn-sm">Edit</a>
-                <a href="supreme-court.html?suitId=${encodeURIComponent(s.id)}" class="btn btn-pbl-soft btn-sm">Supreme Court Check</a>
-                <button type="button" class="btn btn-outline-danger btn-sm ms-auto" data-case-del="${esc(s.id)}">Delete</button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+      const frag = document.createDocumentFragment();
+      list.forEach((s) => {
+        const card = buildCaseCard(s, refIso);
+        if (card) frag.appendChild(card);
+      });
+      mountEl.replaceChildren(frag);
     }
 
     function exportFilteredCsv() {
@@ -277,6 +340,15 @@
     document.getElementById("cases-export-csv-btn").addEventListener("click", exportFilteredCsv);
 
     document.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest(".suit-tab-btn[data-filter]");
+      if (tabBtn) {
+        const picked = tabBtn.dataset.filter;
+        filterState.status = picked === "all" ? "" : picked;
+        document.getElementById("cases-f-status").value = filterState.status;
+        renderList();
+        return;
+      }
+
       const viewBtn = e.target.closest("[data-case-view]");
       if (viewBtn) {
         shell.openSuitDetailModal(viewBtn.dataset.caseView, () => {

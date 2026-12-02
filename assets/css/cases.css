@@ -53,6 +53,15 @@
   gap: 0.85rem;
 }
 
+.cases-list > .suit-toolbar-header {
+  margin-bottom: 0;
+}
+
+.cases-list-cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
 .cases-card {
   background: rgba(255, 255, 255, 0.74);
   border: 1px solid var(--glass-border);
