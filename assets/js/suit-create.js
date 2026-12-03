@@ -53,7 +53,11 @@
     zoneEl.innerHTML = `<option value="">Choose Zone/Division</option>` +
       Object.keys(seed.zones).map((z) => `<option value="${esc(z)}">${esc(z)}</option>`).join("");
 
-    document.getElementById("cs-suit-category").innerHTML =
+    const suitCatEl = document.getElementById("cs-suit-category");
+    const abCourtCatEl = document.getElementById("cs-ab-court-category");
+    const abCourtNameEl = document.getElementById("cs-ab-court-name");
+
+    suitCatEl.innerHTML =
       seed.suitCategories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
     document.getElementById("cs-court").innerHTML = `<option value="">--Choose Court--</option>` +
       seed.courts.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -67,6 +71,91 @@
       seed.positions.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
     document.getElementById("cs-lawyer-district").innerHTML = `<option value="">All Districts</option>` +
       seed.districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+
+    // Populate Suit/Case Against Bank controls
+    const courtCatMap = seed.courtCategories || {};
+    document.getElementById("cs-ab-district").innerHTML = `<option value="">--Choose District--</option>` +
+      seed.districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+    abCourtCatEl.innerHTML = `<option value="">--Choose a Court Category--</option>` +
+      Object.keys(courtCatMap).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    document.getElementById("cs-ab-suit-type").innerHTML = `<option value="">Choose a Case Type</option>` +
+      seed.suitTypes.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    document.getElementById("cs-ab-fixed-for").innerHTML = `<option value="">Choose Next Date For</option>` +
+      seed.positions.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+    document.getElementById("cs-ab-plaintiff-type").innerHTML = `<option value="">Select Option</option>` +
+      (seed.againstPlaintiffTypes || []).map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+
+    function populateAbCourtNames(selectedCourt) {
+      const cat = abCourtCatEl.value;
+      const courtsList = courtCatMap[cat] || [];
+      if (!cat) {
+        abCourtNameEl.innerHTML = `<option value="">--Please select a Court Category--</option>`;
+        return;
+      }
+      abCourtNameEl.innerHTML = `<option value="">--Choose Court Name--</option>` +
+        courtsList.map((c) => `<option value="${esc(c)}" ${selectedCourt === c ? "selected" : ""}>${esc(c)}</option>`).join("");
+    }
+
+    abCourtCatEl.addEventListener("change", () => populateAbCourtNames(""));
+
+    const byBankReqIds = ["cs-court", "cs-case-category", "cs-case-nature", "cs-suit-type", "cs-case-no"];
+    const againstBankReqIds = [
+      "cs-ab-district", "cs-ab-court-category", "cs-ab-court-name",
+      "cs-ab-suit-type", "cs-ab-case-no", "cs-ab-year",
+      "cs-ab-plaintiff-type", "cs-ab-defendant-customer"
+    ];
+
+    function isAgainstBankMode() {
+      return suitCatEl.value === "Suit/Case Against Bank";
+    }
+
+    /**
+     * Toggle section visibility, validation attributes, and numbering between By Bank and Against Bank modes.
+     */
+    function applySuitCategoryMode() {
+      const against = isAgainstBankMode();
+      document.querySelectorAll("[data-by-bank-field], [data-by-bank-only]").forEach((el) => {
+        el.classList.toggle("d-none", against);
+      });
+      document.querySelectorAll("[data-against-bank-field]").forEach((el) => {
+        el.classList.toggle("d-none", !against);
+      });
+      byBankReqIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.required = !against;
+          if (against) el.classList.remove("is-invalid");
+        }
+      });
+      againstBankReqIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.required = against;
+          if (!against) el.classList.remove("is-invalid");
+        }
+      });
+
+      const loSec = document.getElementById("sec-law-officers");
+      const plSec = document.getElementById("sec-panel-lawyers");
+      if (loSec) {
+        const b = loSec.querySelector(".section-badge-num");
+        const h = loSec.querySelector(".section-heading");
+        if (b) b.textContent = against ? "3" : "6";
+        if (h) h.textContent = against ? "Law Officer Information" : "Law Officer Assignment";
+      }
+      if (plSec) {
+        const b = plSec.querySelector(".section-badge-num");
+        const h = plSec.querySelector(".section-heading");
+        if (b) b.textContent = against ? "4" : "7";
+        if (h) h.textContent = against ? "Panel Lawyer Information" : "Panel Lawyer Assignment";
+      }
+      const loPill = document.querySelector('[data-jump-sec="law-officers"]');
+      const plPill = document.querySelector('[data-jump-sec="panel-lawyers"]');
+      if (loPill) loPill.textContent = against ? "3. Law Officers" : "6. Law Officers";
+      if (plPill) plPill.textContent = against ? "4. Panel Lawyers" : "7. Panel Lawyers";
+    }
+
+    suitCatEl.addEventListener("change", applySuitCategoryMode);
 
     function populateBranches(selectedBranch) {
       const z = zoneEl.value;
@@ -124,42 +213,61 @@
     if (editingSuit) {
       zoneEl.value = editingSuit.zone;
       populateBranches(editingSuit.branch);
-      document.getElementById("cs-suit-category").value = editingSuit.suitCategory || seed.suitCategories[0];
-      document.getElementById("cs-court").value = editingSuit.court || "";
-      document.getElementById("cs-case-category").value = editingSuit.caseCategory || "";
-      document.getElementById("cs-case-nature").value = editingSuit.caseNature || "";
-      document.getElementById("cs-suit-type").value = editingSuit.suitType || "";
-      document.getElementById("cs-case-no").value = editingSuit.caseNo || "";
-      document.getElementById("cs-year").value = editingSuit.year || "2026";
-      document.getElementById("cs-value").value = editingSuit.suitValue || "";
-      document.getElementById("cs-filing-date").value = store.dmyToIso(editingSuit.filingDate);
-      document.getElementById("cs-next-date").value = store.dmyToIso(editingSuit.nextDate);
-      document.getElementById("cs-position").value = editingSuit.presentPosition || "";
-      setSelectedPartyRole("cs-plaintiff-role", "cs-plaintiff", editingSuit.plaintiffRole, "Plaintiff");
-      setSelectedPartyRole("cs-defendant-role", "cs-defendant", editingSuit.defendantRole, "Defendant");
-      document.getElementById("cs-plaintiff").value = editingSuit.plaintiff || "";
-      document.getElementById("cs-defendant").value = editingSuit.defendant || "";
-      document.getElementById("cs-additional-ref").value = editingSuit.additionalRef || "";
+      suitCatEl.value = seed.suitCategories.includes(editingSuit.suitCategory)
+        ? editingSuit.suitCategory
+        : seed.suitCategories[0];
 
-      const parts = (editingSuit.loanAcNo || "").split("-");
-      document.getElementById("cs-ac-1").value = parts[0] || "";
-      document.getElementById("cs-ac-2").value = parts[1] || "";
-      document.getElementById("cs-ac-3").value = parts[2] || "";
+      if (suitCatEl.value === "Suit/Case Against Bank") {
+        document.getElementById("cs-ab-district").value = editingSuit.district || "";
+        abCourtCatEl.value = editingSuit.courtCategory || "";
+        populateAbCourtNames(editingSuit.court || "");
+        document.getElementById("cs-ab-suit-type").value = editingSuit.suitType || "";
+        document.getElementById("cs-ab-case-no").value = editingSuit.caseNo || "";
+        document.getElementById("cs-ab-year").value = editingSuit.year || "2026";
+        document.getElementById("cs-ab-value").value = editingSuit.suitValue || "";
+        document.getElementById("cs-ab-filing-date").value = store.dmyToIso(editingSuit.filingDate);
+        document.getElementById("cs-ab-fixed-for").value = editingSuit.presentPosition || "";
+        document.getElementById("cs-ab-plaintiff-type").value = editingSuit.plaintiff || "";
+        document.getElementById("cs-ab-defendant-customer").value = editingSuit.defendant || editingSuit.partyName || "";
+        document.getElementById("cs-ab-subject-matter").value = editingSuit.subjectMatter || "";
+        document.getElementById("cs-ab-remarks").value = editingSuit.additionalRef || "";
+      } else {
+        document.getElementById("cs-court").value = editingSuit.court || "";
+        document.getElementById("cs-case-category").value = editingSuit.caseCategory || "";
+        document.getElementById("cs-case-nature").value = editingSuit.caseNature || "";
+        document.getElementById("cs-suit-type").value = editingSuit.suitType || "";
+        document.getElementById("cs-case-no").value = editingSuit.caseNo || "";
+        document.getElementById("cs-year").value = editingSuit.year || "2026";
+        document.getElementById("cs-value").value = editingSuit.suitValue || "";
+        document.getElementById("cs-filing-date").value = store.dmyToIso(editingSuit.filingDate);
+        document.getElementById("cs-next-date").value = store.dmyToIso(editingSuit.nextDate);
+        document.getElementById("cs-position").value = editingSuit.presentPosition || "";
+        setSelectedPartyRole("cs-plaintiff-role", "cs-plaintiff", editingSuit.plaintiffRole, "Plaintiff");
+        setSelectedPartyRole("cs-defendant-role", "cs-defendant", editingSuit.defendantRole, "Defendant");
+        document.getElementById("cs-plaintiff").value = editingSuit.plaintiff || "";
+        document.getElementById("cs-defendant").value = editingSuit.defendant || "";
+        document.getElementById("cs-additional-ref").value = editingSuit.additionalRef || "";
 
-      document.getElementById("cs-sec-nature").value = editingSuit.securityNature || "";
-      document.getElementById("cs-sec-name").value = editingSuit.securityName || "";
-      document.getElementById("cs-sec-mouza").value = editingSuit.mouza || "";
-      document.getElementById("cs-sec-khatian").value = editingSuit.khatianNo || "";
-      document.getElementById("cs-sec-area").value = editingSuit.area || "";
-      document.getElementById("cs-sec-val").value = editingSuit.securityValue || "";
-      document.getElementById("cs-sec-remarks").value = editingSuit.securityRemarks || "";
+        const parts = (editingSuit.loanAcNo || "").split("-");
+        document.getElementById("cs-ac-1").value = parts[0] || "";
+        document.getElementById("cs-ac-2").value = parts[1] || "";
+        document.getElementById("cs-ac-3").value = parts[2] || "";
 
-      document.getElementById("cs-party-name").value = editingSuit.partyName || "";
-      document.getElementById("cs-party-pos").value = editingSuit.partyPosition || "";
-      document.getElementById("cs-party-contact").value = editingSuit.partyContact || "";
-      document.getElementById("cs-party-type").value = editingSuit.partyType || "Borrower";
-      document.getElementById("cs-party-addr").value = editingSuit.partyAddress || "";
-      document.getElementById("cs-other-cust").value = editingSuit.otherCustomerInvolved || "No";
+        document.getElementById("cs-sec-nature").value = editingSuit.securityNature || "";
+        document.getElementById("cs-sec-name").value = editingSuit.securityName || "";
+        document.getElementById("cs-sec-mouza").value = editingSuit.mouza || "";
+        document.getElementById("cs-sec-khatian").value = editingSuit.khatianNo || "";
+        document.getElementById("cs-sec-area").value = editingSuit.area || "";
+        document.getElementById("cs-sec-val").value = editingSuit.securityValue || "";
+        document.getElementById("cs-sec-remarks").value = editingSuit.securityRemarks || "";
+
+        document.getElementById("cs-party-name").value = editingSuit.partyName || "";
+        document.getElementById("cs-party-pos").value = editingSuit.partyPosition || "";
+        document.getElementById("cs-party-contact").value = editingSuit.partyContact || "";
+        document.getElementById("cs-party-type").value = editingSuit.partyType || "Borrower";
+        document.getElementById("cs-party-addr").value = editingSuit.partyAddress || "";
+        document.getElementById("cs-other-cust").value = editingSuit.otherCustomerInvolved || "No";
+      }
 
       if (editingSuit.additionalPanelLawyer) {
         document.getElementById("cs-add-panel-check").checked = true;
@@ -167,6 +275,8 @@
         document.getElementById("cs-add-panel-note").value = editingSuit.additionalPanelLawyer;
       }
     }
+
+    applySuitCategoryMode();
 
     const ac1 = document.getElementById("cs-ac-1");
     const ac2 = document.getElementById("cs-ac-2");
@@ -351,81 +461,44 @@
       document.getElementById("cs-add-panel-extra").classList.toggle("d-none", !this.checked);
     });
 
-    const requiredIds = ["cs-zone", "cs-branch", "cs-court", "cs-case-category", "cs-case-no"];
+    const requiredIds = [
+      "cs-zone", "cs-branch", "cs-court", "cs-case-category", "cs-case-no",
+      ...againstBankReqIds
+    ];
     requiredIds.forEach((id) => {
-      document.getElementById(id).addEventListener("input", function () {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", function () {
         this.classList.remove("is-invalid");
       });
-      document.getElementById(id).addEventListener("change", function () {
+      el.addEventListener("change", function () {
         this.classList.remove("is-invalid");
       });
     });
+
+    function validateRequiredIds(ids) {
+      let valid = true;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        const missing = !el || !el.value.trim();
+        if (el) el.classList.toggle("is-invalid", missing);
+        if (missing) valid = false;
+      });
+      return valid;
+    }
 
     document.getElementById("create-suit-form").addEventListener("submit", function (e) {
       e.preventDefault();
       const zone = zoneEl.value.trim();
       const branch = branchEl.value.trim();
-      const caseNoEl = document.getElementById("cs-case-no");
-      const courtEl = document.getElementById("cs-court");
-      const catEl = document.getElementById("cs-case-category");
-      const caseNo = caseNoEl.value.trim();
-      const court = courtEl.value.trim();
-      const caseCategory = catEl.value.trim();
+      const against = isAgainstBankMode();
 
-      zoneEl.classList.toggle("is-invalid", !zone);
-      branchEl.classList.toggle("is-invalid", !branch);
-      courtEl.classList.toggle("is-invalid", !court);
-      catEl.classList.toggle("is-invalid", !caseCategory);
-      caseNoEl.classList.toggle("is-invalid", !caseNo);
-
-      if (!zone || !branch || !caseNo || !court || !caseCategory) {
-        window.PBL_SHELL.showToast("Please complete all required (*) fields: Zone, Branch, Court, Case Category, and Suit/Case No.", "danger");
-        return;
-      }
-
-      const loanAcNo = store.normalizeLoanAc(ac1.value, ac2.value, ac3.value) ||
-        (mentionedAccounts[0] ? mentionedAccounts[0].acNo : "");
-      if (!loanAcNo) {
-        window.PBL_SHELL.showToast("Please enter a Loan A/C number.", "warning");
-        ac1.focus();
-        return;
-      }
-
-      const suitRecord = {
+      const sharedBase = {
         id: editingSuit ? editingSuit.id : "suit-" + Date.now(),
         zone,
         branch,
         subBranch: subBranchEl.value || "None",
-        suitCategory: document.getElementById("cs-suit-category").value,
-        court,
-        caseCategory,
-        caseNature: document.getElementById("cs-case-nature").value || "Loan Default / Recovery",
-        suitType: document.getElementById("cs-suit-type").value || "Original Suit",
-        caseNo,
-        year: document.getElementById("cs-year").value || "2026",
-        filingDate: store.isoToDmy(document.getElementById("cs-filing-date").value) || store.isoToDmy(new Date().toISOString().slice(0, 10)),
-        nextDate: store.isoToDmy(document.getElementById("cs-next-date").value) || "15/12/2026",
-        presentPosition: document.getElementById("cs-position").value || "Report",
-        suitValue: Number(document.getElementById("cs-value").value) || 0,
-        plaintiffRole: getSelectedPartyRole("cs-plaintiff-role", "Plaintiff"),
-        plaintiff: document.getElementById("cs-plaintiff").value.trim() || "Pubali Bank PLC.",
-        defendantRole: getSelectedPartyRole("cs-defendant-role", "Defendant"),
-        defendant: document.getElementById("cs-defendant").value.trim() || document.getElementById("cs-party-name").value.trim(),
-        additionalRef: document.getElementById("cs-additional-ref").value.trim(),
-        loanAcNo,
-        securityNature: document.getElementById("cs-sec-nature").value.trim(),
-        securityName: document.getElementById("cs-sec-name").value.trim(),
-        mouza: document.getElementById("cs-sec-mouza").value.trim(),
-        khatianNo: document.getElementById("cs-sec-khatian").value.trim(),
-        area: document.getElementById("cs-sec-area").value.trim(),
-        securityValue: Number(document.getElementById("cs-sec-val").value) || 0,
-        securityRemarks: document.getElementById("cs-sec-remarks").value.trim(),
-        partyName: document.getElementById("cs-party-name").value.trim() || document.getElementById("cs-defendant").value.trim(),
-        partyPosition: document.getElementById("cs-party-pos").value.trim(),
-        partyContact: document.getElementById("cs-party-contact").value.trim(),
-        partyType: document.getElementById("cs-party-type").value.trim(),
-        partyAddress: document.getElementById("cs-party-addr").value.trim(),
-        otherCustomerInvolved: document.getElementById("cs-other-cust").value,
+        suitCategory: suitCatEl.value,
         lawOfficerIds: Array.from(involvedOfficerIds),
         panelLawyerIds: Array.from(involvedLawyerIds),
         additionalPanelLawyer: document.getElementById("cs-add-panel-check").checked
@@ -438,6 +511,87 @@
         recoveries: editingSuit ? editingSuit.recoveries || [] : [],
         certificates: editingSuit ? editingSuit.certificates || [] : []
       };
+
+      let suitRecord;
+      if (against) {
+        if (!validateRequiredIds(["cs-zone", "cs-branch", ...againstBankReqIds])) {
+          window.PBL_SHELL.showToast("Please complete all required (*) fields before saving.", "danger");
+          return;
+        }
+        const abSuitType = document.getElementById("cs-ab-suit-type").value;
+        const abDefendant = document.getElementById("cs-ab-defendant-customer").value.trim();
+        suitRecord = {
+          ...sharedBase,
+          district: document.getElementById("cs-ab-district").value,
+          courtCategory: abCourtCatEl.value,
+          court: abCourtNameEl.value,
+          caseCategory: abSuitType || "Original Suit",
+          caseNature: "Litigation Against Bank",
+          suitType: abSuitType || "Original Suit",
+          caseNo: document.getElementById("cs-ab-case-no").value.trim(),
+          year: document.getElementById("cs-ab-year").value.trim() || "2026",
+          suitValue: Number(document.getElementById("cs-ab-value").value) || 0,
+          filingDate:
+            store.isoToDmy(document.getElementById("cs-ab-filing-date").value) ||
+            store.isoToDmy(new Date().toISOString().slice(0, 10)),
+          nextDate: editingSuit && editingSuit.nextDate ? editingSuit.nextDate : "15/12/2026",
+          presentPosition: document.getElementById("cs-ab-fixed-for").value || "Report",
+          plaintiffRole: "Plaintiff",
+          plaintiff: document.getElementById("cs-ab-plaintiff-type").value,
+          defendantRole: "Defendant",
+          defendant: abDefendant,
+          partyName: abDefendant,
+          subjectMatter: document.getElementById("cs-ab-subject-matter").value.trim(),
+          additionalRef: document.getElementById("cs-ab-remarks").value.trim(),
+          loanAcNo: editingSuit ? editingSuit.loanAcNo || "" : ""
+        };
+      } else {
+        if (!validateRequiredIds(["cs-zone", "cs-branch", "cs-court", "cs-case-category", "cs-case-no"])) {
+          window.PBL_SHELL.showToast("Please complete all required (*) fields: Zone, Branch, Court, Case Category, and Suit/Case No.", "danger");
+          return;
+        }
+
+        const loanAcNo = store.normalizeLoanAc(ac1.value, ac2.value, ac3.value) ||
+          (mentionedAccounts[0] ? mentionedAccounts[0].acNo : "");
+        if (!loanAcNo) {
+          window.PBL_SHELL.showToast("Please enter a Loan A/C number.", "warning");
+          ac1.focus();
+          return;
+        }
+
+        suitRecord = {
+          ...sharedBase,
+          court: document.getElementById("cs-court").value.trim(),
+          caseCategory: document.getElementById("cs-case-category").value.trim(),
+          caseNature: document.getElementById("cs-case-nature").value || "Loan Default / Recovery",
+          suitType: document.getElementById("cs-suit-type").value || "Original Suit",
+          caseNo: document.getElementById("cs-case-no").value.trim(),
+          year: document.getElementById("cs-year").value || "2026",
+          filingDate: store.isoToDmy(document.getElementById("cs-filing-date").value) || store.isoToDmy(new Date().toISOString().slice(0, 10)),
+          nextDate: store.isoToDmy(document.getElementById("cs-next-date").value) || "15/12/2026",
+          presentPosition: document.getElementById("cs-position").value || "Report",
+          suitValue: Number(document.getElementById("cs-value").value) || 0,
+          plaintiffRole: getSelectedPartyRole("cs-plaintiff-role", "Plaintiff"),
+          plaintiff: document.getElementById("cs-plaintiff").value.trim() || "Pubali Bank PLC.",
+          defendantRole: getSelectedPartyRole("cs-defendant-role", "Defendant"),
+          defendant: document.getElementById("cs-defendant").value.trim() || document.getElementById("cs-party-name").value.trim(),
+          additionalRef: document.getElementById("cs-additional-ref").value.trim(),
+          loanAcNo,
+          securityNature: document.getElementById("cs-sec-nature").value.trim(),
+          securityName: document.getElementById("cs-sec-name").value.trim(),
+          mouza: document.getElementById("cs-sec-mouza").value.trim(),
+          khatianNo: document.getElementById("cs-sec-khatian").value.trim(),
+          area: document.getElementById("cs-sec-area").value.trim(),
+          securityValue: Number(document.getElementById("cs-sec-val").value) || 0,
+          securityRemarks: document.getElementById("cs-sec-remarks").value.trim(),
+          partyName: document.getElementById("cs-party-name").value.trim() || document.getElementById("cs-defendant").value.trim(),
+          partyPosition: document.getElementById("cs-party-pos").value.trim(),
+          partyContact: document.getElementById("cs-party-contact").value.trim(),
+          partyType: document.getElementById("cs-party-type").value.trim(),
+          partyAddress: document.getElementById("cs-party-addr").value.trim(),
+          otherCustomerInvolved: document.getElementById("cs-other-cust").value
+        };
+      }
 
       if (editingSuit) {
         const idx = state.suits.findIndex((s) => s.id === editingSuit.id);

@@ -164,11 +164,11 @@
         <nav class="section-jump-bar" aria-label="Form Sections">
           <a href="#sec-initiator" class="jump-pill active">1. Initiator</a>
           <a href="#sec-suit-info" class="jump-pill">2. Suit Details</a>
-          <a href="#sec-loan-ac" class="jump-pill">3. Loan A/C</a>
-          <a href="#sec-security" class="jump-pill">4. Security</a>
-          <a href="#sec-party" class="jump-pill">5. Party</a>
-          <a href="#sec-law-officers" class="jump-pill">6. Law Officers</a>
-          <a href="#sec-panel-lawyers" class="jump-pill">7. Panel Lawyers</a>
+          <a href="#sec-loan-ac" class="jump-pill" data-by-bank-only>3. Loan A/C</a>
+          <a href="#sec-security" class="jump-pill" data-by-bank-only>4. Security</a>
+          <a href="#sec-party" class="jump-pill" data-by-bank-only>5. Party</a>
+          <a href="#sec-law-officers" class="jump-pill" data-jump-sec="law-officers">6. Law Officers</a>
+          <a href="#sec-panel-lawyers" class="jump-pill" data-jump-sec="panel-lawyers">7. Panel Lawyers</a>
         </nav>
 
         <form id="create-suit-form" novalidate>
@@ -214,35 +214,65 @@
                       class="req-star">*</span></label>
                   <select id="cs-suit-category" class="form-select form-select-sm-pbl" required></select>
                 </div>
-                <div class="col-md-6">
+
+                <!-- Suit/Case by Bank fields -->
+                <div class="col-md-6" data-by-bank-field>
                   <label class="pbl-form-label" for="cs-court">Court<span class="req-star">*</span></label>
                   <select id="cs-court" class="form-select form-select-sm-pbl" required>
                     <option value="">Choose Court</option>
                   </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" data-by-bank-field>
                   <label class="pbl-form-label" for="cs-case-category">Case Category<span
                       class="req-star">*</span></label>
                   <select id="cs-case-category" class="form-select form-select-sm-pbl" required>
                     <option value="">Choose Case Category</option>
                   </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" data-by-bank-field>
                   <label class="pbl-form-label" for="cs-case-nature">Case Nature<span class="req-star">*</span></label>
                   <select id="cs-case-nature" class="form-select form-select-sm-pbl" required>
                     <option value="">Please Choose Case Category</option>
                   </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" data-by-bank-field>
                   <label class="pbl-form-label" for="cs-suit-type">Suit/Case Type<span class="req-star">*</span></label>
                   <select id="cs-suit-type" class="form-select form-select-sm-pbl" required>
                     <option value="">Choose Case Type</option>
                   </select>
                 </div>
+
+                <!-- Suit/Case Against Bank fields -->
+                <div class="col-md-6 d-none" data-against-bank-field>
+                  <label class="pbl-form-label" for="cs-ab-district">District<span class="req-star">*</span></label>
+                  <select id="cs-ab-district" class="form-select form-select-sm-pbl">
+                    <option value="">--Choose District--</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-none" data-against-bank-field>
+                  <label class="pbl-form-label" for="cs-ab-court-category">Court Category<span
+                      class="req-star">*</span></label>
+                  <select id="cs-ab-court-category" class="form-select form-select-sm-pbl">
+                    <option value="">--Choose a Court Category--</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-none" data-against-bank-field>
+                  <label class="pbl-form-label" for="cs-ab-court-name">Court Name<span class="req-star">*</span></label>
+                  <select id="cs-ab-court-name" class="form-select form-select-sm-pbl">
+                    <option value="">--Please select a Court Category--</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-none" data-against-bank-field>
+                  <label class="pbl-form-label" for="cs-ab-suit-type">Suit/Case Type<span
+                      class="req-star">*</span></label>
+                  <select id="cs-ab-suit-type" class="form-select form-select-sm-pbl">
+                    <option value="">Choose a Case Type</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <div class="inner-subcard">
+            <div class="inner-subcard" data-by-bank-field>
               <div class="row g-3">
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-case-no">Suit/Case No.<span class="req-star">*</span></label>
@@ -276,7 +306,37 @@
               </div>
             </div>
 
-            <div class="inner-subcard mb-0">
+            <div class="inner-subcard d-none" data-against-bank-field>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="pbl-form-label" for="cs-ab-case-no">Suit/Case No.<span class="req-star">*</span></label>
+                  <input type="text" id="cs-ab-case-no" class="form-control form-control-sm-pbl"
+                    placeholder="e.g. Writ Petition No. 412/2026">
+                </div>
+                <div class="col-md-4">
+                  <label class="pbl-form-label" for="cs-ab-year">Year<span class="req-star">*</span></label>
+                  <input type="number" id="cs-ab-year" class="form-control form-control-sm-pbl" value="2026"
+                    placeholder="2026">
+                </div>
+                <div class="col-md-4">
+                  <label class="pbl-form-label" for="cs-ab-value">Suit Value</label>
+                  <input type="number" step="0.01" id="cs-ab-value" class="form-control form-control-sm-pbl"
+                    placeholder="0.00">
+                </div>
+                <div class="col-md-4">
+                  <label class="pbl-form-label" for="cs-ab-filing-date">Filing Date/Order Date</label>
+                  <input type="date" id="cs-ab-filing-date" class="form-control form-control-sm-pbl">
+                </div>
+                <div class="col-md-8">
+                  <label class="pbl-form-label" for="cs-ab-fixed-for">Fixed for/Order Type</label>
+                  <select id="cs-ab-fixed-for" class="form-select form-select-sm-pbl">
+                    <option value="">Choose Next Date For</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="inner-subcard mb-0" data-by-bank-field>
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="party-role-radios" role="radiogroup" aria-label="Plaintiff party role">
@@ -332,10 +392,39 @@
                 </div>
               </div>
             </div>
+
+            <div class="inner-subcard mb-0 d-none" data-against-bank-field>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="pbl-form-label" for="cs-ab-plaintiff-type">Plaintiff/Petitioner/Complainant<span
+                      class="req-star">*</span></label>
+                  <select id="cs-ab-plaintiff-type" class="form-select form-select-sm-pbl">
+                    <option value="">Select Option</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="pbl-form-label"
+                    for="cs-ab-defendant-customer">Defendant/Respondent/Accused/Customer<span
+                      class="req-star">*</span></label>
+                  <input type="text" id="cs-ab-defendant-customer" class="form-control form-control-sm-pbl"
+                    placeholder="Pubali Bank PLC. / Party name">
+                </div>
+                <div class="col-md-6">
+                  <label class="pbl-form-label" for="cs-ab-subject-matter">Subject Matter</label>
+                  <textarea id="cs-ab-subject-matter" rows="2" class="form-control form-control-sm-pbl"
+                    placeholder="Enter subject matter of the suit or petition"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="pbl-form-label" for="cs-ab-remarks">Additional Information /Remarks</label>
+                  <textarea id="cs-ab-remarks" rows="2" class="form-control form-control-sm-pbl"
+                    placeholder="Optional remarks or reference notes"></textarea>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- 3. Loan A/C Information -->
-          <div class="surface-card" id="sec-loan-ac">
+          <div class="surface-card" id="sec-loan-ac" data-by-bank-only>
             <div class="section-header-bar">
               <span class="section-badge-num">3</span>
               <h3 class="section-heading">Loan A/C Information</h3>
@@ -376,7 +465,7 @@
           </div>
 
           <!-- 4. Security Information -->
-          <div class="surface-card" id="sec-security">
+          <div class="surface-card" id="sec-security" data-by-bank-only>
             <div class="section-header-bar">
               <span class="section-badge-num">4</span>
               <h3 class="section-heading">Security / Collateral Information</h3>
@@ -418,7 +507,7 @@
           </div>
 
           <!-- 5. Party Information -->
-          <div class="surface-card" id="sec-party">
+          <div class="surface-card" id="sec-party" data-by-bank-only>
             <div class="section-header-bar">
               <span class="section-badge-num">5</span>
               <h3 class="section-heading">Party Information</h3>
