@@ -293,8 +293,6 @@
               </div>
               <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-pbl-green btn-sm" data-case-view="suit-1">Open Dossier</button>
-                <a href="update-suit.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="update">Update
-                  Status</a>
                 <a href="suit-create.html?edit=suit-1" class="btn btn-pbl-soft btn-sm" data-case-link="edit">Edit</a>
                 <a href="supreme-court.html?suitId=suit-1" class="btn btn-pbl-soft btn-sm"
                   data-case-link="supreme">Supreme Court Check</a>
@@ -309,7 +307,8 @@
   </div>
 
   <!-- Suit Details / Dossier Modal -->
-  <div class="modal fade" id="suitDetailModal" tabindex="-1" aria-labelledby="suitDetailModalLabel" aria-hidden="true">
+  <div class="modal fade" id="suitDetailModal" tabindex="-1" aria-labelledby="suitDetailModalLabel" aria-hidden="true"
+    data-hide-footer-close>
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header modal-header-pbl">
@@ -323,7 +322,8 @@
   </div>
 
   <!-- Documentation Modal -->
-  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true"
+    data-hide-footer-close>
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header modal-header-pbl">
@@ -331,9 +331,7 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body" id="infoModalBody"></div>
-        <div class="modal-footer" id="infoModalFooter">
-          <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
-        </div>
+        <div class="modal-footer" id="infoModalFooter"></div>
       </div>
     </div>
   </div>

@@ -44,26 +44,13 @@
     const involvedOfficerIds = new Set(editingSuit ? editingSuit.lawOfficerIds || [] : []);
     const involvedLawyerIds = new Set(editingSuit ? editingSuit.panelLawyerIds || [] : []);
     const mentionedAccounts = [];
-
-    if (editingSuit && editingSuit.loanAcNo) {
-      const found = store.findLoanAccount(editingSuit.loanAcNo);
-      if (found) mentionedAccounts.push(found);
-      else {
-        mentionedAccounts.push({
-          acNo: editingSuit.loanAcNo,
-          title: editingSuit.partyName || editingSuit.defendant || "Linked Account",
-          outstanding: editingSuit.suitValue || 0,
-          clStatus: "BL",
-          acStatus: "Suit Active"
-        });
-      }
-    }
+    let hasFetchedAccounts = false;
 
     const zoneEl = document.getElementById("cs-zone");
     const branchEl = document.getElementById("cs-branch");
     const subBranchEl = document.getElementById("cs-sub-branch");
 
-    zoneEl.innerHTML = `<option value="">--Choose Zone/Division--</option>` +
+    zoneEl.innerHTML = `<option value="">Choose Zone/Division</option>` +
       Object.keys(seed.zones).map((z) => `<option value="${esc(z)}">${esc(z)}</option>`).join("");
 
     document.getElementById("cs-suit-category").innerHTML =
@@ -80,12 +67,6 @@
       seed.positions.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
     document.getElementById("cs-lawyer-district").innerHTML = `<option value="">All Districts</option>` +
       seed.districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
-
-    document.getElementById("cs-sample-chips").innerHTML =
-      `<span class="text-muted small me-1">Quick fill:</span>` +
-      state.loanAccounts.slice(0, 4).map((a) =>
-        `<button type="button" class="sample-ac-chip" data-sample-ac="${esc(a.acNo)}">${esc(a.acNo)}</button>`
-      ).join("");
 
     function populateBranches(selectedBranch) {
       const z = zoneEl.value;
@@ -190,8 +171,14 @@
     const ac1 = document.getElementById("cs-ac-1");
     const ac2 = document.getElementById("cs-ac-2");
     const ac3 = document.getElementById("cs-ac-3");
+    const mentionedSectionEl = document.getElementById("cs-mentioned-accounts-section");
 
     function renderMentionedAccounts() {
+      if (mentionedSectionEl) {
+        mentionedSectionEl.classList.toggle("d-none", !hasFetchedAccounts);
+      }
+      if (!hasFetchedAccounts) return;
+
       const tbody = document.getElementById("cs-mentioned-accounts-body");
       if (!mentionedAccounts.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">No loan accounts linked yet</td></tr>`;
@@ -217,6 +204,7 @@
 
     function lookupAndAddLoanAc(fullAc) {
       if (!fullAc) return;
+      hasFetchedAccounts = true;
       const match = store.findLoanAccount(fullAc);
       const entry = match || {
         acNo: fullAc,
@@ -237,27 +225,15 @@
       renderMentionedAccounts();
     }
 
-    store.wireLoanAcInputs(ac1, ac2, ac3, lookupAndAddLoanAc);
+    store.wireLoanAcInputs(ac1, ac2, ac3);
     document.getElementById("cs-ac-fetch-btn").addEventListener("click", () => {
       const full = store.normalizeLoanAc(ac1.value, ac2.value, ac3.value);
       if (!full) {
-        window.PBL_SHELL.showToast("Enter Loan A/C segments first or pick a sample A/C.", "warning");
+        window.PBL_SHELL.showToast("Enter Loan A/C segments first.", "warning");
         return;
       }
       lookupAndAddLoanAc(full);
     });
-
-    document.querySelectorAll("[data-sample-ac]").forEach((chip) => {
-      chip.addEventListener("click", function () {
-        const parts = this.dataset.sampleAc.split("-");
-        ac1.value = parts[0] || "";
-        ac2.value = parts[1] || "";
-        ac3.value = parts[2] || "";
-        lookupAndAddLoanAc(this.dataset.sampleAc);
-      });
-    });
-
-    renderMentionedAccounts();
 
     // Dual-list Law Officers
     const loAvailSearch = document.getElementById("cs-lo-avail-search");
@@ -410,7 +386,7 @@
       const loanAcNo = store.normalizeLoanAc(ac1.value, ac2.value, ac3.value) ||
         (mentionedAccounts[0] ? mentionedAccounts[0].acNo : "");
       if (!loanAcNo) {
-        window.PBL_SHELL.showToast("Please enter or quick-fill a Loan A/C number.", "warning");
+        window.PBL_SHELL.showToast("Please enter a Loan A/C number.", "warning");
         ac1.focus();
         return;
       }

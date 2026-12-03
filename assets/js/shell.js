@@ -60,6 +60,17 @@ window.PBL_SHELL = (function () {
     }
   }
 
+  function setModalFooter(modalId, footerId, actionsHtml) {
+    const modalEl = document.getElementById(modalId);
+    const footerEl = document.getElementById(footerId);
+    if (!footerEl) return;
+    const hideClose = Boolean(modalEl && modalEl.hasAttribute("data-hide-footer-close"));
+    const closeBtn = hideClose ? "" : `<button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>`;
+    const fullHtml = [actionsHtml || "", closeBtn].filter(Boolean).join("\n");
+    footerEl.innerHTML = fullHtml;
+    footerEl.classList.toggle("d-none", !fullHtml.trim());
+  }
+
   function openConfirmModal(message, onConfirm) {
     const body = document.getElementById("confirmModalBody");
     if (body) body.textContent = message;
@@ -82,10 +93,11 @@ window.PBL_SHELL = (function () {
         Archived in Pubali Bank PLC. Suit Management System Legal Knowledge Repository.
       </div>
     `;
-    document.getElementById("infoModalFooter").innerHTML = `
-      <button type="button" class="btn btn-pbl-green btn-sm" id="btn-download-cir-txt">Download Summary (.txt)</button>
-      <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
-    `;
+    setModalFooter(
+      "infoModal",
+      "infoModalFooter",
+      `<button type="button" class="btn btn-pbl-green btn-sm" id="btn-download-cir-txt">Download Summary (.txt)</button>`
+    );
     document.getElementById("btn-download-cir-txt").addEventListener("click", () => {
       const content = `PUBALI BANK PLC. - SUIT MANAGEMENT SYSTEM\nReference: ${circular.ref}\nDate: ${circular.date}\nTitle: ${circular.title}\n\nSummary:\n${circular.summary}\n`;
       const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -117,9 +129,7 @@ window.PBL_SHELL = (function () {
       <p class="small text-muted mb-3">Key statutory enactments governing Pubali Bank PLC. recovery suits and criminal proceedings:</p>
       ${rowsHtml}
     `;
-    document.getElementById("infoModalFooter").innerHTML = `
-      <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
-    `;
+    setModalFooter("infoModal", "infoModalFooter", "");
     showModal("infoModal");
   }
 
@@ -139,10 +149,11 @@ window.PBL_SHELL = (function () {
         <strong>Persistence Tip:</strong> Changes persist locally across all pages via <code>localStorage</code>. Use "Reset Demo Data" below to restore original seed records.
       </div>
     `;
-    document.getElementById("infoModalFooter").innerHTML = `
-      <button type="button" class="btn btn-outline-danger btn-sm me-auto" id="btn-reset-demo-data">Reset Demo Data</button>
-      <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
-    `;
+    setModalFooter(
+      "infoModal",
+      "infoModalFooter",
+      `<button type="button" class="btn btn-outline-danger btn-sm me-auto" id="btn-reset-demo-data">Reset Demo Data</button>`
+    );
     document.getElementById("btn-reset-demo-data").addEventListener("click", () => {
       openConfirmModal("Restore all suits, officers, lawyers, and opinions to original default demo data?", () => {
         S().resetDemoData();
@@ -474,8 +485,10 @@ window.PBL_SHELL = (function () {
       </div>
     `;
 
-    document.getElementById("suitDetailModalFooter").innerHTML = `
-      <div class="me-auto d-flex flex-wrap gap-1">
+    setModalFooter(
+      "suitDetailModal",
+      "suitDetailModalFooter",
+      `<div class="me-auto d-flex flex-wrap gap-1">
         <button type="button" class="btn btn-outline-success btn-sm" data-wf="approved">Approve</button>
         <button type="button" class="btn btn-outline-warning btn-sm" data-wf="edit_allowed">Allow Edit</button>
         <button type="button" class="btn btn-outline-info btn-sm" data-wf="need_approval">Need Approval</button>
@@ -483,9 +496,8 @@ window.PBL_SHELL = (function () {
       </div>
       <a href="update-suit.html?suitId=${encodeURIComponent(suit.id)}" class="btn btn-pbl-soft btn-sm">Update Status</a>
       <a href="lawyer-update.html?suitId=${encodeURIComponent(suit.id)}" class="btn btn-pbl-soft btn-sm">Manage Counsel</a>
-      <a href="suit-create.html?edit=${encodeURIComponent(suit.id)}" class="btn btn-pbl-green btn-sm">Edit Suit</a>
-      <button type="button" class="btn btn-pbl-soft btn-sm" data-bs-dismiss="modal">Close</button>
-    `;
+      <a href="suit-create.html?edit=${encodeURIComponent(suit.id)}" class="btn btn-pbl-green btn-sm">Edit Suit</a>`
+    );
 
     document.querySelectorAll("#suitDetailModalFooter [data-wf]").forEach((btn) => {
       btn.addEventListener("click", function () {
@@ -617,7 +629,7 @@ window.PBL_SHELL = (function () {
             authObj.loggedIn = false;
             localStorage.setItem("pbl_auth_v3", JSON.stringify(authObj));
           }
-        } catch (_) {}
+        } catch (_) { }
         window.location.href = "login.html";
       });
     }

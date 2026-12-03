@@ -51,10 +51,10 @@
         <div class="sidebar-nav-section">Suits &amp; Search</div>
         <ul class="list-unstyled mb-0">
           <li>
-              <a class="sidebar-nav-item" href="suit-list.html">
-                <span class="nav-icon-wrap" data-icon="scales"></span>
-                <span class="nav-label">View Suit/Case</span>
-              </a>
+            <a class="sidebar-nav-item" href="suit-list.html">
+              <span class="nav-icon-wrap" data-icon="scales"></span>
+              <span class="nav-label">View Suit/Case</span>
+            </a>
           </li>
           <li>
             <a class="sidebar-nav-item active" aria-current="page" href="suit-create.html">
@@ -182,19 +182,19 @@
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-zone">Zone<span class="req-star">*</span></label>
                 <select id="cs-zone" class="form-select form-select-sm-pbl" required>
-                  <option value="">--Choose Zone/Division--</option>
+                  <option value="">Choose Zone/Division</option>
                 </select>
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-branch">Branch<span class="req-star">*</span></label>
                 <select id="cs-branch" class="form-select form-select-sm-pbl" required>
-                  <option value="">--Choose Branch--</option>
+                  <option value="">Choose Branch</option>
                 </select>
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sub-branch">Sub Branch</label>
                 <select id="cs-sub-branch" class="form-select form-select-sm-pbl">
-                  <option value="None">--Choose Sub Branch--</option>
+                  <option value="None">Choose Sub Branch</option>
                 </select>
               </div>
             </div>
@@ -217,26 +217,26 @@
                 <div class="col-md-6">
                   <label class="pbl-form-label" for="cs-court">Court<span class="req-star">*</span></label>
                   <select id="cs-court" class="form-select form-select-sm-pbl" required>
-                    <option value="">--Choose Court--</option>
+                    <option value="">Choose Court</option>
                   </select>
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-case-category">Case Category<span
                       class="req-star">*</span></label>
                   <select id="cs-case-category" class="form-select form-select-sm-pbl" required>
-                    <option value="">--Choose Case Category--</option>
+                    <option value="">Choose Case Category</option>
                   </select>
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-case-nature">Case Nature<span class="req-star">*</span></label>
                   <select id="cs-case-nature" class="form-select form-select-sm-pbl" required>
-                    <option value="">--Please Choose Case Category--</option>
+                    <option value="">Please Choose Case Category</option>
                   </select>
                 </div>
                 <div class="col-md-4">
                   <label class="pbl-form-label" for="cs-suit-type">Suit/Case Type<span class="req-star">*</span></label>
                   <select id="cs-suit-type" class="form-select form-select-sm-pbl" required>
-                    <option value="">--Choose Case Type--</option>
+                    <option value="">Choose Case Type</option>
                   </select>
                 </div>
               </div>
@@ -281,37 +281,44 @@
                 <div class="col-md-6">
                   <div class="party-role-radios" role="radiogroup" aria-label="Plaintiff party role">
                     <label class="party-role-option" for="cs-plaintiff-role-plaintiff">
-                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-plaintiff" value="Plaintiff" checked>
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role"
+                        id="cs-plaintiff-role-plaintiff" value="Plaintiff" checked>
                       <span>Plaintiff</span>
                     </label>
                     <label class="party-role-option" for="cs-plaintiff-role-petitioner">
-                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-petitioner" value="Petitioner">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role"
+                        id="cs-plaintiff-role-petitioner" value="Petitioner">
                       <span>Petitioner</span>
                     </label>
                     <label class="party-role-option" for="cs-plaintiff-role-complainant">
-                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role" id="cs-plaintiff-role-complainant" value="Complainant">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role"
+                        id="cs-plaintiff-role-complainant" value="Complainant">
                       <span>Complainant</span>
                     </label>
                   </div>
-                  <input type="text" id="cs-plaintiff" class="form-control form-control-sm-pbl"
-                    value="Pubali Bank PLC." aria-label="Plaintiff">
+                  <input type="text" id="cs-plaintiff" class="form-control form-control-sm-pbl" value="Pubali Bank PLC."
+                    aria-label="Plaintiff">
                 </div>
                 <div class="col-md-6">
                   <div class="party-role-radios" role="radiogroup" aria-label="Defendant party role">
                     <label class="party-role-option" for="cs-defendant-role-defendant">
-                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-defendant" value="Defendant" checked>
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role"
+                        id="cs-defendant-role-defendant" value="Defendant" checked>
                       <span>Defendant</span>
                     </label>
                     <label class="party-role-option" for="cs-defendant-role-opposite">
-                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-opposite" value="Opposite">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role"
+                        id="cs-defendant-role-opposite" value="Opposite">
                       <span>Opposite</span>
                     </label>
                     <label class="party-role-option" for="cs-defendant-role-accused">
-                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-accused" value="Accused">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role"
+                        id="cs-defendant-role-accused" value="Accused">
                       <span>Accused</span>
                     </label>
                     <label class="party-role-option" for="cs-defendant-role-respondent">
-                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role" id="cs-defendant-role-respondent" value="Respondent">
+                      <input class="form-check-input m-0" type="radio" name="cs-defendant-role"
+                        id="cs-defendant-role-respondent" value="Respondent">
                       <span>Respondent</span>
                     </label>
                   </div>
@@ -333,9 +340,6 @@
               <span class="section-badge-num">3</span>
               <h3 class="section-heading">Loan A/C Information</h3>
             </div>
-            <p class="small text-muted mb-3">Enter the 3-segment Loan A/C number and press <kbd>Enter</kbd> or click
-              <strong>Fetch A/C</strong> to link the account.</p>
-
             <div class="row g-3 align-items-end mb-3">
               <div class="col-lg-6">
                 <label class="pbl-form-label">Loan A/C<span class="req-star">*</span></label>
@@ -350,23 +354,24 @@
                     placeholder="182719">
                   <button type="button" id="cs-ac-fetch-btn" class="btn btn-pbl-green text-nowrap">Fetch A/C</button>
                 </div>
-                <div class="sample-ac-chips" id="cs-sample-chips"></div>
               </div>
             </div>
 
-            <div class="section-heading-green">Mentioned Accounts</div>
-            <div class="dual-list-scroll">
-              <table class="dual-list-table">
-                <thead>
-                  <tr>
-                    <th>A/C Title / Name</th>
-                    <th class="text-center">A/C Number</th>
-                    <th class="text-end">Outstanding / C/L Remarks</th>
-                    <th class="text-center" style="width:80px;">Remove</th>
-                  </tr>
-                </thead>
-                <tbody id="cs-mentioned-accounts-body"></tbody>
-              </table>
+            <div id="cs-mentioned-accounts-section" class="d-none">
+              <div class="section-heading-green">Mentioned Accounts</div>
+              <div class="dual-list-scroll">
+                <table class="dual-list-table">
+                  <thead>
+                    <tr>
+                      <th>A/C Title / Name</th>
+                      <th class="text-center">A/C Number</th>
+                      <th class="text-end">Outstanding / C/L Remarks</th>
+                      <th class="text-center" style="width:80px;">Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cs-mentioned-accounts-body"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
