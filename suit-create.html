@@ -298,7 +298,7 @@
                   <input type="date" id="cs-next-date" class="form-control form-control-sm-pbl">
                 </div>
                 <div class="col-md-4">
-                  <label class="pbl-form-label" for="cs-position">Position</label>
+                  <label class="pbl-form-label" for="cs-position">Present Position</label>
                   <select id="cs-position" class="form-select form-select-sm-pbl">
                     <option value="">--Choose Present Position--</option>
                   </select>
@@ -355,6 +355,11 @@
                         id="cs-plaintiff-role-complainant" value="Complainant">
                       <span>Complainant</span>
                     </label>
+                    <label class="party-role-option" for="cs-plaintiff-role-appellant">
+                      <input class="form-check-input m-0" type="radio" name="cs-plaintiff-role"
+                        id="cs-plaintiff-role-appellant" value="Appellant">
+                      <span>Appellant</span>
+                    </label>
                   </div>
                   <input type="text" id="cs-plaintiff" class="form-control form-control-sm-pbl" value="Pubali Bank PLC."
                     aria-label="Plaintiff">
@@ -396,7 +401,7 @@
             <div class="inner-subcard mb-0 d-none" data-against-bank-field>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="pbl-form-label" for="cs-ab-plaintiff-type">Plaintiff/Petitioner/Complainant<span
+                  <label class="pbl-form-label" for="cs-ab-plaintiff-type">Plaintiff/Petitioner/Complainant/Appellant<span
                       class="req-star">*</span></label>
                   <select id="cs-ab-plaintiff-type" class="form-select form-select-sm-pbl">
                     <option value="">Select Option</option>
@@ -444,9 +449,56 @@
                   <button type="button" id="cs-ac-fetch-btn" class="btn btn-pbl-green text-nowrap">Fetch A/C</button>
                 </div>
               </div>
+              <div class="col-auto">
+                <button type="button" id="cs-ac-add-another-btn" class="btn btn-pbl-soft text-nowrap">+ Add Another Loan A/C</button>
+              </div>
             </div>
 
             <div id="cs-mentioned-accounts-section" class="d-none">
+              <div class="inner-subcard mb-3">
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="pbl-form-label" for="cs-ac-outstanding">Outstanding Value (BDT)</label>
+                    <input type="number" step="0.01" id="cs-ac-outstanding"
+                      class="form-control form-control-sm-pbl font-mono-num" placeholder="0.00">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="pbl-form-label" for="cs-ac-cl-status">Classification Status</label>
+                    <select id="cs-ac-cl-status" class="form-select form-select-sm-pbl">
+                      <option value="">--Choose Classification Status--</option>
+                      <option value="UC (Unclassified)">UC (Unclassified)</option>
+                      <option value="SMA (Special Mention Account)">SMA (Special Mention Account)</option>
+                      <option value="SS (Sub-Standard)">SS (Sub-Standard)</option>
+                      <option value="DF (Doubtful)">DF (Doubtful)</option>
+                      <option value="BL (Bad/Loss)">BL (Bad/Loss)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="loan-flag-grid" role="group" aria-label="Account Status Flags">
+                  <label class="loan-flag-card" for="cs-ac-write-off">
+                    <span class="loan-flag-left">
+                      <input class="form-check-input m-0" type="checkbox" id="cs-ac-write-off">
+                      <span>Write off</span>
+                    </span>
+                    <span class="loan-flag-state" data-flag-pill="cs-ac-write-off">No</span>
+                  </label>
+                  <label class="loan-flag-card" for="cs-ac-cib-stay">
+                    <span class="loan-flag-left">
+                      <input class="form-check-input m-0" type="checkbox" id="cs-ac-cib-stay">
+                      <span>CIB Stay</span>
+                    </span>
+                    <span class="loan-flag-state" data-flag-pill="cs-ac-cib-stay">No</span>
+                  </label>
+                  <label class="loan-flag-card" for="cs-ac-suit-stay">
+                    <span class="loan-flag-left">
+                      <input class="form-check-input m-0" type="checkbox" id="cs-ac-suit-stay">
+                      <span>Suit/Case Stay</span>
+                    </span>
+                    <span class="loan-flag-state" data-flag-pill="cs-ac-suit-stay">No</span>
+                  </label>
+                </div>
+              </div>
+
               <div class="section-heading-green">Mentioned Accounts</div>
               <div class="dual-list-scroll">
                 <table class="dual-list-table">
@@ -468,40 +520,65 @@
           <div class="surface-card" id="sec-security" data-by-bank-only>
             <div class="section-header-bar">
               <span class="section-badge-num">4</span>
-              <h3 class="section-heading">Security / Collateral Information</h3>
+              <h3 class="section-heading">Collateral Security</h3>
             </div>
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-nature">Security Nature</label>
-                <input type="text" id="cs-sec-nature" class="form-control form-control-sm-pbl"
-                  placeholder="e.g. Registered Mortgage">
+                <select id="cs-sec-nature" class="form-select form-select-sm-pbl">
+                  <option value="">--Choose Security Nature--</option>
+                  <option value="Land">Land</option>
+                  <option value="Land with Construction">Land with Construction</option>
+                </select>
               </div>
               <div class="col-md-4">
-                <label class="pbl-form-label" for="cs-sec-name">Name / Description</label>
-                <input type="text" id="cs-sec-name" class="form-control form-control-sm-pbl"
-                  placeholder="Property / Instrument title">
+                <label class="pbl-form-label" for="cs-sec-district">District</label>
+                <select id="cs-sec-district" class="form-select form-select-sm-pbl">
+                  <option value="">--Choose District--</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="cs-sec-thana">Thana</label>
+                <input type="text" id="cs-sec-thana" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. Tejgaon / Kotwali">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-mouza">Mouza</label>
                 <input type="text" id="cs-sec-mouza" class="form-control form-control-sm-pbl">
               </div>
-              <div class="col-md-4">
-                <label class="pbl-form-label" for="cs-sec-khatian">Jote / Khatian No.</label>
-                <input type="text" id="cs-sec-khatian" class="form-control form-control-sm-pbl">
-              </div>
-              <div class="col-md-4">
+              <div class="col-md-4" id="cs-sec-area-wrap">
                 <label class="pbl-form-label" for="cs-sec-area">Area</label>
                 <input type="text" id="cs-sec-area" class="form-control form-control-sm-pbl"
                   placeholder="e.g. 12 Decimal">
+              </div>
+              <div class="col-md-4 d-none" id="cs-sec-land-area-wrap">
+                <label class="pbl-form-label" for="cs-sec-land-area">Land Area (Decimal)</label>
+                <input type="text" id="cs-sec-land-area" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. 12 Decimal">
+              </div>
+              <div class="col-md-4 d-none" id="cs-sec-const-area-wrap">
+                <label class="pbl-form-label" for="cs-sec-const-area">Construction Area (Square Feet)</label>
+                <input type="text" id="cs-sec-const-area" class="form-control form-control-sm-pbl"
+                  placeholder="e.g. 3200 Sq. Ft.">
               </div>
               <div class="col-md-4">
                 <label class="pbl-form-label" for="cs-sec-val">Value Amount (BDT)</label>
                 <input type="number" step="0.01" id="cs-sec-val" class="form-control form-control-sm-pbl"
                   placeholder="0.00">
               </div>
-              <div class="col-12">
-                <label class="pbl-form-label" for="cs-sec-remarks">Remark / Other Information</label>
-                <input type="text" id="cs-sec-remarks" class="form-control form-control-sm-pbl">
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="cs-sec-val-date">Validation Date</label>
+                <input type="date" id="cs-sec-val-date" class="form-control form-control-sm-pbl">
+              </div>
+              <div class="col-md-4">
+                <label class="pbl-form-label" for="cs-sec-owner">Owner</label>
+                <input type="text" id="cs-sec-owner" class="form-control form-control-sm-pbl"
+                  placeholder="Property owner name">
+              </div>
+              <div class="col-md-8">
+                <label class="pbl-form-label" for="cs-sec-remarks">Remarks/Others</label>
+                <input type="text" id="cs-sec-remarks" class="form-control form-control-sm-pbl"
+                  placeholder="Deed reference or additional collateral details">
               </div>
             </div>
           </div>

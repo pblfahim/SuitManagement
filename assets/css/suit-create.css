@@ -118,6 +118,74 @@ kbd {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
 }
 
+.loan-flag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.loan-flag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.56rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.loan-flag-card:hover {
+  border-color: var(--pbl-primary-border);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.loan-flag-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pbl-text);
+}
+
+.loan-flag-card .form-check-input {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.loan-flag-card .form-check-input:checked {
+  background-color: var(--pbl-primary);
+  border-color: var(--pbl-primary);
+}
+
+.loan-flag-state {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #475569;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.loan-flag-state.is-yes {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--pbl-primary);
+}
+
+@media (max-width: 767.98px) {
+  .loan-flag-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 991.98px) {
   .section-jump-bar {
     position: static;

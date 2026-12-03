@@ -72,6 +72,29 @@
     document.getElementById("cs-lawyer-district").innerHTML = `<option value="">All Districts</option>` +
       seed.districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
 
+    // Populate Security / Collateral controls
+    const secNatureEl = document.getElementById("cs-sec-nature");
+    const secDistrictEl = document.getElementById("cs-sec-district");
+    if (secDistrictEl) {
+      secDistrictEl.innerHTML = `<option value="">--Choose District--</option>` +
+        seed.districts.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+    }
+
+    function syncSecurityAreaFields() {
+      const nature = secNatureEl ? secNatureEl.value : "";
+      const isWithConstruction = nature === "Land with Construction";
+      const areaWrap = document.getElementById("cs-sec-area-wrap");
+      const landWrap = document.getElementById("cs-sec-land-area-wrap");
+      const constWrap = document.getElementById("cs-sec-const-area-wrap");
+      if (areaWrap) areaWrap.classList.toggle("d-none", isWithConstruction);
+      if (landWrap) landWrap.classList.toggle("d-none", !isWithConstruction);
+      if (constWrap) constWrap.classList.toggle("d-none", !isWithConstruction);
+    }
+
+    if (secNatureEl) {
+      secNatureEl.addEventListener("change", syncSecurityAreaFields);
+    }
+
     // Populate Suit/Case Against Bank controls
     const courtCatMap = seed.courtCategories || {};
     document.getElementById("cs-ab-district").innerHTML = `<option value="">--Choose District--</option>` +
@@ -253,12 +276,25 @@
         document.getElementById("cs-ac-2").value = parts[1] || "";
         document.getElementById("cs-ac-3").value = parts[2] || "";
 
-        document.getElementById("cs-sec-nature").value = editingSuit.securityNature || "";
-        document.getElementById("cs-sec-name").value = editingSuit.securityName || "";
+        if (secNatureEl && editingSuit.securityNature) {
+          const secVal = editingSuit.securityNature;
+          if (!Array.from(secNatureEl.options || []).some((opt) => opt.value === secVal) && typeof document.createElement === "function") {
+            const opt = document.createElement("option");
+            opt.value = secVal;
+            opt.textContent = secVal;
+            secNatureEl.appendChild(opt);
+          }
+          secNatureEl.value = secVal;
+        }
+        if (secDistrictEl) secDistrictEl.value = editingSuit.securityDistrict || "";
+        document.getElementById("cs-sec-thana").value = editingSuit.securityThana || "";
         document.getElementById("cs-sec-mouza").value = editingSuit.mouza || "";
-        document.getElementById("cs-sec-khatian").value = editingSuit.khatianNo || "";
         document.getElementById("cs-sec-area").value = editingSuit.area || "";
+        document.getElementById("cs-sec-land-area").value = editingSuit.landArea || "";
+        document.getElementById("cs-sec-const-area").value = editingSuit.constructionArea || "";
         document.getElementById("cs-sec-val").value = editingSuit.securityValue || "";
+        document.getElementById("cs-sec-val-date").value = store.dmyToIso(editingSuit.securityValidationDate);
+        document.getElementById("cs-sec-owner").value = editingSuit.securityOwner || "";
         document.getElementById("cs-sec-remarks").value = editingSuit.securityRemarks || "";
 
         document.getElementById("cs-party-name").value = editingSuit.partyName || "";
@@ -277,11 +313,71 @@
     }
 
     applySuitCategoryMode();
+    syncSecurityAreaFields();
 
     const ac1 = document.getElementById("cs-ac-1");
     const ac2 = document.getElementById("cs-ac-2");
     const ac3 = document.getElementById("cs-ac-3");
+    const acOutstandingEl = document.getElementById("cs-ac-outstanding");
+    const acClStatusEl = document.getElementById("cs-ac-cl-status");
+    const acWriteOffEl = document.getElementById("cs-ac-write-off");
+    const acCibStayEl = document.getElementById("cs-ac-cib-stay");
+    const acSuitStayEl = document.getElementById("cs-ac-suit-stay");
     const mentionedSectionEl = document.getElementById("cs-mentioned-accounts-section");
+
+    const acFlagInputs = [acWriteOffEl, acCibStayEl, acSuitStayEl];
+
+    function syncLoanAcFlagPills() {
+      acFlagInputs.forEach((chk) => {
+        if (!chk) return;
+        const pill = document.querySelector(`[data-flag-pill="${chk.id}"]`);
+        if (pill) {
+          pill.textContent = chk.checked ? "Yes" : "No";
+          pill.classList.toggle("is-yes", chk.checked);
+        }
+      });
+    }
+
+    acFlagInputs.forEach((chk) => {
+      if (chk) chk.addEventListener("change", syncLoanAcFlagPills);
+    });
+
+    if (editingSuit && suitCatEl.value !== "Suit/Case Against Bank") {
+      if (acOutstandingEl && editingSuit.outstandingAmount) {
+        acOutstandingEl.value = Number(editingSuit.outstandingAmount).toFixed(2);
+      }
+      if (acClStatusEl && editingSuit.classificationStatus) {
+        acClStatusEl.value = editingSuit.classificationStatus;
+      }
+      if (acWriteOffEl) acWriteOffEl.checked = editingSuit.writeOff === "Yes" || editingSuit.writeOff === true;
+      if (acCibStayEl) acCibStayEl.checked = editingSuit.cibStay === "Yes" || editingSuit.cibStay === true;
+      if (acSuitStayEl) acSuitStayEl.checked = editingSuit.suitStay === "Yes" || editingSuit.suitStay === true;
+    }
+    syncLoanAcFlagPills();
+
+    function syncFetchedAccountFields(entry) {
+      if (acOutstandingEl) {
+        const totalOutstanding = mentionedAccounts.reduce(
+          (sum, item) => sum + (Number(item.outstanding) || 0),
+          0
+        );
+        acOutstandingEl.value = mentionedAccounts.length ? totalOutstanding.toFixed(2) : "";
+      }
+      if (acClStatusEl && entry && entry.clStatus) {
+        const val = entry.clStatus;
+        if (!Array.from(acClStatusEl.options || []).some((opt) => opt.value === val) && typeof document.createElement === "function") {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          acClStatusEl.appendChild(opt);
+        }
+        acClStatusEl.value = val;
+      }
+      if (acWriteOffEl) acWriteOffEl.checked = acWriteOffEl.checked || Boolean(entry && entry.writeOff);
+      if (acCibStayEl) acCibStayEl.checked = acCibStayEl.checked || Boolean(entry && entry.cibStay);
+      if (acSuitStayEl) acSuitStayEl.checked = acSuitStayEl.checked || Boolean(entry && entry.suitStay);
+      syncLoanAcFlagPills();
+    }
 
     function renderMentionedAccounts() {
       if (mentionedSectionEl) {
@@ -307,6 +403,7 @@
       tbody.querySelectorAll("[data-remove-ac]").forEach((btn) => {
         btn.addEventListener("click", function () {
           mentionedAccounts.splice(Number(this.dataset.removeAc), 1);
+          syncFetchedAccountFields(mentionedAccounts[0] || null);
           renderMentionedAccounts();
         });
       });
@@ -320,7 +417,7 @@
         acNo: fullAc,
         title: document.getElementById("cs-party-name").value.trim() || "Borrowing Account Holder",
         outstanding: Number(document.getElementById("cs-value").value) || 0,
-        clStatus: "BL",
+        clStatus: "BL (Bad/Loss)",
         acStatus: "Manual Entry"
       };
       if (!mentionedAccounts.some((m) => store.compactLoanAc(m.acNo) === store.compactLoanAc(entry.acNo))) {
@@ -332,6 +429,7 @@
       if (match && !document.getElementById("cs-defendant").value.trim()) {
         document.getElementById("cs-defendant").value = match.title;
       }
+      syncFetchedAccountFields(entry);
       renderMentionedAccounts();
     }
 
@@ -344,6 +442,26 @@
       }
       lookupAndAddLoanAc(full);
     });
+
+    const addAnotherBtn = document.getElementById("cs-ac-add-another-btn");
+    if (addAnotherBtn) {
+      addAnotherBtn.addEventListener("click", () => {
+        const full = store.normalizeLoanAc(ac1.value, ac2.value, ac3.value);
+        if (full && !mentionedAccounts.some((m) => store.compactLoanAc(m.acNo) === store.compactLoanAc(full))) {
+          lookupAndAddLoanAc(full);
+        }
+        ac1.value = "";
+        ac2.value = "";
+        ac3.value = "";
+        ac1.focus();
+        window.PBL_SHELL.showToast(
+          full
+            ? "Loan A/C inputs cleared — enter the next A/C and click Fetch A/C."
+            : "Enter Loan A/C segments and click Fetch A/C to add another account.",
+          "info"
+        );
+      });
+    }
 
     // Dual-list Law Officers
     const loAvailSearch = document.getElementById("cs-lo-avail-search");
@@ -559,6 +677,15 @@
           return;
         }
 
+        const secNatureVal = secNatureEl ? secNatureEl.value.trim() : "";
+        const landAreaVal = document.getElementById("cs-sec-land-area").value.trim();
+        const constAreaVal = document.getElementById("cs-sec-const-area").value.trim();
+        const combinedArea = secNatureVal === "Land with Construction"
+          ? [landAreaVal ? `Land: ${landAreaVal} Decimal` : "", constAreaVal ? `Construction: ${constAreaVal} Sq. Ft.` : ""]
+              .filter(Boolean)
+              .join(" | ")
+          : document.getElementById("cs-sec-area").value.trim();
+
         suitRecord = {
           ...sharedBase,
           court: document.getElementById("cs-court").value.trim(),
@@ -577,12 +704,23 @@
           defendant: document.getElementById("cs-defendant").value.trim() || document.getElementById("cs-party-name").value.trim(),
           additionalRef: document.getElementById("cs-additional-ref").value.trim(),
           loanAcNo,
-          securityNature: document.getElementById("cs-sec-nature").value.trim(),
-          securityName: document.getElementById("cs-sec-name").value.trim(),
+          outstandingAmount: acOutstandingEl ? Number(acOutstandingEl.value) || 0 : 0,
+          classificationStatus: acClStatusEl ? acClStatusEl.value : "",
+          writeOff: acWriteOffEl && acWriteOffEl.checked ? "Yes" : "No",
+          cibStay: acCibStayEl && acCibStayEl.checked ? "Yes" : "No",
+          suitStay: acSuitStayEl && acSuitStayEl.checked ? "Yes" : "No",
+          securityNature: secNatureVal,
+          securityDistrict: secDistrictEl ? secDistrictEl.value : "",
+          securityThana: document.getElementById("cs-sec-thana").value.trim(),
+          securityName: editingSuit ? editingSuit.securityName || "" : "",
           mouza: document.getElementById("cs-sec-mouza").value.trim(),
-          khatianNo: document.getElementById("cs-sec-khatian").value.trim(),
-          area: document.getElementById("cs-sec-area").value.trim(),
+          khatianNo: editingSuit ? editingSuit.khatianNo || "" : "",
+          area: combinedArea,
+          landArea: secNatureVal === "Land with Construction" ? landAreaVal : "",
+          constructionArea: secNatureVal === "Land with Construction" ? constAreaVal : "",
           securityValue: Number(document.getElementById("cs-sec-val").value) || 0,
+          securityValidationDate: store.isoToDmy(document.getElementById("cs-sec-val-date").value),
+          securityOwner: document.getElementById("cs-sec-owner").value.trim(),
           securityRemarks: document.getElementById("cs-sec-remarks").value.trim(),
           partyName: document.getElementById("cs-party-name").value.trim() || document.getElementById("cs-defendant").value.trim(),
           partyPosition: document.getElementById("cs-party-pos").value.trim(),
