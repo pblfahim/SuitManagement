@@ -113,56 +113,104 @@ window.PBL_SEED = {
       title: "MD. JAHANGIR ALAM (M/S ALAM TRADERS)",
       outstanding: 12232312.0,
       clStatus: "BL (Bad/Loss)",
-      acStatus: "Classified / Suit Filed"
+      acStatus: "Classified / Suit Filed",
+      accountNature: "Proprietorship",
+      position: "A/C Holder",
+      contact: "01716380291",
+      otherCustomerInvolved: "No",
+      address: "42 Dilkusha C/A, Dhaka",
+      remarks: "Classified / Suit Filed"
     },
     {
       acNo: "3555-101-123600",
       title: "MD. JAHANGIR ALAM (CC HYPOTHECATION)",
       outstanding: 20000.0,
       clStatus: "SS (Sub-Standard)",
-      acStatus: "Active Suit"
+      acStatus: "Active Suit",
+      accountNature: "Individual",
+      position: "A/C Holder",
+      contact: "01716380291",
+      otherCustomerInvolved: "No",
+      address: "Chattogram South",
+      remarks: "Active Suit — CC Hypothecation"
     },
     {
       acNo: "3555-101-123100",
       title: "MD. JAHANGIR ALAM (TERM LOAN)",
       outstanding: 1235.0,
       clStatus: "BL (Bad/Loss)",
-      acStatus: "Execution Stage"
+      acStatus: "Execution Stage",
+      accountNature: "Individual",
+      position: "A/C Holder",
+      contact: "01716380291",
+      otherCustomerInvolved: "No",
+      address: "Chandanaish, Chattogram",
+      remarks: "Execution Stage — Term Loan"
     },
     {
       acNo: "3555-101-183662",
       title: "MD. JAHANGIR ALAM (SOD GENERAL)",
       outstanding: 888.0,
       clStatus: "DF (Doubtful)",
-      acStatus: "Active Suit"
+      acStatus: "Active Suit",
+      accountNature: "Individual",
+      position: "A/C Holder",
+      contact: "01716380291",
+      otherCustomerInvolved: "Yes",
+      address: "Rangamati Sadar",
+      remarks: "Active Suit — SOD General"
     },
     {
       acNo: "4171-471-1955",
       title: "M/S BISMILLAH AGRO ENTERPRISE",
       outstanding: 1850400.0,
       clStatus: "BL (Bad/Loss)",
-      acStatus: "Warrant Stage"
+      acStatus: "Warrant Stage",
+      accountNature: "Proprietorship",
+      position: "A/C Holder",
+      contact: "01712554433",
+      otherCustomerInvolved: "No",
+      address: "Sadar Road, Pirojpur",
+      remarks: "Warrant Stage"
     },
     {
       acNo: "4611-471-537",
       title: "M/S PADMA TEXTILE & DYEING",
       outstanding: 4520000.0,
       clStatus: "DF (Doubtful)",
-      acStatus: "Charge Creation"
+      acStatus: "Charge Creation",
+      accountNature: "Partners",
+      position: "Partner",
+      contact: "01711889900",
+      otherCustomerInvolved: "No",
+      address: "Ati Bazar, Keraniganj, Dhaka",
+      remarks: "Charge Creation"
     },
     {
       acNo: "4611-305-819",
       title: "HAJI ABDUL KARIM & SONS",
       outstanding: 980500.0,
       clStatus: "BL (Bad/Loss)",
-      acStatus: "Warrant Issue"
+      acStatus: "Warrant Issue",
+      accountNature: "Partners",
+      position: "Partner",
+      contact: "01819445566",
+      otherCustomerInvolved: "No",
+      address: "Kandirpar, Cumilla",
+      remarks: "Warrant Issue"
     },
     {
       acNo: "1024-105-004512",
       title: "M/S BENGAL OVERSEAS LTD.",
       outstanding: 6450000.0,
       clStatus: "BL (Bad/Loss)",
-      acStatus: "Regular Monitoring"
+      acStatus: "Regular Monitoring",
+      accountNature: "Company",
+      position: "MD",
+      contact: "01711220099",
+      otherCustomerInvolved: "No",
+      address: "Motijheel C/A, Dhaka",
+      remarks: "Regular Monitoring"
     }
   ],
   lawOfficers: [

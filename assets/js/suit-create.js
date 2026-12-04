@@ -8,6 +8,25 @@
     const editSuitId = store.getQueryParam("edit");
     const editingSuit = editSuitId ? state.suits.find((s) => s.id === editSuitId) : null;
 
+    /**
+     * Select an option on a <select> element, appending it first if missing from existing options.
+     */
+    function setSelectValueWithFallback(selectEl, val) {
+      if (!selectEl) return;
+      const target = val == null ? "" : String(val);
+      if (
+        target &&
+        !Array.from(selectEl.options || []).some((opt) => opt.value === target) &&
+        typeof document.createElement === "function"
+      ) {
+        const opt = document.createElement("option");
+        opt.value = target;
+        opt.textContent = target;
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = target;
+    }
+
     if (editingSuit) {
       document.getElementById("page-breadcrumb").textContent = "Suit Management / Edit Suit";
       document.getElementById("page-title").textContent = "Edit Suit";
@@ -277,14 +296,7 @@
         document.getElementById("cs-ac-3").value = parts[2] || "";
 
         if (secNatureEl && editingSuit.securityNature) {
-          const secVal = editingSuit.securityNature;
-          if (!Array.from(secNatureEl.options || []).some((opt) => opt.value === secVal) && typeof document.createElement === "function") {
-            const opt = document.createElement("option");
-            opt.value = secVal;
-            opt.textContent = secVal;
-            secNatureEl.appendChild(opt);
-          }
-          secNatureEl.value = secVal;
+          setSelectValueWithFallback(secNatureEl, editingSuit.securityNature);
         }
         if (secDistrictEl) secDistrictEl.value = editingSuit.securityDistrict || "";
         document.getElementById("cs-sec-thana").value = editingSuit.securityThana || "";
@@ -298,11 +310,12 @@
         document.getElementById("cs-sec-remarks").value = editingSuit.securityRemarks || "";
 
         document.getElementById("cs-party-name").value = editingSuit.partyName || "";
-        document.getElementById("cs-party-pos").value = editingSuit.partyPosition || "";
+        setSelectValueWithFallback(document.getElementById("cs-party-pos"), editingSuit.partyPosition || "");
         document.getElementById("cs-party-contact").value = editingSuit.partyContact || "";
-        document.getElementById("cs-party-type").value = editingSuit.partyType || "Borrower";
-        document.getElementById("cs-party-addr").value = editingSuit.partyAddress || "";
+        setSelectValueWithFallback(document.getElementById("cs-party-type"), editingSuit.partyType || "");
         document.getElementById("cs-other-cust").value = editingSuit.otherCustomerInvolved || "No";
+        document.getElementById("cs-party-addr").value = editingSuit.partyAddress || "";
+        document.getElementById("cs-party-remarks").value = editingSuit.partyRemarks || "";
       }
 
       if (editingSuit.additionalPanelLawyer) {
@@ -319,67 +332,98 @@
     const ac2 = document.getElementById("cs-ac-2");
     const ac3 = document.getElementById("cs-ac-3");
     const acOutstandingEl = document.getElementById("cs-ac-outstanding");
+    const acOutstandingDisplayEl = document.getElementById("cs-ac-outstanding-display");
+    const acLinkedPillEl = document.getElementById("cs-ac-linked-pill");
     const acClStatusEl = document.getElementById("cs-ac-cl-status");
-    const acWriteOffEl = document.getElementById("cs-ac-write-off");
-    const acCibStayEl = document.getElementById("cs-ac-cib-stay");
-    const acSuitStayEl = document.getElementById("cs-ac-suit-stay");
     const mentionedSectionEl = document.getElementById("cs-mentioned-accounts-section");
 
-    const acFlagInputs = [acWriteOffEl, acCibStayEl, acSuitStayEl];
-
-    function syncLoanAcFlagPills() {
-      acFlagInputs.forEach((chk) => {
-        if (!chk) return;
-        const pill = document.querySelector(`[data-flag-pill="${chk.id}"]`);
-        if (pill) {
-          pill.textContent = chk.checked ? "Yes" : "No";
-          pill.classList.toggle("is-yes", chk.checked);
-        }
-      });
+    function setOutstandingDisplay(amount) {
+      const num = Number(amount);
+      const hasVal = Number.isFinite(num) && (mentionedAccounts.length > 0 || num > 0);
+      if (acOutstandingEl) acOutstandingEl.value = hasVal ? num.toFixed(2) : "";
+      if (acOutstandingDisplayEl) acOutstandingDisplayEl.textContent = store.formatMoney(hasVal ? num : 0);
     }
 
-    acFlagInputs.forEach((chk) => {
-      if (chk) chk.addEventListener("change", syncLoanAcFlagPills);
-    });
+    function getLoanFlagValue(groupName) {
+      const checked = document.querySelector(`input[name="${groupName}"]:checked`);
+      return checked && checked.value === "Yes" ? "Yes" : "No";
+    }
+
+    function setLoanFlagValue(groupName, val) {
+      const target = val === "Yes" || val === true ? "Yes" : "No";
+      const radio = document.querySelector(`input[name="${groupName}"][value="${target}"]`);
+      if (radio) radio.checked = true;
+    }
 
     if (editingSuit && suitCatEl.value !== "Suit/Case Against Bank") {
-      if (acOutstandingEl && editingSuit.outstandingAmount) {
-        acOutstandingEl.value = Number(editingSuit.outstandingAmount).toFixed(2);
-      }
+      setOutstandingDisplay(editingSuit.outstandingAmount || 0);
       if (acClStatusEl && editingSuit.classificationStatus) {
         acClStatusEl.value = editingSuit.classificationStatus;
       }
-      if (acWriteOffEl) acWriteOffEl.checked = editingSuit.writeOff === "Yes" || editingSuit.writeOff === true;
-      if (acCibStayEl) acCibStayEl.checked = editingSuit.cibStay === "Yes" || editingSuit.cibStay === true;
-      if (acSuitStayEl) acSuitStayEl.checked = editingSuit.suitStay === "Yes" || editingSuit.suitStay === true;
+      setLoanFlagValue("cs-ac-write-off", editingSuit.writeOff);
+      setLoanFlagValue("cs-ac-cib-stay", editingSuit.cibStay);
+      setLoanFlagValue("cs-ac-suit-stay", editingSuit.suitStay);
+    } else {
+      setOutstandingDisplay(0);
     }
-    syncLoanAcFlagPills();
+
+    function autofillPartyFromAccount(entry, overwriteExisting) {
+      if (!entry) return;
+      const partyNameEl = document.getElementById("cs-party-name");
+      const partyTypeEl = document.getElementById("cs-party-type");
+      const partyPosEl = document.getElementById("cs-party-pos");
+      const partyContactEl = document.getElementById("cs-party-contact");
+      const otherCustEl = document.getElementById("cs-other-cust");
+      const partyAddrEl = document.getElementById("cs-party-addr");
+      const partyRemarksEl = document.getElementById("cs-party-remarks");
+      const autofillBadgeEl = document.getElementById("cs-party-autofill-badge");
+
+      if (partyNameEl && (overwriteExisting || !partyNameEl.value.trim()) && entry.title) {
+        partyNameEl.value = entry.title;
+      }
+      if (partyTypeEl && (overwriteExisting || !partyTypeEl.value) && entry.accountNature) {
+        setSelectValueWithFallback(partyTypeEl, entry.accountNature);
+      }
+      if (partyPosEl && (overwriteExisting || !partyPosEl.value) && entry.position) {
+        setSelectValueWithFallback(partyPosEl, entry.position);
+      }
+      if (partyContactEl && (overwriteExisting || !partyContactEl.value.trim()) && entry.contact) {
+        partyContactEl.value = entry.contact;
+      }
+      if (otherCustEl && (overwriteExisting || otherCustEl.value === "No") && entry.otherCustomerInvolved) {
+        otherCustEl.value = entry.otherCustomerInvolved;
+      }
+      if (partyAddrEl && (overwriteExisting || !partyAddrEl.value.trim()) && entry.address) {
+        partyAddrEl.value = entry.address;
+      }
+      if (partyRemarksEl && (overwriteExisting || !partyRemarksEl.value.trim()) && (entry.remarks || entry.acStatus)) {
+        partyRemarksEl.value = entry.remarks || entry.acStatus;
+      }
+      if (autofillBadgeEl) {
+        autofillBadgeEl.classList.remove("d-none");
+      }
+    }
 
     function syncFetchedAccountFields(entry) {
-      if (acOutstandingEl) {
-        const totalOutstanding = mentionedAccounts.reduce(
-          (sum, item) => sum + (Number(item.outstanding) || 0),
-          0
-        );
-        acOutstandingEl.value = mentionedAccounts.length ? totalOutstanding.toFixed(2) : "";
-      }
+      const totalOutstanding = mentionedAccounts.reduce(
+        (sum, item) => sum + (Number(item.outstanding) || 0),
+        0
+      );
+      setOutstandingDisplay(totalOutstanding);
+
       if (acClStatusEl && entry && entry.clStatus) {
-        const val = entry.clStatus;
-        if (!Array.from(acClStatusEl.options || []).some((opt) => opt.value === val) && typeof document.createElement === "function") {
-          const opt = document.createElement("option");
-          opt.value = val;
-          opt.textContent = val;
-          acClStatusEl.appendChild(opt);
-        }
-        acClStatusEl.value = val;
+        setSelectValueWithFallback(acClStatusEl, entry.clStatus);
       }
-      if (acWriteOffEl) acWriteOffEl.checked = acWriteOffEl.checked || Boolean(entry && entry.writeOff);
-      if (acCibStayEl) acCibStayEl.checked = acCibStayEl.checked || Boolean(entry && entry.cibStay);
-      if (acSuitStayEl) acSuitStayEl.checked = acSuitStayEl.checked || Boolean(entry && entry.suitStay);
-      syncLoanAcFlagPills();
+      setLoanFlagValue("cs-ac-write-off", getLoanFlagValue("cs-ac-write-off") === "Yes" || Boolean(entry && entry.writeOff));
+      setLoanFlagValue("cs-ac-cib-stay", getLoanFlagValue("cs-ac-cib-stay") === "Yes" || Boolean(entry && entry.cibStay));
+      setLoanFlagValue("cs-ac-suit-stay", getLoanFlagValue("cs-ac-suit-stay") === "Yes" || Boolean(entry && entry.suitStay));
     }
 
     function renderMentionedAccounts() {
+      if (acLinkedPillEl) {
+        const cnt = mentionedAccounts.length;
+        acLinkedPillEl.textContent = `${cnt} A/C Linked`;
+      }
       if (mentionedSectionEl) {
         mentionedSectionEl.classList.toggle("d-none", !hasFetchedAccounts);
       }
@@ -403,7 +447,14 @@
       tbody.querySelectorAll("[data-remove-ac]").forEach((btn) => {
         btn.addEventListener("click", function () {
           mentionedAccounts.splice(Number(this.dataset.removeAc), 1);
-          syncFetchedAccountFields(mentionedAccounts[0] || null);
+          const primaryRemaining = mentionedAccounts[0] || null;
+          syncFetchedAccountFields(primaryRemaining);
+          if (primaryRemaining) {
+            autofillPartyFromAccount(primaryRemaining, true);
+          } else {
+            const autofillBadgeEl = document.getElementById("cs-party-autofill-badge");
+            if (autofillBadgeEl) autofillBadgeEl.classList.add("d-none");
+          }
           renderMentionedAccounts();
         });
       });
@@ -423,11 +474,14 @@
       if (!mentionedAccounts.some((m) => store.compactLoanAc(m.acNo) === store.compactLoanAc(entry.acNo))) {
         mentionedAccounts.push(entry);
       }
-      if (match && !document.getElementById("cs-party-name").value.trim()) {
-        document.getElementById("cs-party-name").value = match.title;
-      }
-      if (match && !document.getElementById("cs-defendant").value.trim()) {
-        document.getElementById("cs-defendant").value = match.title;
+      if (match) {
+        autofillPartyFromAccount(match, mentionedAccounts.length === 1);
+        if (!document.getElementById("cs-defendant").value.trim()) {
+          document.getElementById("cs-defendant").value = match.title;
+        }
+        window.PBL_SHELL.showToast(`Loan A/C & Party Information loaded for ${match.title}.`, "success");
+      } else {
+        window.PBL_SHELL.showToast(`Added Loan A/C ${fullAc} (manual entry).`, "info");
       }
       syncFetchedAccountFields(entry);
       renderMentionedAccounts();
@@ -706,9 +760,9 @@
           loanAcNo,
           outstandingAmount: acOutstandingEl ? Number(acOutstandingEl.value) || 0 : 0,
           classificationStatus: acClStatusEl ? acClStatusEl.value : "",
-          writeOff: acWriteOffEl && acWriteOffEl.checked ? "Yes" : "No",
-          cibStay: acCibStayEl && acCibStayEl.checked ? "Yes" : "No",
-          suitStay: acSuitStayEl && acSuitStayEl.checked ? "Yes" : "No",
+          writeOff: getLoanFlagValue("cs-ac-write-off"),
+          cibStay: getLoanFlagValue("cs-ac-cib-stay"),
+          suitStay: getLoanFlagValue("cs-ac-suit-stay"),
           securityNature: secNatureVal,
           securityDistrict: secDistrictEl ? secDistrictEl.value : "",
           securityThana: document.getElementById("cs-sec-thana").value.trim(),
@@ -727,6 +781,7 @@
           partyContact: document.getElementById("cs-party-contact").value.trim(),
           partyType: document.getElementById("cs-party-type").value.trim(),
           partyAddress: document.getElementById("cs-party-addr").value.trim(),
+          partyRemarks: document.getElementById("cs-party-remarks").value.trim(),
           otherCustomerInvolved: document.getElementById("cs-other-cust").value
         };
       }

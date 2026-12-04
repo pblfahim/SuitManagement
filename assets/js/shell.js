@@ -462,8 +462,10 @@ window.PBL_SHELL = (function () {
             <h6 class="fw-bold text-success border-bottom pb-2 mb-2">Loan A/C, Party &amp; Security</h6>
             <table class="table table-sm table-borderless mb-0 small">
               <tr><th class="text-muted" style="width:38%">Loan A/C No.</th><td><span class="badge bg-light text-dark border font-mono-num">${esc(suit.loanAcNo)}</span></td></tr>
-              <tr><th class="text-muted">Party Name</th><td>${esc(suit.partyName)} (${esc(suit.partyType || "Borrower")})</td></tr>
-              <tr><th class="text-muted">Party Contact</th><td class="font-mono-num">${esc(suit.partyContact || "—")}</td></tr>
+              <tr><th class="text-muted">Name of Account</th><td>${esc(suit.partyName)}${suit.partyType ? ` (${esc(suit.partyType)})` : ""}</td></tr>
+              ${suit.partyPosition ? `<tr><th class="text-muted">Position</th><td>${esc(suit.partyPosition)}</td></tr>` : ""}
+              <tr><th class="text-muted">Contact Details</th><td class="font-mono-num">${esc(suit.partyContact || "—")}</td></tr>
+              ${suit.partyRemarks ? `<tr><th class="text-muted">Party Remarks</th><td>${esc(suit.partyRemarks)}</td></tr>` : ""}
               <tr><th class="text-muted">Security</th><td>${esc(suit.securityNature || "—")} ${suit.securityName ? `- ${esc(suit.securityName)}` : ""}</td></tr>
               <tr><th class="text-muted">Security Value</th><td class="font-mono-num">BDT ${esc(store.formatMoney(suit.securityValue))}</td></tr>
               <tr><th class="text-muted">Law Officers</th><td>${lawOfficers.length ? lawOfficers.map(esc).join("<br>") : "—"}</td></tr>

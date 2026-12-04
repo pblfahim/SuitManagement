@@ -142,9 +142,26 @@ window.PBL_STORE = (function () {
   function findLoanAccount(acNo) {
     const clean = compactLoanAc(acNo);
     if (!clean) return null;
-    return (
-      state.loanAccounts.find((a) => compactLoanAc(a.acNo) === clean) || null
-    );
+    const stateMatch = (state.loanAccounts || []).find((a) => compactLoanAc(a.acNo) === clean) || null;
+    const seedMatch = (window.PBL_SEED.loanAccounts || []).find((a) => compactLoanAc(a.acNo) === clean) || null;
+    if (stateMatch && seedMatch) return { ...seedMatch, ...stateMatch };
+    if (stateMatch || seedMatch) return stateMatch || seedMatch;
+
+    const suitMatch = (state.suits || []).find((s) => compactLoanAc(s.loanAcNo) === clean);
+    if (!suitMatch) return null;
+    return {
+      acNo: suitMatch.loanAcNo,
+      title: suitMatch.partyName || suitMatch.defendant || "Borrowing Account Holder",
+      outstanding: Number(suitMatch.outstandingAmount) || Number(suitMatch.suitValue) || 0,
+      clStatus: suitMatch.classificationStatus || "BL (Bad/Loss)",
+      acStatus: suitMatch.presentPosition || "Linked Suit",
+      accountNature: suitMatch.partyType || "",
+      position: suitMatch.partyPosition || "",
+      contact: suitMatch.partyContact || "",
+      otherCustomerInvolved: suitMatch.otherCustomerInvolved || "No",
+      address: suitMatch.partyAddress || "",
+      remarks: suitMatch.partyRemarks || ""
+    };
   }
 
   function findSuitsByLoanAc(acNo) {
